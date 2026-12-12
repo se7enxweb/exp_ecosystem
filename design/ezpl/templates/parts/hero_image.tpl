@@ -4,7 +4,7 @@
    with a JPEG fallback, 1440 px versions for smaller screens. Images: images/exp/img/admin-folder-edit-20261202-*.
    A click or tap opens it full size in an overlay (Bootstrap's modal classes, no Bootstrap JavaScript): the big X,
    Escape and a click on the backdrop close it; focus moves to the X and returns to the image link.
-   Script: javascript/heroimage-20261202.js. Without JavaScript the link opens the full-size image. No styles of its
+   Script: javascript/heroimage-20261212.js. Without JavaScript the link opens the full-size image. No styles of its
    own: Bootstrap utility classes and main.css's hero styles. *}
 {def $hi_1440_webp="exp/img/admin-folder-edit-20261202-1440.webp"|ezimage( no )
      $hi_2880_webp="exp/img/admin-folder-edit-20261202-2880.webp"|ezimage( no )
@@ -24,7 +24,7 @@
         </picture>
     </a>
 </div>
-<div class="modal fade" id="heroImageModal" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true"
+<div class="modal fade" id="heroImageModal" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true" hidden
      aria-label="Screenshot: editing a folder in the Exponential 6.0.15 administration">
     <div class="modal-dialog modal-fullscreen">
         <div class="modal-content bg-transparent border-0">
@@ -41,5 +41,5 @@
         </div>
     </div>
 </div>
-<script src={"javascript/heroimage-20261202.js"|ezdesign} defer></script>
+<script src={"javascript/heroimage-20261212.js"|ezdesign} defer></script>
 {undef $hi_1440_webp $hi_2880_webp $hi_1440_jpg $hi_2880_jpg}
