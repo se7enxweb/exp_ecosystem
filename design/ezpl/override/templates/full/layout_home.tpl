@@ -379,8 +379,8 @@
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/visual-page-builder-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/visual-page-builder-6015.webp"|ezimage()}>
                     <source src={"exp/videos/visual-page-builder-6015.mp4"|ezimage()} type="video/mp4">
 Your browser doesn't support video playback.
                 </video>
@@ -389,8 +389,8 @@ Your browser doesn't support video playback.
 
         <div class="row pt-5 pb-5 content justify-content-between">
             <div class="col-lg-6 col-xxl-6 pt-5 pb-5 order-1 order-lg-0 aos-init" data-aos="fade-right">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/browser-based-control-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/browser-based-control-6015.webp"|ezimage()}>
                     <source src={"exp/videos/browser-based-control-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -426,8 +426,8 @@ Your browser doesn't support video playback.
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/smart-content-architecture-6015c.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/smart-content-architecture-6015c.webp"|ezimage()}>
                     <source src={"exp/videos/smart-content-architecture-6015c.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -435,8 +435,8 @@ Your browser doesn't support video playback.
 
         <div class="row pt-5 pb-5 content justify-content-between">
             <div class="col-lg-6 col-xxl-6 pt-5 pb-5 order-1 order-lg-0 aos-init" data-aos="fade-right">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/object-oriented-content-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/object-oriented-content-6015.webp"|ezimage()}>
                     <source src={"exp/videos/object-oriented-content-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -471,8 +471,8 @@ Your browser doesn't support video playback.
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/version-history-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/version-history-6015.webp"|ezimage()}>
                     <source src={"exp/videos/version-history-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -480,8 +480,8 @@ Your browser doesn't support video playback.
 
         <div class="row pt-5 pb-5 content justify-content-between">
             <div class="col-lg-6 col-xxl-6 pt-5 pb-5 order-1 order-lg-0 aos-init" data-aos="fade-right">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/device-preview-6015b.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/device-preview-6015b.webp"|ezimage()}>
                     <source src={"exp/videos/device-preview-6015b.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -516,8 +516,8 @@ Your browser doesn't support video playback.
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/image-editor-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/image-editor-6015.webp"|ezimage()}>
                     <source src={"exp/videos/image-editor-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -525,8 +525,8 @@ Your browser doesn't support video playback.
 
         <div class="row pt-5 pb-5 content justify-content-between">
             <div class="col-lg-6 col-xxl-6 pt-5 pb-5 order-1 order-lg-0 aos-init" data-aos="fade-right">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/role-based-access-control-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/role-based-access-control-6015.webp"|ezimage()}>
                     <source src={"exp/videos/role-based-access-control-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -561,8 +561,8 @@ Your browser doesn't support video playback.
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/two-step-sign-in-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/two-step-sign-in-6015.webp"|ezimage()}>
                     <source src={"exp/videos/two-step-sign-in-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -570,8 +570,8 @@ Your browser doesn't support video playback.
 
         <div class="row pt-5 pb-5 content justify-content-between">
             <div class="col-lg-6 col-xxl-6 pt-5 pb-5 order-1 order-lg-0 aos-init" data-aos="fade-right">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/audit-trail-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/audit-trail-6015.webp"|ezimage()}>
                     <source src={"exp/videos/audit-trail-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -606,8 +606,8 @@ Your browser doesn't support video playback.
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/real-time-notifications-6015b.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/real-time-notifications-6015b.webp"|ezimage()}>
                     <source src={"exp/videos/real-time-notifications-6015b.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -615,8 +615,8 @@ Your browser doesn't support video playback.
 
         <div class="row pt-5 pb-5 content justify-content-between">
             <div class="col-lg-6 col-xxl-6 pt-5 pb-5 order-1 order-lg-0 aos-init" data-aos="fade-right">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/advanced-url-management-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/advanced-url-management-6015.webp"|ezimage()}>
                     <source src={"exp/videos/advanced-url-management-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -652,8 +652,8 @@ Your browser doesn't support video playback.
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/instant-search-6015b.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/instant-search-6015b.webp"|ezimage()}>
                     <source src={"exp/videos/instant-search-6015b.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -661,8 +661,8 @@ Your browser doesn't support video playback.
 
         <div class="row pt-5 pb-5 content justify-content-between">
             <div class="col-lg-6 col-xxl-6 pt-5 pb-5 order-1 order-lg-0 aos-init" data-aos="fade-right">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/cache-control-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/cache-control-6015.webp"|ezimage()}>
                     <source src={"exp/videos/cache-control-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -702,8 +702,8 @@ Your browser doesn't support video playback.
                 </div>
             </div>
             <div class="col-lg-6 col-xxl-6 pt-5 pt-lg-0 order-1 order-lg-2 aos-init" data-aos="fade-left">
-                <video class="js-video-trigger features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
-                    disablepictureinpicture poster={"exp/videos/flexible-extensions-6015.webp"|ezimage()}>
+                <video class="js-video-trigger js-lazy-video features-video mx-auto" width="640" height="360" preload="none" muted loop playsinline
+                    disablepictureinpicture data-poster={"exp/videos/flexible-extensions-6015.webp"|ezimage()}>
                     <source src={"exp/videos/flexible-extensions-6015.mp4"|ezimage()} type="video/mp4">
                 </video>
             </div>
@@ -876,8 +876,8 @@ Your browser doesn't support video playback.
                     unified platform.
                 </p>
                 <div class="video-wrapper" id="empowering-video" style="display: block; margin: 0 auto;">
-                    <video class="features-video" width="640" height="360" preload="none" muted loop playsinline
-                        disablepictureinpicture poster={"exp/videos/empowering-teams.webp"|ezimage()}>
+                    <video class="features-video js-lazy-video" width="640" height="360" preload="none" muted loop playsinline
+                        disablepictureinpicture data-poster={"exp/videos/empowering-teams.webp"|ezimage()}>
                         <source src={"exp/videos/empowering-teams.mp4"|ezimage()} type="video/mp4">
                     </video>
                     <div class="play-overlay" aria-hidden="true"></div>
