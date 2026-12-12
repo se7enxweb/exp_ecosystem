@@ -151,7 +151,10 @@
             </button>
 
             <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
-                {include uri='design:menu/dropdown.tpl'}
+                {* The whole menu with its submenus, rendered here and cached with the page's cache block (pagelayout.tpl),
+                   instead of the top row alone plus a request for navmenu/sub after the load (main.js GB.navMenu steps
+                   aside: no data-navmenu-src). navmenu/sub stays for anything that still asks for it. *}
+                {include uri='design:menu/dropdown.tpl' navmenu_full=true()}
                 <div
                     class="d-flex align-items-center justify-content-center justify-content-lg-end gap-3 gap-lg-2 cta-actions"
                 >

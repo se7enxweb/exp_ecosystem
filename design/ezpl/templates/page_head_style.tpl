@@ -20,8 +20,12 @@
 <link rel="preload" as="font" type="font/woff2" fetchpriority="low" crossorigin="anonymous" href={"stylesheets/libs/fontawesome/webfonts/fa-solid-900-subset.woff2"|ezdesign(no)} />
 <link rel="preload" as="font" type="font/woff2" fetchpriority="low" crossorigin="anonymous" href={"stylesheets/libs/fontawesome/webfonts/fa-brands-400-subset.woff2"|ezdesign(no)} />
 
+{* The packed stylesheet also carries the page anchors' stylesheet when they are packed (pagelayout.tpl,
+   $anchors_packed) and, last, the print rules (ezpl-print.css, all inside @media print). *}
 {def $css_files = ezcssfiles( array( ezini( 'StylesheetSettings', 'CSSFileList', 'design.ini' ),
-                      ezini( 'StylesheetSettings', 'FrontendCSSFileList', 'design.ini' ) ), 3, false() )}
+                      ezini( 'StylesheetSettings', 'FrontendCSSFileList', 'design.ini' ),
+                      cond( and( is_set( $anchors_packed ), $anchors_packed ), array( 'ezpl-anchors-2026-12-09.css' ), array() ),
+                      'ezpl-print.css' ), 3, false() )}
 {foreach $css_files as $css_url}
     {if $css_url|ne('')}
     {* Preload the stylesheet so it is ready before the non-blocking mobile link needs it (keeps LCP fast without blocking FCP). *}
@@ -56,7 +60,6 @@
 
 {*<link rel="stylesheet" type="text/css" href={ezini('StylesheetSettings','ClassesCSS','design.ini')|ezroot()} />
 <link rel="stylesheet" type="text/css" href={ezini('StylesheetSettings','SiteCSS','design.ini')|ezroot()} />*}
-<link rel="stylesheet" type="text/css" href={"stylesheets/print.css"|ezdesign} media="print" />
 <!-- IE conditional comments; for bug fixes for different IE versions -->
 <!--[if IE 5]>     <style type="text/css"> @import url({"stylesheets/browsers/ie5.css"|ezdesign(no)});    </style> <![endif]-->
 <!--[if lte IE 7]> <style type="text/css"> @import url({"stylesheets/browsers/ie7lte.css"|ezdesign(no)}); </style> <![endif]-->

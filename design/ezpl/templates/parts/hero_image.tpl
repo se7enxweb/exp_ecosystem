@@ -10,6 +10,9 @@
      $hi_2880_webp="exp/img/admin-folder-edit-20261202-2880.webp"|ezimage( no )
      $hi_1440_jpg="exp/img/admin-folder-edit-20261202-1440.jpg"|ezimage( no )
      $hi_2880_jpg="exp/img/admin-folder-edit-20261202-2880.jpg"|ezimage( no )}
+{* For pagelayout.tpl: preload exactly the WebP candidate the <source> below will pick, before any stylesheet *}
+{ezpagedata_set( 'hero_preload_srcset', concat( $hi_1440_webp, ' 1440w, ', $hi_2880_webp, ' 2880w' ) )}
+{ezpagedata_set( 'hero_preload_sizes', '(max-width: 1400px) 100vw, 1320px' )}
 <div class="hero-slide">
     <a class="d-block js-hero-zoom" href="{$hi_2880_webp}" aria-haspopup="dialog" aria-controls="heroImageModal"
        aria-label="Open the screenshot full size: editing a folder in the Exponential 6.0.15 administration">

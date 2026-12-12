@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="{$site.http_equiv.Content-language|wash}">
+{* Page anchors (site.ini [PageAnchorSettings]): with InjectAssets=disabled their script and stylesheet are in the
+   packed bundles (page_head_script.tpl, page_head_style.tpl), so what covers the top of the window travels here
+   instead of on the script's own tag. *}
+{def $anchors_packed = and( ezini( 'PageAnchorSettings', 'PageAnchors', 'site.ini' )|eq( 'enabled' ),
+                            ezini( 'PageAnchorSettings', 'InjectAssets', 'site.ini' )|eq( 'disabled' ) )}
+<html lang="{$site.http_equiv.Content-language|wash}"{if $anchors_packed} data-exp-anchor-offset-selectors="{ezini( 'PageAnchorSettings', 'OffsetSelectors', 'site.ini' )|implode( ',' )|wash}" data-exp-anchor-offset-gap="{ezini( 'PageAnchorSettings', 'OffsetGap', 'site.ini' )|wash}"{/if}>
 
 <head>
   <meta charset="UTF-8">
@@ -46,9 +51,12 @@
      (layout.ini [text], text_pagelayout.tpl) *}
   {if is_set( $module_result.node_id )}<link rel="alternate" type="text/html" title="Text version (page content only)" href={concat( 'layout/set/text/', fetch( 'content', 'node', hash( 'node_id', $module_result.node_id ) ).url_alias )|ezurl( 'double', 'full' )} />{/if}
 
-  {* Preload the homepage hero image before any stylesheets so it starts on the first network slot. *}
-  {if and( is_set( $module_result.node_id ), eq( $module_result.node_id, $indexpage ) )}
-  <link rel="preload" as="image" type="image/webp" href={"exp/img/hero-6015.webp"|ezimage( no )} fetchpriority="high" />
+  {* Preload the home page hero before any stylesheet, so it starts on the first network slot. parts/hero_image.tpl
+     sets hero_preload_srcset (and _sizes) in the page data: the same WebP candidates and sizes as its <source>, so
+     the browser fetches exactly the file the picture will use. No href: a browser without imagesrcset would fetch a
+     second copy. *}
+  {if and( is_set( $pagedata.persistent_variable.hero_preload_srcset ), $pagedata.persistent_variable.hero_preload_srcset )}
+  <link rel="preload" as="image" type="image/webp" imagesrcset="{$pagedata.persistent_variable.hero_preload_srcset|wash}" imagesizes="{$pagedata.persistent_variable.hero_preload_sizes|wash}" fetchpriority="high" />
   {/if}
 
   <!-- Bootstrap: render-blocking on desktop to avoid a full style switch; print-onload fallback keeps mobile FCP fast -->
@@ -59,34 +67,40 @@
 
   <!-- Bootstrap Icons (already bundled in main.css) -->
 
-  <!-- PrismJS — only loaded when the page actually contains code blocks -->
+  {* PrismJS 1.30.0, served from the theme (javascript/prism, stylesheets/prism) and packed by ezjscore: one script
+     (core with markup/css/clike/javascript, bash, the autoloader) and one stylesheet (prism-tomorrow). Loaded only
+     when the page holds a block Prism highlights or styles (a language-* class); other languages come from
+     javascript/prism/components through the autoloader. The scripts are packed at level 1 (joined, not rewritten:
+     the files are minified already, and the optimizer's comment stripping would touch Prism's own patterns). *}
+  {def $prism_js = ezscriptfiles( array( 'prism/prism.min.js', 'prism/components/prism-bash.min.js', 'prism/plugins/autoloader/prism-autoloader.min.js' ), 1, true() )
+       $prism_css = ezcssfiles( array( 'prism/prism-tomorrow.min.css' ), 3, true() )}
+  <script data-prism-js="{$prism_js|implode( ' ' )|wash}" data-prism-css="{$prism_css|implode( ' ' )|wash}" data-prism-components="{'javascript/prism/components/prism-bash.min.js'|ezdesign( 'no' )|wash}">
   {literal}
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      if (!document.querySelector('pre, code[class*="language-"]')) return;
-
-      const theme = document.createElement("link");
-      theme.rel = "stylesheet";
-      theme.href = "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism-tomorrow.min.css";
-      theme.integrity = "sha256-GxX+KXGZigSK67YPJvbu12EiBx257zuZWr0AMiT1Kpg=";
-      theme.crossOrigin = "anonymous";
-      document.head.appendChild(theme);
-
-      const prism = document.createElement("script");
-      prism.src = "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js";
-      prism.async = true;
-      prism.crossOrigin = "anonymous";
-      prism.onload = function () {
-        const auto = document.createElement("script");
-        auto.src = "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js";
-        auto.async = true;
-        auto.crossOrigin = "anonymous";
-        document.body.appendChild(auto);
-      };
-      document.body.appendChild(prism);
-    });
-  </script>
+    (function () {
+      var self = document.currentScript;
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!self || !document.querySelector('[class*="language-"], code[class*="lang-"], [class*="lang-"] code')) return;
+        self.getAttribute("data-prism-css").split(" ").forEach(function (href) {
+          if (!href) return;
+          var link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          document.head.appendChild(link);
+        });
+        var components = self.getAttribute("data-prism-components").replace(/[^\/]*$/, "");
+        self.getAttribute("data-prism-js").split(" ").forEach(function (src) {
+          if (!src) return;
+          var script = document.createElement("script");
+          script.src = src;
+          script.async = false;
+          script.setAttribute("data-autoloader-path", components);
+          document.body.appendChild(script);
+        });
+      });
+    })();
   {/literal}
+  </script>
+  {undef $prism_js $prism_css}
 
   <!-- Custom Styles -->
   {include uri='design:page_head_style.tpl'}
@@ -203,7 +217,31 @@ var ezpReturnURL = {cond( is_set( $module_result.node_id ), $module_result.uri, 
   {include uri='design:page_head_script.tpl'}
 
   <!-- Google tag (gtag.js) -->
-  {'false'|bc_ga_urchin()}
+  {* The tags bc_ga_urchin() writes (bcwebsitestatistics.ini: account, script, host name) are kept inert in a
+     <template> and started after the page has loaded and painted (idle time after the load event), in the same
+     order, so the Google tag never competes with the page's own files for the first paint. *}
+  <template id="exp-deferred-gtag">{'false'|bc_ga_urchin()}</template>
+  {literal}
+  <script>
+    (function () {
+      function start() {
+        var holder = document.getElementById("exp-deferred-gtag");
+        if (!holder || !holder.content) return;
+        Array.prototype.forEach.call(holder.content.querySelectorAll("script"), function (inert) {
+          var script = document.createElement("script");
+          Array.prototype.forEach.call(inert.attributes, function (a) { script.setAttribute(a.name, a.value); });
+          if (!inert.hasAttribute("async")) script.async = false;
+          if (inert.textContent) script.textContent = inert.textContent;
+          document.body.appendChild(script);
+        });
+      }
+      function later() {
+        if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2000 }); else setTimeout(start, 1);
+      }
+      if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+    })();
+  </script>
+  {/literal}
   {/cache-block}
 
   {* This comment will be replaced with actual debug report (if debug is on). *}

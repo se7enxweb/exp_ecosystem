@@ -19,8 +19,14 @@
     'use strict';
     var root = document.documentElement;
     root.classList.add('exp-anchors-js');
-    // site.ini [PageAnchorSettings] OffsetSelectors, OffsetFallback, OffsetGap of the siteaccess (data-* of this tag)
-    var config = document.currentScript ? document.currentScript.dataset : {};
+    // site.ini [PageAnchorSettings] OffsetSelectors, OffsetFallback, OffsetGap of the siteaccess (data-* of this tag);
+    // when the script is part of a packed bundle (InjectAssets=disabled), the same values as data-exp-anchor-* of <html>
+    var own = document.currentScript ? document.currentScript.dataset : {};
+    var config = own.offsetSelectors !== undefined || own.offsetGap !== undefined || own.offsetFallback !== undefined ? own : {
+        offsetSelectors: root.getAttribute('data-exp-anchor-offset-selectors') || '',
+        offsetFallback: root.getAttribute('data-exp-anchor-offset-fallback') || '',
+        offsetGap: root.hasAttribute('data-exp-anchor-offset-gap') ? root.getAttribute('data-exp-anchor-offset-gap') : undefined
+    };
     var declared = config.offsetSelectors ? config.offsetSelectors : '';
     var fallback = config.offsetFallback || '';
     var GAP = config.offsetGap !== undefined && config.offsetGap !== '' ? parseInt(config.offsetGap, 10) || 0 : 8;
