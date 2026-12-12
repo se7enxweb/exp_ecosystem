@@ -151,10 +151,48 @@
             </button>
 
             <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
-                {* The whole menu with its submenus, rendered here and cached with the page's cache block (pagelayout.tpl),
-                   instead of the top row alone plus a request for navmenu/sub after the load (main.js GB.navMenu steps
-                   aside: no data-navmenu-src). navmenu/sub stays for anything that still asks for it. *}
-                {include uri='design:menu/dropdown.tpl' navmenu_full=true()}
+                {* The whole menu with its submenus, rendered here instead of the top row alone plus a request for
+                   navmenu/sub after the load (main.js GB.navMenu steps aside: no data-navmenu-src). navmenu/sub stays
+                   for anything that still asks for it.
+                   The menu has a cache block of its own, the same for every page: about 1200 queries when it is
+                   built, so inside the page's cache block (keyed by the page's address) every first visit of a page
+                   paid for it again (8 to 15 s per page and host). It is kept per host (its links are absolute), per
+                   siteaccess, per set of roles (what a visitor may see) and per context; a publish clears it like
+                   every cache block, and it is built again after a day at the latest. It is built without a current
+                   page; the script after it marks the current page and its sections, as the server did. *}
+                {cache-block keys=array( 'ezpl-header-menu', ezsys( 'hostname' ), $access_type.name, $user_hash, $ui_context, $pagedata.is_edit ) expiry=86400}
+                {include uri='design:menu/dropdown.tpl' navmenu_full=true() current_node_id=ezini( 'NodeSettings', 'RootNode', 'content.ini' )}
+                {/cache-block}
+                {* Marks the menu for the current page, before the menu is painted: "active" on the links of the page
+                   and of its sections, "current" on the page's own link (main.js GB.navMenu's rules); in the top row
+                   only the deepest section is "active", as the server-side menu did. View parameters such as
+                   /(offset)/20 belong to the page. *}
+                {literal}
+                <script>
+                  (function () {
+                    var list = document.querySelector('#navbarNav > ul.navbar-nav');
+                    if (!list) return;
+                    var clean = function (p) { return p.replace(/\/\(.*$/, '').replace(/\/+$/, ''); };
+                    var here = clean(location.pathname), top = null, topDepth = -1;
+                    Array.prototype.forEach.call(list.querySelectorAll('a[href]'), function (a) {
+                      var url;
+                      try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+                      var path = clean(url.pathname);
+                      if (url.host !== location.host || !path) return;
+                      var mine = path === here;
+                      if (!mine && here.indexOf(path + '/') !== 0) return;
+                      if (a.parentNode.parentNode === list) {
+                        if (mine) a.classList.add('current');
+                        if (path.split('/').length > topDepth) { top = a; topDepth = path.split('/').length; }
+                      } else {
+                        a.classList.add('active');
+                        if (mine) a.classList.add('current');
+                      }
+                    });
+                    if (top) top.classList.add('active');
+                  })();
+                </script>
+                {/literal}
                 <div
                     class="d-flex align-items-center justify-content-center justify-content-lg-end gap-3 gap-lg-2 cta-actions"
                 >

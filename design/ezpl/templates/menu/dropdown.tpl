@@ -67,9 +67,9 @@
       {elseif and( is_set( $item.data_map.show_children ), $item.data_map.show_children.data_int|not )}
         {set $level_2_items = array()}
       {elseif $newest_first_node_ids|contains( $item.data_map.location.content.main_node.node_id )}
-        {set $level_2_items = fetch('content', 'list', hash( 'parent_node_id', $item.data_map.location.content.main_node.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_2_limit))}
+        {set $level_2_items = fetch('content', 'list', hash( 'parent_node_id', $item.data_map.location.content.main_node.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_2_limit))}
       {else}
-        {set $level_2_items = fetch('content', 'list', hash( 'parent_node_id', $item.data_map.location.content.main_node.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_2_limit))}
+        {set $level_2_items = fetch('content', 'list', hash( 'parent_node_id', $item.data_map.location.content.main_node.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_2_limit))}
       {/if}
       {set $item_class = $item_class|append("nav-link")}
       {if and( $active_top_node_id|gt( 0 ), $item.data_map.location.content.main_node.node_id|eq( $active_top_node_id ) )}
@@ -152,9 +152,9 @@
                 {foreach $level_2_items as $key_2 => $item_2}
                   {set $item_class = array()}
                   {if $newest_first_node_ids|contains( $item_2.node_id )}
-                    {set $level_3_items = fetch('content', 'list', hash( 'parent_node_id', $item_2.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_3_limit))}
+                    {set $level_3_items = fetch('content', 'list', hash( 'parent_node_id', $item_2.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_3_limit))}
                   {else}
-                    {set $level_3_items = fetch('content', 'list', hash( 'parent_node_id', $item_2.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_3_limit))}
+                    {set $level_3_items = fetch('content', 'list', hash( 'parent_node_id', $item_2.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_3_limit))}
                   {/if}
                   {set $item_class = $item_class|append("nav-link")}
                   {if $current_node.object.main_node.path_array|contains($item_2.node_id)}
@@ -222,9 +222,9 @@
                             {foreach $level_3_items as $key_3 => $item_3}
                               {set $item_class = array()}
                               {if $newest_first_node_ids|contains( $item_3.node_id )}
-                                {set $level_4_items = fetch('content', 'list', hash( 'parent_node_id', $item_3.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_4_limit))}
+                                {set $level_4_items = fetch('content', 'list', hash( 'parent_node_id', $item_3.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_4_limit))}
                               {else}
-                                {set $level_4_items = fetch('content', 'list', hash( 'parent_node_id', $item_3.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_4_limit))}
+                                {set $level_4_items = fetch('content', 'list', hash( 'parent_node_id', $item_3.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_4_limit))}
                               {/if}
                               {set $item_class = $item_class|append("nav-link")}
                               {if $current_node.object.main_node.path_array|contains($item_3.node_id)}
@@ -292,9 +292,9 @@
                                         {foreach $level_4_items as $key_4 => $item_4}
                                           {set $item_class = array()}
                                           {if $newest_first_node_ids|contains( $item_4.node_id )}
-                                            {set $level_5_items = fetch('content', 'list', hash( 'parent_node_id', $item_4.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_5_limit))}
+                                            {set $level_5_items = fetch('content', 'list', hash( 'parent_node_id', $item_4.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_5_limit))}
                                           {else}
-                                            {set $level_5_items = fetch('content', 'list', hash( 'parent_node_id', $item_4.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_5_limit))}
+                                            {set $level_5_items = fetch('content', 'list', hash( 'parent_node_id', $item_4.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_5_limit))}
                                           {/if}
                                           {set $item_class = $item_class|append("nav-link")}
                                           {if $current_node.object.main_node.path_array|contains($item_4.node_id)}
@@ -362,9 +362,9 @@
                                                     {foreach $level_5_items as $key_5 => $item_5}
                                                       {set $item_class = array()}
                                                       {if $newest_first_node_ids|contains( $item_5.node_id )}
-                                                        {set $level_6_items = fetch('content', 'list', hash( 'parent_node_id', $item_5.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_6_limit))}
+                                                        {set $level_6_items = fetch('content', 'list', hash( 'parent_node_id', $item_5.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_6_limit))}
                                                       {else}
-                                                        {set $level_6_items = fetch('content', 'list', hash( 'parent_node_id', $item_5.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_6_limit))}
+                                                        {set $level_6_items = fetch('content', 'list', hash( 'parent_node_id', $item_5.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_6_limit))}
                                                       {/if}
                                                       {set $item_class = $item_class|append("nav-link")}
                                                       {if $current_node.object.main_node.path_array|contains($item_5.node_id)}
@@ -432,9 +432,9 @@
                                                                 {foreach $level_6_items as $key_6 => $item_6}
                                                                   {set $item_class = array()}
                                                                   {if $newest_first_node_ids|contains( $item_6.node_id )}
-                                                                    {set $level_7_items = fetch('content', 'list', hash( 'parent_node_id', $item_6.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_7_limit))}
+                                                                    {set $level_7_items = fetch('content', 'list', hash( 'parent_node_id', $item_6.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_7_limit))}
                                                                   {else}
-                                                                    {set $level_7_items = fetch('content', 'list', hash( 'parent_node_id', $item_6.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_7_limit))}
+                                                                    {set $level_7_items = fetch('content', 'list', hash( 'parent_node_id', $item_6.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_7_limit))}
                                                                   {/if}
                                                                   {set $item_class = $item_class|append("nav-link")}
                                                                   {if $current_node.object.main_node.path_array|contains($item_6.node_id)}
@@ -502,9 +502,9 @@
                                                                             {foreach $level_7_items as $key_7 => $item_7}
                                                                               {set $item_class = array()}
                                                                               {if $newest_first_node_ids|contains( $item_7.node_id )}
-                                                                                {set $level_8_items = fetch('content', 'list', hash( 'parent_node_id', $item_7.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_8_limit))}
+                                                                                {set $level_8_items = fetch('content', 'list', hash( 'parent_node_id', $item_7.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_8_limit))}
                                                                               {else}
-                                                                                {set $level_8_items = fetch('content', 'list', hash( 'parent_node_id', $item_7.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_8_limit))}
+                                                                                {set $level_8_items = fetch('content', 'list', hash( 'parent_node_id', $item_7.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_8_limit))}
                                                                               {/if}
                                                                               {set $item_class = $item_class|append("nav-link")}
                                                                               {if $current_node.object.main_node.path_array|contains($item_7.node_id)}
@@ -572,9 +572,9 @@
                                                                                         {foreach $level_8_items as $key_8 => $item_8}
                                                                                           {set $item_class = array()}
                                                                                           {if $newest_first_node_ids|contains( $item_8.node_id )}
-                                                                                            {set $level_9_items = fetch('content', 'list', hash( 'parent_node_id', $item_8.node_id, 'sort_by', array( 'published', false() ), 'limit', $level_9_limit))}
+                                                                                            {set $level_9_items = fetch('content', 'list', hash( 'parent_node_id', $item_8.node_id, 'sort_by', array( 'published', false() ), 'load_data_map', true(), 'limit', $level_9_limit))}
                                                                                           {else}
-                                                                                            {set $level_9_items = fetch('content', 'list', hash( 'parent_node_id', $item_8.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_9_limit))}
+                                                                                            {set $level_9_items = fetch('content', 'list', hash( 'parent_node_id', $item_8.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_9_limit))}
                                                                                           {/if}
                                                                                           {set $item_class = $item_class|append("nav-link")}
                                                                                           {if $current_node.object.main_node.path_array|contains($item_8.node_id)}
@@ -641,7 +641,7 @@
                                                                                                   <ul class="multi-dropdown-menu level-9">
                                                                                                     {foreach $level_9_items as $key_9 => $item_9}
                                                                                                       {set $item_class = array()
-                                                                                                        $level_10_items = fetch('content', 'list', hash( 'parent_node_id', $item_9.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_10_limit))}
+                                                                                                        $level_10_items = fetch('content', 'list', hash( 'parent_node_id', $item_9.node_id, 'sort_by', array( 'priority', false() ), 'load_data_map', true(), 'limit', $level_10_limit))}
                                                                                                       {set $item_class = $item_class|append("nav-link")}
                                                                                                       {if $current_node.object.main_node.path_array|contains($item_9.node_id)}
                                                                                                         {set $item_class = $item_class|append("active")}

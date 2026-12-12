@@ -143,9 +143,12 @@
                         <nav class="hero-slider-controls" aria-label="Slide pages"></nav>
                     </div>
 
+                    {* load_data_map: the attributes of every screenshot in one query instead of one query per
+                       screenshot (about 700 when the page was built) *}
                     {def $screenshotsNodeID=882
                              $slides=fetch( 'content', 'list', hash( 'parent_node_id', $screenshotsNodeID,
-                            'class_filter_type',  'include', 'class_filter_array', array( 'image' ) ) )}
+                            'class_filter_type',  'include', 'class_filter_array', array( 'image' ),
+                            'load_data_map', true() ) )}
                         <template id="hero-cms-slides" style="display:none;">
                             {foreach $slides as $index => $slide}
                                 {def $slide_img=$slide.data_map.image.content.screenshot}
