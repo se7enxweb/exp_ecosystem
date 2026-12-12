@@ -54,9 +54,10 @@
   {* Preload the home page hero before any stylesheet, so it starts on the first network slot. parts/hero_image.tpl
      sets hero_preload_srcset (and _sizes) in the page data: the same WebP candidates and sizes as its <source>, so
      the browser fetches exactly the file the picture will use. No href: a browser without imagesrcset would fetch a
-     second copy. *}
+     second copy. Only from 992px: on phones the preload scanner can pick a candidate before the viewport is known
+     (measured: Chromium on a Pixel 7 profile preloaded the 2880w file while the picture used the 1440w one). *}
   {if and( is_set( $pagedata.persistent_variable.hero_preload_srcset ), $pagedata.persistent_variable.hero_preload_srcset )}
-  <link rel="preload" as="image" type="image/webp" imagesrcset="{$pagedata.persistent_variable.hero_preload_srcset|wash}" imagesizes="{$pagedata.persistent_variable.hero_preload_sizes|wash}" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="{$pagedata.persistent_variable.hero_preload_srcset|wash}" imagesizes="{$pagedata.persistent_variable.hero_preload_sizes|wash}" media="(min-width: 992px)" fetchpriority="high" />
   {/if}
 
   <!-- Bootstrap: render-blocking on desktop to avoid a full style switch; print-onload fallback keeps mobile FCP fast -->
