@@ -1,0 +1,272 @@
+/* The Download page (override/templates/full/download.tpl, node 974): a browser-window product switcher, the
+   requirements matrix, the database list and the past releases. Uses the --sc-* tokens of stackcompare.css (light
+   and dark) and its .sc-dots, .sc-eyebrow, .sc-code and .sc-copy; the --dl-* tokens below have dark values under the
+   site's own [data-theme="dark"] switch. */
+
+:root {
+  --dl-tab-exp: #c2410c;
+  --dl-tab-nexus: #7c3aed;
+  --dl-tab-legacy: #2563eb;
+  --dl-tab-dxp: #b91c1c;
+  --dl-tab-basic: #0f766e;
+  --dl-badge-bg: #f1f2f6;
+  --dl-latest-bg: #dcfce7;
+  --dl-latest-ink: #14532d;
+  --dl-next-bg: #fef3c7;
+  --dl-next-ink: #78350f;
+  --dl-row-alt: #f8f9fc;
+  --dl-star: #f5b301;
+  --dl-star-edge: #b45309;
+  --dl-star-bg: #fff7d6;
+  --dl-star-ink: #78350f;
+}
+
+[data-theme="dark"] {
+  --dl-tab-exp: #fb923c;
+  --dl-tab-nexus: #a78bfa;
+  --dl-tab-legacy: #60a5fa;
+  --dl-tab-dxp: #f87171;
+  --dl-tab-basic: #2dd4bf;
+  --dl-badge-bg: #232733;
+  --dl-latest-bg: #14532d;
+  --dl-latest-ink: #dcfce7;
+  --dl-next-bg: #78350f;
+  --dl-next-ink: #fef3c7;
+  --dl-row-alt: #1b1e27;
+  --dl-star: #fcc934;
+  --dl-star-edge: #f59e0b;
+  --dl-star-bg: #3a2c08;
+  --dl-star-ink: #fde68a;
+}
+
+/* Exponential 6 is the recommended product: a large star beside its name, a small one on its tab */
+.dl-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.75rem; }
+.dl-name-row .dl-name { margin: 0; }
+.dl-recommended { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.35rem 1rem 0.35rem 0.4rem; border: 1px solid var(--dl-star-edge); border-radius: 999px; background: var(--dl-star-bg); color: var(--dl-star-ink); line-height: 1.2; }
+.dl-recommended span { display: flex; flex-direction: column; font-size: 0.8rem; }
+.dl-recommended b { font-size: 1rem; font-weight: 800; letter-spacing: 0.01em; }
+.dl-star { width: 3rem; height: 3rem; flex: none; fill: var(--dl-star); stroke: var(--dl-star-edge); stroke-width: 1; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgba(180, 83, 9, 0.35)); }
+.dl-tab-star-name { display: inline-flex; align-items: center; gap: 0.35rem; }
+.dl-star-sm { width: 1.1rem; height: 1.1rem; flex: none; fill: var(--dl-star); stroke: var(--dl-star-edge); stroke-width: 1.2; stroke-linejoin: round; }
+
+.dl-page { color: var(--sc-ink); padding: 2rem 0 3rem; }
+.dl-page code { padding: 0.08rem 0.35rem; border-radius: 5px; background: var(--sc-chrome); color: var(--sc-ink); font-size: 0.88em; overflow-wrap: anywhere; }
+.dl-page .sc-code pre code { padding: 0; background: none; color: inherit; font-size: inherit; }
+.dl-page a { color: var(--sc-accent); }
+
+/* ---------- header ---------- */
+.dl-head { text-align: center; margin-bottom: 2.5rem; }
+.dl-title { margin: 0 0 0.75rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; }
+.dl-lead { max-width: 48rem; margin: 0 auto; color: var(--sc-muted); font-size: 1.1rem; line-height: 1.6; }
+.dl-lead p { margin: 0 0 0.5rem; }
+.dl-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.dl-stats li { padding: 0.4rem 0.85rem; border: 1px solid var(--sc-line); border-radius: 999px; background: var(--sc-surface); color: var(--sc-muted); font-size: 0.9rem; }
+.dl-stats b { color: var(--sc-ink); }
+.dl-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.2rem; margin-top: 1.25rem; font-weight: 600; font-size: 0.95rem; }
+.dl-jump a { text-decoration: none; }
+.dl-jump a:hover, .dl-jump a:focus-visible { text-decoration: underline; }
+
+/* ---------- sections ---------- */
+.dl-section { margin: 0 0 3rem; scroll-margin-top: 6rem; }
+.dl-h2 { margin: 0 0 0.4rem; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; }
+.dl-sub { margin: 0 0 1.25rem; max-width: 52rem; color: var(--sc-muted); line-height: 1.6; }
+.dl-note { margin: 0.5rem 0 0; color: var(--sc-muted); font-size: 0.9rem; line-height: 1.55; }
+
+/* ---------- the window ---------- */
+.dl-window {
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius);
+  background: var(--sc-surface);
+  box-shadow: var(--sc-shadow);
+  overflow: hidden;
+}
+.dl-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  background: var(--sc-chrome);
+  border-bottom: 1px solid var(--sc-line);
+}
+.dl-address {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+  background: var(--sc-surface);
+  color: var(--sc-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dl-lock { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.5rem; border: 2px solid var(--sc-muted); border-radius: 2px; }
+.dl-live { flex: none; color: var(--sc-muted); font-size: 0.78rem; white-space: nowrap; }
+.dl-live.is-live::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.4rem; border-radius: 50%; background: #16a34a; vertical-align: 0.05rem; }
+
+/* tabs: radio inputs, no JavaScript */
+.dl-radio { position: absolute; opacity: 0; pointer-events: none; }
+.dl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem 0;
+  background: var(--sc-chrome);
+  border-bottom: 1px solid var(--sc-line);
+}
+.dl-tab {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 1rem 0.5rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-top: 3px solid transparent;
+  border-radius: 10px 10px 0 0;
+  color: var(--sc-muted);
+  font-weight: 700;
+  font-size: 0.93rem;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+}
+.dl-tab small { font-weight: 500; font-size: 0.75rem; }
+.dl-tab:hover { color: var(--sc-ink); }
+#dl-tab-exp:checked ~ .dl-tabs .dl-tab-exp,
+#dl-tab-nexus:checked ~ .dl-tabs .dl-tab-nexus,
+#dl-tab-legacy:checked ~ .dl-tabs .dl-tab-legacy,
+#dl-tab-dxp:checked ~ .dl-tabs .dl-tab-dxp,
+#dl-tab-basic:checked ~ .dl-tabs .dl-tab-basic {
+  background: var(--sc-surface);
+  border-color: var(--sc-line);
+  color: var(--sc-ink);
+}
+#dl-tab-exp:checked ~ .dl-tabs .dl-tab-exp { border-top-color: var(--dl-tab-exp); }
+#dl-tab-nexus:checked ~ .dl-tabs .dl-tab-nexus { border-top-color: var(--dl-tab-nexus); }
+#dl-tab-legacy:checked ~ .dl-tabs .dl-tab-legacy { border-top-color: var(--dl-tab-legacy); }
+#dl-tab-dxp:checked ~ .dl-tabs .dl-tab-dxp { border-top-color: var(--dl-tab-dxp); }
+#dl-tab-basic:checked ~ .dl-tabs .dl-tab-basic { border-top-color: var(--dl-tab-basic); }
+.dl-radio:focus-visible ~ .dl-tabs { outline: 2px solid var(--sc-accent); outline-offset: -2px; }
+
+.dl-panel { display: none; }
+#dl-tab-exp:checked ~ .dl-panels .dl-panel-exp,
+#dl-tab-nexus:checked ~ .dl-panels .dl-panel-nexus,
+#dl-tab-legacy:checked ~ .dl-panels .dl-panel-legacy,
+#dl-tab-dxp:checked ~ .dl-panels .dl-panel-dxp,
+#dl-tab-basic:checked ~ .dl-panels .dl-panel-basic { display: grid; }
+/* a direct link to a panel (#platform-nexus) selects its tab: javascript/download.js */
+
+.dl-panel {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: 1.75rem;
+  scroll-margin-top: 6rem;
+}
+.dl-main, .dl-side { min-width: 0; }
+.dl-kicker { margin: 0 0 0.25rem; color: var(--sc-accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.dl-panel-nexus .dl-kicker { color: var(--dl-tab-nexus); }
+.dl-panel-legacy .dl-kicker { color: var(--dl-tab-legacy); }
+.dl-panel-dxp .dl-kicker { color: var(--dl-tab-dxp); }
+.dl-panel-basic .dl-kicker { color: var(--dl-tab-basic); }
+.dl-name { margin: 0 0 0.75rem; font-size: 1.6rem; font-weight: 800; }
+.dl-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.dl-badge { display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px; background: var(--dl-badge-bg); color: var(--sc-ink); font-size: 0.8rem; font-weight: 600; text-decoration: none; }
+.dl-page a.dl-badge-latest, .dl-badge-latest { background: var(--dl-latest-bg); color: var(--dl-latest-ink); }
+.dl-page a.dl-badge-latest:hover, .dl-page a.dl-badge-latest:focus-visible { text-decoration: underline; }
+.dl-badge-next { background: var(--dl-next-bg); color: var(--dl-next-ink); }
+.dl-text { margin: 0 0 1rem; color: var(--sc-muted); line-height: 1.6; }
+.dl-facts { margin: 0 0 1.1rem; border-top: 1px solid var(--sc-line); }
+.dl-facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--sc-line); }
+.dl-facts dt { color: var(--sc-ink); font-weight: 700; font-size: 0.9rem; }
+.dl-facts dd { margin: 0; color: var(--sc-muted); font-size: 0.92rem; line-height: 1.5; }
+.dl-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dl-page .dl-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--sc-line);
+  border-radius: 10px;
+  background: var(--sc-surface);
+  color: var(--sc-ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.dl-page .dl-btn:hover, .dl-page .dl-btn:focus-visible { border-color: var(--sc-accent); color: var(--sc-accent); }
+.dl-page .dl-btn-primary { background: var(--sc-accent); border-color: var(--sc-accent); color: var(--sc-accent-ink); }
+.dl-page .dl-btn-primary:hover, .dl-page .dl-btn-primary:focus-visible { color: var(--sc-accent-ink); filter: brightness(1.08); }
+.dl-btn:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.dl-side .sc-code { margin: 0 0 0.25rem; }
+.dl-cmd-title { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.35rem; font-weight: 700; font-size: 0.95rem; }
+.dl-cmd-title:not(:first-child) { margin-top: 1.1rem; }
+.dl-tag { padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--sc-accent); color: var(--sc-accent-ink); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.dl-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 1.1rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid var(--sc-line); list-style: none; font-weight: 600; font-size: 0.92rem; }
+
+/* ---------- documentation call-out ---------- */
+.dl-docs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: 1.75rem;
+  border: 1px solid var(--sc-line);
+  border-left: 4px solid var(--sc-accent);
+  border-radius: var(--sc-radius);
+  background: var(--sc-surface);
+}
+.dl-docs-text, .dl-docs-links { min-width: 0; }
+.dl-docs-text p { margin: 0 0 0.9rem; color: var(--sc-muted); line-height: 1.6; }
+.dl-docs-text p.sc-eyebrow { margin-bottom: 0.4rem; color: var(--sc-accent); }
+.dl-docs-text b { color: var(--sc-ink); }
+.dl-docs-steps { margin: 0 0 1.1rem; padding-left: 1.3rem; color: var(--sc-muted); line-height: 1.55; }
+.dl-docs-steps li + li { margin-top: 0.35rem; }
+.dl-docs-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.6rem; align-content: start; margin: 0; padding: 0; list-style: none; }
+.dl-page .dl-docs-links a { display: block; height: 100%; padding: 0.8rem 0.95rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-bg); text-decoration: none; }
+.dl-page .dl-docs-links a:hover, .dl-page .dl-docs-links a:focus-visible { border-color: var(--sc-accent); }
+.dl-docs-links b { display: block; color: var(--sc-accent); }
+.dl-docs-links span { display: block; margin-top: 0.2rem; color: var(--sc-muted); font-size: 0.86rem; line-height: 1.4; }
+
+/* ---------- requirements matrix ---------- */
+.dl-table-wrap { overflow-x: auto; border: 1px solid var(--sc-line); border-radius: var(--sc-radius); background: var(--sc-surface); }
+.dl-matrix { width: 100%; min-width: 46rem; border-collapse: collapse; color: var(--sc-ink); font-size: 0.92rem; }
+.dl-matrix th, .dl-matrix td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--sc-line); text-align: left; vertical-align: top; line-height: 1.45; }
+.dl-matrix thead th { background: var(--sc-chrome); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sc-muted); }
+.dl-matrix tbody tr:nth-child(even) { background: var(--dl-row-alt); }
+.dl-matrix tbody tr:last-child th, .dl-matrix tbody tr:last-child td { border-bottom: 0; }
+.dl-matrix td { color: var(--sc-muted); }
+
+/* ---------- databases ---------- */
+.dl-db { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; counter-reset: dl-db; }
+.dl-db li { position: relative; padding: 0.9rem 1rem 0.9rem 3.1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); counter-increment: dl-db; }
+.dl-db li::before { content: counter(dl-db); position: absolute; left: 0.9rem; top: 0.9rem; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 800; font-size: 0.85rem; }
+.dl-db b { display: block; color: var(--sc-ink); }
+.dl-db span { display: block; margin-top: 0.15rem; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.45; }
+
+/* ---------- past releases ---------- */
+.dl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.dl-page .dl-cards a { display: block; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); text-decoration: none; }
+.dl-page .dl-cards a:hover, .dl-page .dl-cards a:focus-visible { border-color: var(--sc-accent); }
+.dl-cards b { display: block; color: var(--sc-accent); }
+.dl-cards span { display: block; margin-top: 0.25rem; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.45; }
+
+.dl-children { padding-top: 1.5rem; border-top: 1px solid var(--sc-line); }
+.dl-children .dl-h2 { margin-bottom: 1.25rem; }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 900px) {
+  .dl-panel, .dl-docs { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+}
+@media (max-width: 560px) {
+  .dl-page { padding-top: 1rem; }
+  .dl-live { display: none; }
+  .dl-tab { padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+  .dl-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .dl-panel { padding: 1rem; }
+}
+
+/* Platform Nexus: the four 7x release lines, newest first */
+.dl-lines { margin: 0 0 1.1rem; padding: 0; list-style: none; border-top: 1px solid var(--sc-line); }
+.dl-lines li { padding: 0.5rem 0; border-bottom: 1px solid var(--sc-line); color: var(--sc-muted); font-size: 0.9rem; line-height: 1.45; }
+.dl-lines b { color: var(--sc-ink); }
+.dl-lines span { display: inline-block; margin: 0 0.35rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--dl-badge-bg); color: var(--sc-ink); font-size: 0.8rem; font-weight: 600; }
+.dl-lines li:first-child span { background: var(--dl-latest-bg); color: var(--dl-latest-ink); }

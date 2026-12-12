@@ -1,0 +1,136 @@
+{def $startyear=1998}
+<footer class="footer-main">
+    <div class="container">
+      <div class="copyright-text">
+        {if $pagedesign.data_map.hide_powered_by.data_int|not}
+            Powered by <a href="https://exponential.se7enx.com" title="Exponential CMS Open Source Web Content Management">Exponential CMS{* Open Source Web Content Management *}</a>.
+        {/if}
+
+	Copyright &#169; {$startyear} - {currentdate()|datetime( 'custom', '%Y' )} <a href="https://se7enx.com">7x</a>{* ezini( 'SiteSettings', 'SiteName', 'site.ini' ) *}. All rights reserved.
+       </div>
+
+      {def $quotes_node_id=69144
+           $quotes=fetch('content','list', hash( 'parent_node_id', $quotes_node_id ) )
+	   $quote=$quotes.0}
+        <!-- Disclaimer: START -->
+        <div id="path" style="padding-bottom: 0.82rem;">
+	  {attribute_view_gui attribute=$quote.data_map.short_description}
+        </div>
+        <!-- Disclaimer: END -->
+
+        <div class="content-view-full">
+          <div class="class-folder">
+	    <div class="content-view-embed social-view-embed">
+              <div class="class-image">
+                <div class="attribute-image-powered-by">
+                  <a href="https://exponential.earth"><img src="/var/site/storage/images/media/images/powered-by-banners/powered-by-logo-exponential-png/1072750-1-eng-US/powered-by-logo-exponential-png_large.png" width="339" height="106" style="height: 3rem; width: 10rem; margin-top: 0.21rem; border: 0px;" alt="" title=""></a>
+                </div>
+              </div>
+             </div>
+           </div>
+
+      <div class="poweredby-text">
+        Powered by <a href="/ezinfo/about" title="Exponential CMS Open Source Web Content Management">Exponential</a> CMS Open Source Web Content Management
+      </div>
+{*
+      <div class="poweredby-text">
+        {if $pagedesign.data_map.footer_text.has_content}
+            {$pagedesign.data_map.footer_text.content}
+        {/if}
+      </div>
+*}
+
+	<div class="social-footer-toolbar">
+           <div class="social-footer-toolbar-item">
+               <a href="https://x.com/se7enxweb" title="x.com" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110"><i class="fa-brands fa-x-twitter fa-2xl"></i></a>
+	   </div>
+           <div class="social-footer-toolbar-item">
+               <a href="https://instagram.com/se7enxweb" title="instagram.com" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110"><i class="fa-brands fa-instagram fa-2xl"></i></a>
+	   </div>
+           <div class="social-footer-toolbar-item">
+               <a href="https://www.facebook.com/people/7x/61559920663779/" title="facebook.com" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110"><i class="fa-brands fa-facebook fa-2xl"></i></a>
+	   </div>
+          <div class="social-footer-toolbar-item">
+            <a href="https://github.com/sponsors/se7enxweb" title="github.com/sponsors/se7enxweb" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110" target="_blank">
+              <i class="fa-brands fa-github fa-2xl" style="color: #ffffff;"></i>
+            </a>
+          </div>
+          <div class="social-footer-toolbar-item">
+            <a href="https://patreon.com/7xweb" title="patreon.com/7xweb" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110" target="_blank">
+              <i class="fa-brands fa-patreon" style="color: #ffffff;"></i>
+            </a>
+          </div>
+          <div class="social-footer-toolbar-item">
+            <a href="https://paypal.me/7xweb" title="paypal.me/7xweb" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110" target="_blank">
+              <i class="fa-brands fa-paypal" style="color: #ffffff;"></i>
+            </a>
+          </div>
+          <div class="social-footer-toolbar-item">
+            <a href="https://www.paypal.com/donate/?hosted_button_id=PD8N8357F87NS" title="paypal.com/donate/7xweb" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110" target="_blank">
+              <i class="fa-brands fa-paypal" style="color: #ffffff;"></i>
+            </a>
+	  </div>
+	</div>
+
+	<br />
+        <div class="social-footer-toolbar">
+           <div class="social-footer-toolbar-item">
+            <a href="https://github.com/se7enxweb" title="github.com/se7enxweb" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110" target="_blank">
+              <i class="fa-brands fa-github" style="color: #ffffff;"></i>
+            </a>
+          </div>
+           <div class="social-footer-toolbar-item" >
+            <a href="https://gitlab.com/se7enx" title="gitlab.com/se7enx" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110" target="_blank">
+              <i class="fa-brands fa-gitlab" style="color: #ffffff;"></i>
+            </a>
+          </div>
+          <div class="social-footer-toolbar-item" >
+            <a href="https://youtube.com/@ExponentialCMSInsights" title="youtube.com/@ExponentialCMSInsights" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110" target="_blank">
+              <i class="fa-brands fa-youtube" style="color: #ffffff;"></i>
+            </a>
+          </div>
+        </div>
+	<br />
+        <div class="social-footer-toolbar">
+          <div class="social-footer-toolbar-item" >
+            <a href="https://t.me/exponentialcms" title="Share Exponential! Telegram Group : Community Support" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110">
+              <i class="fa-brands fa-telegram" style="color: #ffffff;"></i>
+            </a>
+          </div>
+          <div class="social-footer-toolbar-item" >
+            <a href="https://share.se7enx.com" title="Share Exponential! The Exponential Community" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110">
+              <i class="fa-brands fa-grav" style="color: #ffffff;"></i>
+            </a>
+          </div>
+	  <div class="social-footer-toolbar-item">
+	    <a href="https://exponential.earth/content/view/tagcloud/17312" title="Tag Cloud" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110">
+              <i class="fa fa-cloud" style="color: #ffffff;"></i>
+            </a>
+          </div>
+          <div class="social-footer-toolbar-item">
+            <a href="https://exponential.earth/content/view/sitemap/17312" title="Website Sitemap" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110">
+              <i class="fa fa-sitemap" style="color: #ffffff;"></i>
+            </a>
+          </div>
+          <div class="social-footer-toolbar-item">
+            <a href="/content/search" title="Website Search" class="bg-orange-500 text-white text-lg w-10 h-10 rounded-full inline-flex items-center justify-center transition-all duration-300 hover:bg-orange-600 hover:scale-110">
+              <i class="fas fa-search" style="color: #ffffff;"></i>
+            </a>
+          </div>
+
+        </div>
+
+
+
+      <div class="hosting-sponsor">
+          Proudly hosted by
+          <br />
+          <a href="http://se7enx.com" title="se7enx.com">se7enx.com</a>
+          <br />
+          <a href="https://se7enx.com" class="footer-logo">
+            <img src={'bc-icon.png'|ezimage} alt="Se7enx" border="0" width="65" height="65" style="position:relative;top:3px;padding-right:1px;" />
+          </a>
+        </div>
+
+    </div>
+</footer>

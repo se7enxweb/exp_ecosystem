@@ -1,0 +1,164 @@
+{def $root_node = fetch( 'content', 'node', hash( 'node_id', 68840 ) )
+  $top_menu_class_filter = ezini( 'MenuContentSettings', 'TopIdentifierList', 'menu.ini' )
+  $top_menu_items = fetch( 'content', 'list', hash('parent_node_id', $root_node.node_id,
+                                                  'sort_by', $root_node.sort_array,
+              'class_filter_type', 'include', 'class_filter_array', array('menu','link','folder'), 'ignore_visibility', false() ))
+  $top_menu_items_count = $top_menu_items|count()
+  $item_class = array()
+  $level_2_items = 0
+  $top_level_exclude_items = array( 17338, 65391 )
+  $level_2_limit = 24
+  $current_node_in_path = first_set($module_result.node_id, 0 )
+  $current_node_in_path_2 = first_set($module_result.node_id, 0 )}
+<ul class="navbar-nav mx-auto py-2 py-lg-0">
+  {if $top_menu_items_count}
+    {foreach $top_menu_items as $key => $item}
+      {if $top_level_exclude_items|contains( $item.node_id )}
+        {continue}
+      {/if}
+      {if and( $item.class_identifier|eq('folder'), $item.data_map.exclude_from_top_menu.content|eq( true() ) )}
+        {continue}
+      {/if}
+      {* $item.data_map.location.content|attribute(show,1) *}
+      {set $item_class = array()
+        $item_dropdown_class = array()
+        $level_2_items = fetch('content', 'list', hash( 'parent_node_id', $item.data_map.location.content.main_node.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_2_limit))}
+      {set $item_class = $item_class|append("nav-link")}
+      {if $current_node_in_path|eq($item.data_map.location.content.main_node.node_id)}
+        {set $item_class = $item_class|append("active")}
+      {/if}
+      {if $key|eq(0)}
+        {set $item_class = $item_class|append("firstli")}
+      {/if}
+      {if $top_menu_items_count|eq($key|inc)}
+        {set $item_class = $item_class|append("lastli")}
+      {/if}
+      {if $item.data_map.location.content.main_node.node_id|eq($current_node_id)}
+        {set $item_class = $item_class|append("current")}
+      {/if}
+      {if eq( $item.class_identifier, 'link')}
+        <li class="nav-item" id="node_id_{$item.node_id}">
+          <a 
+            {if eq( $ui_context, 'browse' )}
+              href={concat("content/browse/", $item.node_id)|ezurl}
+            {else}
+              href={$item.data_map.location.content|ezurl}
+              {if and( is_set( $item.data_map.open_in_new_window ), $item.data_map.open_in_new_window.data_int )}
+                target="_blank"
+              {/if}
+            {/if}
+            {if $pagedata.is_edit}
+              onclick="return false;"
+            {/if}
+              title="{$item.data_map.location.data_text|wash}"
+            {if $item_class}
+              class="{$item_class|implode(" ")}"
+            {/if}
+            rel={$item.url_alias|ezurl}>
+            {if $item.data_map.location.data_text}
+              {$item.data_map.location.data_text|wash()}
+            {else}
+              {$item.name|wash()}
+            {/if}
+          </a>
+        </li>
+      {else}
+        {* $item|attribute(show,1)}<hr /> *}
+        {if or( $item.data_map.location.content.main_node.children_count|eq(0), $item.data_map.location.content.main_node.node_id|eq( 180 ) )}
+          {*set $item_class=array()*}
+          <li class="nav-item">
+            <a
+              href="https://exponential.earth{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item.data_map.location.content.main_node.node_id)|ezurl(no)}{else}{$item.data_map.location.content.main_node.url_alias|ezurl(no)|explode('/ez-publish/')|implode('/')}{/if}"
+              {if $item_class}class="{$item_class|implode(" ")}"{/if}
+              {if $pagedata.is_edit}
+                onclick="return false;"
+              {/if}>
+              {if $item.data_map.location.content.main_node.data_map.name.content|ne( '' )}
+                {$item.data_map.location.content.main_node.data_map.name.content|wash()}
+              {else}
+                {$item.data_map.location.content.main_node.name|wash()}
+              {/if}
+            </a>
+          </li>
+        {else}
+          <li class="nav-item multi-dropdown">
+            <a
+              class="nav-link"
+              href="{if $item.data_map.location.content.main_node.class_identifier|eq('link')}{$item.data_map.location.content.main_node.data_map.location.content|ezurl(no)}{else}https://exponential.earth{$item.data_map.location.content.main_node.url_alias|ezurl(no)|explode('/ez-publish/')|implode('/')}{/if}"
+            >
+                {if $item.data_map.location.content.main_node.data_map.name.content|ne( '' )}
+                  {$item.data_map.location.content.main_node.data_map.name.content|wash()}
+                {else}
+                  {$item.data_map.location.content.main_node.name|wash()}
+                {/if}
+            </a>
+            <button type="button" class="multi-dropdown-toggle">
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            {if $level_2_items|count()}
+              <ul class="multi-dropdown-menu">
+                {foreach $level_2_items as $key => $item}
+                  {set $item_class = array()}
+                  {set $item_class = $item_class|append("nav-link")}
+                  {if $current_node_in_path_2|eq($item.node_id)}
+                    {set $item_class = $item_class|append("active")}
+                  {/if}
+                  {if $key|eq(0)}
+                    {set $item_class = $item_class|append("firstli")}
+                  {/if}
+                  {if $top_menu_items_count|eq( $key|inc )}
+                    {set $item_class = $item_class|append("lastli")}
+                  {/if}
+                  {if $item.node_id|eq( $current_node_id )}
+                    {set $item_class = $item_class|append("current")}
+                  {/if}
+                  {if eq( $item.class_identifier, 'link')}
+                    <li id="node_id_{$item.node_id}" class="nav-item">
+                      <a
+                        {if eq( $ui_context, 'browse' )} 
+                          href={concat("content/browse/", $item.node_id)|ezurl}
+                        {else}
+                          href={$item.data_map.location.content|ezurl}
+                          {if and( is_set( $item.data_map.open_in_new_window ), $item.data_map.open_in_new_window.data_int )}
+                            target="_blank"
+                          {/if}
+                        {/if}
+                        {if $pagedata.is_edit}
+                          onclick="return false;" 
+                        {/if}
+                        title="{$item.data_map.location.data_text|wash}"
+                        {if $item_class}
+                          class="{$item_class|implode(" ")}"
+                        {/if}
+                        rel={$item.url_alias|ezurl}>
+                          {if $item.data_map.location.data_text}
+                            {$item.data_map.location.data_text|wash()}
+                          {else}
+                            {$item.name|wash()}
+                          {/if}
+                      </a>
+                    </li>
+                  {else}
+                    <li class="nav-item">
+                      <a
+                        href="https://exponential.earth{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item.node_id)|ezurl(no)}{else}{$item.object.main_node.url_alias|ezurl(no)|explode('/ez-publish/')|implode('/')}{/if}"
+                        {if $item_class}
+                          class="{$item_class|implode(" ")}"
+                        {/if}
+                        {if $pagedata.is_edit}
+                          onclick="return false;"
+                        {/if}>
+                          {$item.name|wash()}
+                      </a>
+                    </li>
+                  {/if}
+                {/foreach}
+              </ul>
+            {/if}
+          </li>
+        {/if}
+      {/if}
+    {/foreach}
+  {/if}
+</ul>
+{undef $level_2_items $root_node $top_menu_items $item_class $top_menu_items_count $current_node_in_path $current_node_in_path_2}

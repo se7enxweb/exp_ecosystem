@@ -1,0 +1,518 @@
+{* Full view of the Download Statistics page (folder node 983, override.ini of the exp siteaccess,
+   [full_download_statistics_folder]). Laid out like the Download page (full/download.tpl): a header with pills and
+   jump links, a browser-window dashboard with CSS-only radio tabs (one per product group plus a table of all
+   repositories), the list of every se7enxweb package on Packagist and a call-out on how to read the figures.
+   Data: the template operators of extension/githubstats, which keep each answer on disk for CacheTTL (10 hours)
+   and ask again on the first render after that (an answer that failed is not kept, so it is asked again):
+     github_stats( repo, 'clones'|'views' )   GitHub traffic API, last 14 days (needs the configured token)
+     github_stats( repo, 'releases' )         GitHub releases, first page (30), newest first
+     packagist_stats( package )               Packagist package JSON: installs, and GitHub stars/watchers/forks
+                                              as Packagist last read them
+     packagist_user_packages( vendor, true )  every package of the vendor, sorted by total installs
+     sourceforge_stats( project )             SourceForge file downloads since the project was registered
+   A figure an operator did not return is shown as "not available", never as 0. Repositories without a Packagist
+   package or a SourceForge project do not call those operators at all.
+   Styles: stylesheets/download.css (dl-*) and stylesheets/download-statistics.css (ds-*).
+   javascript/download-statistics.js opens a tab from a direct link (#all-repositories) and sorts the table. *}
+{set-block scope=global variable=cache_ttl}7200{/set-block}
+<article class="dl-page ds-page">
+    <header class="dl-head">
+        <p class="sc-eyebrow">Open source, counted in the open</p>
+        <h1 class="dl-title">{$node.data_map.name.content|wash}</h1>
+        {if $node.object.data_map.short_description.has_content}
+        <div class="dl-lead">{attribute_view_gui attribute=$node.data_map.short_description}</div>
+        {/if}
+
+{cache-block keys=array( 'download_stats_dashboard_v3', $node.node_id ) expiry=7200}
+{def $repos=array(
+        hash( 'repo', 'exponential', 'name', 'Exponential 6', 'group', 'exp', 'package', 'se7enxweb/exponential', 'sf', 'exponentialcms', 'site', 'exponential.earth' ),
+        hash( 'repo', 'exponential-starter', 'name', 'Exponential Starter', 'group', 'exp', 'package', '', 'sf', 'exponential-starter', 'site', 'exponential.earth' ),
+        hash( 'repo', 'exponential-platform-legacy', 'name', 'Exponential Platform Legacy', 'group', 'platforms', 'package', 'se7enxweb/exponential-platform-legacy', 'sf', 'exponentialplatformlegacy', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponential-platform-nexus', 'name', 'Exponential Platform Nexus', 'group', 'platforms', 'package', 'se7enxweb/exponential-platform-nexus', 'sf', 'exponential-platform-nexus', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'cjw-exponential-platform-nexus', 'name', 'CJW Exponential Platform Nexus', 'group', 'platforms', 'package', '', 'sf', '', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponential-platform-dxp-skeleton', 'name', 'Exponential Platform DXP', 'group', 'platforms', 'package', 'se7enxweb/exponential-platform-dxp-skeleton', 'sf', '', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponential-platform-v4x-dxp-skeleton', 'name', 'Exponential Platform DXP 4.6', 'group', 'platforms', 'package', 'se7enxweb/exponential-platform-v4x-dxp-skeleton', 'sf', '', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponential-platform', 'name', 'Exponential Platform 3.2', 'group', 'platforms', 'package', 'se7enxweb/exponential-platform', 'sf', 'exponentialplatform', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponential-platform-legacy-starter', 'name', 'Platform Legacy Starter', 'group', 'starters', 'package', '', 'sf', 'exponential-platform-starter', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponential-platform-nexus-starter', 'name', 'Platform Nexus Starter', 'group', 'starters', 'package', '', 'sf', 'exponential-nexus-starter', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponential-platform-dxp-starter', 'name', 'Platform DXP Starter', 'group', 'starters', 'package', '', 'sf', 'exponential-dxp-starter', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'cjw-exponential-platform-nexus-starter', 'name', 'CJW Platform Nexus Starter', 'group', 'starters', 'package', '', 'sf', '', 'site', 'platform.exponential.earth' ),
+        hash( 'repo', 'exponentialbasic', 'name', 'Exponential Basic', 'group', 'basic', 'package', 'se7enxweb/exponentialbasic', 'sf', 'exponentialbasic', 'site', 'basic.exponential.earth' )
+     )
+     $groups=array(
+        hash( 'key', 'exp', 'label', 'Exponential 6', 'sub', 'the CMS and its starter', 'kicker', 'The CMS' ),
+        hash( 'key', 'platforms', 'label', 'Platforms', 'sub', 'Legacy, Nexus, DXP, 3.2', 'kicker', 'Symfony platform' ),
+        hash( 'key', 'starters', 'label', 'Starters', 'sub', 'ready to run', 'kicker', 'Ready to run starter' ),
+        hash( 'key', 'basic', 'label', 'Basic', 'sub', 'Exponential Basic', 'kicker', 'The simple CMS' )
+     )
+     $group_names=hash( 'exp', 'Exponential 6', 'platforms', 'Platforms', 'starters', 'Starters', 'basic', 'Basic' )
+     $rows=array()
+     $clones=array() $views=array() $rels=array() $pk=array() $sf=array()
+     $newest=array() $relcount=0 $assets=0 $assetdl=0
+     $t_clones=0 $t_clones_n=0 $t_views=0 $t_views_n=0 $t_sf=0 $t_sf_n=0 $sf_wanted=0
+     $built=currentdate()}
+
+{* ---------- collect: one pass over the operators ---------- *}
+{foreach $repos as $item}
+    {set $clones=github_stats( concat( 'se7enxweb/', $item.repo ), 'clones' )
+         $views=github_stats( concat( 'se7enxweb/', $item.repo ), 'views' )
+         $rels=github_stats( concat( 'se7enxweb/', $item.repo ), 'releases' )
+         $pk=array()
+         $sf=array()
+         $newest=array()
+         $relcount=0
+         $assets=0
+         $assetdl=0}
+    {if $item.package|ne( '' )}{set $pk=packagist_stats( $item.package )}{/if}
+    {if $item.sf|ne( '' )}{set $sf=sourceforge_stats( $item.sf ) $sf_wanted=inc( $sf_wanted )}{/if}
+    {if and( is_array( $rels ), is_set( $rels.error )|not )}
+        {foreach $rels as $rel}
+            {if and( is_set( $rel.tag_name ), $rel.draft|not )}
+                {set $relcount=inc( $relcount )}
+                {if $newest|not}{set $newest=$rel}{/if}
+                {foreach $rel.assets as $asset}
+                    {set $assets=inc( $assets ) $assetdl=sum( $assetdl, $asset.download_count )}
+                {/foreach}
+            {/if}
+        {/foreach}
+    {/if}
+    {if is_set( $clones.count )}{set $t_clones=sum( $t_clones, $clones.count ) $t_clones_n=inc( $t_clones_n )}{/if}
+    {if is_set( $views.count )}{set $t_views=sum( $t_views, $views.count ) $t_views_n=inc( $t_views_n )}{/if}
+    {if is_set( $sf.total )}{set $t_sf=sum( $t_sf, $sf.total ) $t_sf_n=inc( $t_sf_n )}{/if}
+    {set $rows=$rows|append( hash( 'item', $item, 'clones', $clones, 'views', $views, 'newest', $newest,
+                                   'relcount', $relcount, 'assets', $assets, 'assetdl', $assetdl,
+                                   'pk', $pk, 'sf', $sf ) )}
+{/foreach}
+
+{def $all_packages=packagist_user_packages( 'se7enxweb', true() )
+     $hidden_packages=array( 'se7enxweb/ezpublish-legacy-installer', 'se7enxweb/ezpublish', 'se7enxweb/ezpublishbasic' )
+     $listed=array()
+     $t_pk=0}
+{if is_set( $all_packages.packages )}
+    {foreach $all_packages.packages as $pkg_item}
+        {if $hidden_packages|contains( $pkg_item.name )|not}
+            {set $listed=$listed|append( $pkg_item ) $t_pk=sum( $t_pk, $pkg_item.details.downloads.total )}
+        {/if}
+    {/foreach}
+{/if}
+
+        <ul class="dl-stats">
+            <li><b>{$repos|count}</b> GitHub repositories</li>
+            <li>{if $t_clones_n|gt( 0 )}<b>{$t_clones|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> clones{else}Clones not available{/if} <span class="ds-pill-src">GitHub, 14 days{if and( $t_clones_n|gt( 0 ), $t_clones_n|lt( $repos|count ) )}, {$t_clones_n} of {$repos|count} answered{/if}</span></li>
+            <li>{if $t_views_n|gt( 0 )}<b>{$t_views|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> page views{else}Page views not available{/if} <span class="ds-pill-src">GitHub, 14 days{if and( $t_views_n|gt( 0 ), $t_views_n|lt( $repos|count ) )}, {$t_views_n} of {$repos|count} answered{/if}</span></li>
+            <li>{if $listed|count|gt( 0 )}<b>{$t_pk|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> Composer installs <span class="ds-pill-src">Packagist, all time, {$listed|count} packages</span>{else}Composer installs not available{/if}</li>
+            <li>{if $t_sf_n|gt( 0 )}<b>{$t_sf|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> downloads <span class="ds-pill-src">SourceForge, since registration{if $t_sf_n|lt( $sf_wanted )}, {$t_sf_n} of {$sf_wanted} answered{/if}</span>{else}SourceForge downloads not available{/if}</li>
+            {def $ix_pill=installer_stats( 30 )}
+            <li>{if $ix_pill.error|eq( '' )}<b>{$ix_pill.installs}</b> installs <span class="ds-pill-src"><a href="#installer">Exponential Installer</a>, 30 days</span>{else}Installer figures not available{/if}</li>
+            {undef $ix_pill}
+        </ul>
+        <nav class="dl-jump" aria-label="On this page">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#all-repositories">All repositories</a>
+            <a href="#installer">Installer</a>
+            <a href="#packagist">Packagist packages</a>
+            <a href="#reading">How to read the figures</a>
+            <a href="/download">Download</a>
+        </nav>
+    </header>
+
+    <section class="dl-section" id="dashboard" aria-labelledby="ds-dash-title">
+        <h2 class="dl-h2" id="ds-dash-title">Repositories at a glance</h2>
+        <p class="dl-sub">One tab per product group. Each card shows what GitHub, Packagist and SourceForge report for one
+            repository: traffic of the last 14 days, the newest release, and the Composer and SourceForge downloads.</p>
+
+        <div class="dl-window ds-window" id="ds-window">
+            <div class="dl-chrome">
+                <span class="sc-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="dl-address"><span class="dl-lock" aria-hidden="true"></span>github.com/se7enxweb &middot; packagist.org/packages/se7enxweb &middot; sourceforge.net</span>
+                <span class="dl-live">Built <time datetime="{$built|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{$built|datetime( 'custom', '%Y-%m-%d %H:%i' )} PT</time></span>
+            </div>
+
+            {foreach $groups as $index => $group}
+            <input type="radio" name="ds-tab" id="ds-tab-{$group.key}" class="dl-radio"{if $index|eq( 0 )} checked{/if}>
+            {/foreach}
+            <input type="radio" name="ds-tab" id="ds-tab-all" class="dl-radio">
+
+            <div class="dl-tabs">
+                {foreach $groups as $group}
+                <label for="ds-tab-{$group.key}" class="dl-tab ds-tab-{$group.key}">{$group.label}<small>{$group.sub}</small></label>
+                {/foreach}
+                <label for="ds-tab-all" class="dl-tab ds-tab-all">All repositories<small>one table, {$repos|count} rows</small></label>
+            </div>
+
+            <div class="ds-panels">
+                {foreach $groups as $group}
+                <section class="ds-panel ds-panel-{$group.key}" id="stats-{$group.key}" aria-label="{$group.label|wash}">
+                    <div class="ds-cards">
+                    {foreach $rows as $row}{if $row.item.group|eq( $group.key )}
+                        <article class="ds-card" id="repo-{$row.item.repo}">
+                            <p class="dl-kicker">{$group.kicker|wash}</p>
+                            <h3 class="ds-card-name"><a href="https://github.com/se7enxweb/{$row.item.repo}">{$row.item.name|wash}</a></h3>
+                            <p class="ds-card-repo">se7enxweb/{$row.item.repo}</p>
+                            <div class="dl-badges">
+                                {if $row.newest}
+                                <a class="dl-badge dl-badge-latest" href="{$row.newest.html_url|wash}">Newest release <b>{$row.newest.tag_name|wash}</b></a>
+                                <span class="dl-badge">Released <time datetime="{$row.newest.published_at|extract_left( 10 )|wash}">{$row.newest.published_at|extract_left( 10 )|wash}</time></span>
+                                <span class="dl-badge">{if $row.relcount|ge( 30 )}30 or more{else}{$row.relcount}{/if} releases</span>
+                                {else}
+                                <span class="dl-badge">Releases not available</span>
+                                {/if}
+                            </div>
+                            <div class="ds-metrics">
+                                <div>
+                                    <p class="ds-label">Clones</p>
+                                    {if is_set( $row.clones.count )}
+                                    <p class="ds-value"><b>{$row.clones.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b><span>{$row.clones.uniques} unique cloners, last 14 days, GitHub</span></p>
+                                    {else}
+                                    <p class="ds-value"><span class="ds-na">not available</span><span>GitHub traffic, last 14 days</span></p>
+                                    {/if}
+                                </div>
+                                <div>
+                                    <p class="ds-label">Page views</p>
+                                    {if is_set( $row.views.count )}
+                                    <p class="ds-value"><b>{$row.views.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b><span>{$row.views.uniques} unique visitors, last 14 days, GitHub</span></p>
+                                    {else}
+                                    <p class="ds-value"><span class="ds-na">not available</span><span>GitHub traffic, last 14 days</span></p>
+                                    {/if}
+                                </div>
+                                <div>
+                                    <p class="ds-label">Composer installs</p>
+                                    {if is_set( $row.pk.package.downloads.total )}
+                                    <p class="ds-value"><b>{$row.pk.package.downloads.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b><span>{$row.pk.package.downloads.monthly|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )} monthly, {$row.pk.package.downloads.daily} daily, Packagist</span></p>
+                                    {elseif $row.item.package|eq( '' )}
+                                    <p class="ds-value"><span class="ds-na">not available</span><span>not published on Packagist</span></p>
+                                    {else}
+                                    <p class="ds-value"><span class="ds-na">not available</span><span>Packagist did not answer</span></p>
+                                    {/if}
+                                </div>
+                                <div>
+                                    <p class="ds-label">SourceForge</p>
+                                    {if is_set( $row.sf.total )}
+                                    <p class="ds-value"><b>{$row.sf.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b><span>downloads since {$row.sf.start_date|extract_left( 10 )|wash}</span></p>
+                                    {elseif $row.item.sf|eq( '' )}
+                                    <p class="ds-value"><span class="ds-na">not available</span><span>no SourceForge project</span></p>
+                                    {else}
+                                    <p class="ds-value"><span class="ds-na">not available</span><span>SourceForge did not answer</span></p>
+                                    {/if}
+                                </div>
+                                <div class="ds-metric-wide">
+                                    <p class="ds-label">Stars, watchers, forks</p>
+                                    {if is_set( $row.pk.package.github_stars )}
+                                    <p class="ds-value"><b>{$row.pk.package.github_stars} / {$row.pk.package.github_watchers} / {$row.pk.package.github_forks}</b><span>GitHub, as Packagist last read them</span></p>
+                                    {else}
+                                    <p class="ds-value"><span class="ds-na">not available</span><span>reported through Packagist only</span></p>
+                                    {/if}
+                                </div>
+                                {if $row.assets|gt( 0 )}
+                                <div class="ds-metric-wide">
+                                    <p class="ds-label">Release file downloads</p>
+                                    <p class="ds-value"><b>{$row.assetdl}</b><span>{$row.assets} attached files, GitHub</span></p>
+                                </div>
+                                {/if}
+                            </div>
+                            <ul class="dl-links">
+                                <li><a href="https://github.com/se7enxweb/{$row.item.repo}">GitHub</a></li>
+                                <li><a href="https://github.com/se7enxweb/{$row.item.repo}/releases">Releases</a></li>
+                                {if $row.item.package|ne( '' )}<li><a href="https://packagist.org/packages/{$row.item.package}">Packagist</a></li>{/if}
+                                {if $row.item.sf|ne( '' )}<li><a href="https://sourceforge.net/projects/{$row.item.sf}/">SourceForge</a></li>{/if}
+                                <li><a href="https://{$row.item.site}/">{$row.item.site}</a></li>
+                            </ul>
+                        </article>
+                    {/if}{/foreach}
+                    </div>
+                </section>
+                {/foreach}
+
+                <section class="ds-panel ds-panel-all" id="all-repositories" aria-labelledby="ds-all-title">
+                    <h3 class="ds-panel-title" id="ds-all-title">All repositories</h3>
+                    <p class="dl-note ds-table-note">Ordered by product group; select a column heading to sort. <b>n/a</b>: not available. Clones and views: GitHub, last 14 days. Installs: Packagist, all time. Stars: as Packagist last read them. SourceForge: since registration.</p>
+                    <div class="dl-table-wrap">
+                        <table class="dl-matrix ds-table" id="ds-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" data-ds-sort="text">Repository</th>
+                                    <th scope="col" data-ds-sort="text">Group</th>
+                                    <th scope="col" data-ds-sort="text">Newest release</th>
+                                    <th scope="col" class="ds-num" data-ds-sort="num">Clones</th>
+                                    <th scope="col" class="ds-num" data-ds-sort="num">Unique cloners</th>
+                                    <th scope="col" class="ds-num" data-ds-sort="num">Views</th>
+                                    <th scope="col" class="ds-num" data-ds-sort="num">Stars</th>
+                                    <th scope="col" class="ds-num" data-ds-sort="num">Composer installs</th>
+                                    <th scope="col" class="ds-num" data-ds-sort="num">SourceForge</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {foreach $rows as $row}
+                                <tr>
+                                    <th scope="row"><a href="#repo-{$row.item.repo}">{$row.item.name|wash}</a></th>
+                                    <td>{$group_names[$row.item.group]|wash}</td>
+                                    <td data-ds-value="{if $row.newest}{$row.newest.published_at|wash}{/if}">{if $row.newest}<a href="{$row.newest.html_url|wash}">{$row.newest.tag_name|wash}</a> <span class="ds-date">{$row.newest.published_at|extract_left( 10 )|wash}</span>{else}<span class="ds-na">n/a</span>{/if}</td>
+                                    {if is_set( $row.clones.count )}<td class="ds-num" data-ds-value="{$row.clones.count}">{$row.clones.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td><td class="ds-num" data-ds-value="{$row.clones.uniques}">{$row.clones.uniques}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td><td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
+                                    {if is_set( $row.views.count )}<td class="ds-num" data-ds-value="{$row.views.count}">{$row.views.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
+                                    {if is_set( $row.pk.package.github_stars )}<td class="ds-num" data-ds-value="{$row.pk.package.github_stars}">{$row.pk.package.github_stars}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
+                                    {if is_set( $row.pk.package.downloads.total )}<td class="ds-num" data-ds-value="{$row.pk.package.downloads.total}">{$row.pk.package.downloads.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
+                                    {if is_set( $row.sf.total )}<td class="ds-num" data-ds-value="{$row.sf.total}">{$row.sf.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
+                                </tr>
+                            {/foreach}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <p class="dl-note">Built {$built|datetime( 'custom', '%Y-%m-%d %H:%i' )} Pacific time from the server's copies of the
+            GitHub, Packagist and SourceForge answers. Each copy is renewed when it is older than 10 hours, and this page
+            is rebuilt every 2 hours, so a figure can be up to 12 hours old.</p>
+    </section>
+
+    {* 2026-12-05: the Exponential Installer (install.exponential.earth). installer_stats() (extension githubstats,
+       classes/installerstatsoperator.php) reads the installer's public statistics API, the figures its landing page
+       shows: daily aggregates only, never a single install, no addresses. Copies are kept for 90 minutes and renewed by
+       the cronjob part ezerefreshdownloadstatistics; this block is rebuilt every 2 hours like the dashboard above.
+       Styles: download-statistics.css (ds-ix-*). *}
+    {cache-block keys=array( 'download_stats_installer_v2', $node.node_id ) expiry=7200}
+    {def $ix=installer_stats( 30 )
+         $ix_built=currentdate()}
+    <section class="dl-section ds-ix" id="installer" aria-labelledby="ds-ix-title">
+        <p class="sc-eyebrow">One command, signed and checked</p>
+        <h2 class="dl-h2" id="ds-ix-title">Exponential Installer</h2>
+        <p class="dl-sub">The <a href="https://install.exponential.earth/">Exponential Installer</a> installs Exponential with
+            one command: PHP, the code, a database, the site and a web server, ready to sign in to in a few minutes. These
+            are its public figures for the last 30 days, as <a href="https://install.exponential.earth/#stats">its own
+            statistics</a> show them: daily totals only, never a single install.</p>
+
+        <div class="sc-code ds-ix-cmd">
+            <button type="button" class="sc-copy" data-copy="#ds-ix-line" aria-label="Copy the Linux and macOS install command">Copy</button>
+<pre id="ds-ix-line"><code>curl -fsSL https://install.exponential.earth/installer.sh | sh</code></pre>
+        </div>
+        <p class="dl-sub">On Windows 10, 11 or Server 2019 and later, as administrator, in the Command Prompt or PowerShell
+            (or use WSL with the line above):</p>
+        <div class="sc-code ds-ix-cmd">
+            <button type="button" class="sc-copy" data-copy="#ds-ix-line-win" aria-label="Copy the Windows Command Prompt install command">Copy</button>
+<pre id="ds-ix-line-win"><code>curl -fsSLo %TEMP%\exp-installer.bat https://install.exponential.earth/installer.bat &amp;&amp; %TEMP%\exp-installer.bat</code></pre>
+        </div>
+        <div class="sc-code ds-ix-cmd">
+            <button type="button" class="sc-copy" data-copy="#ds-ix-line-ps" aria-label="Copy the Windows PowerShell install command">Copy</button>
+<pre id="ds-ix-line-ps"><code>irm https://install.exponential.earth/install.ps1 | iex</code></pre>
+        </div>
+
+        <div class="dl-window ds-window ds-ix-window">
+            <div class="dl-chrome">
+                <span class="sc-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="dl-address"><span class="dl-lock" aria-hidden="true"></span>install.exponential.earth/api/v1/stats</span>
+                <span class="dl-live">Built <time datetime="{$ix_built|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{$ix_built|datetime( 'custom', '%Y-%m-%d %H:%i' )} PT</time></span>
+            </div>
+            {if $ix.error|ne( '' )}
+            <p class="dl-note ds-ix-body"><span class="ds-na">not available</span>: the installer's statistics did not answer when this page was built.</p>
+            {else}
+            <div class="ds-ix-body">
+                <div class="ds-metrics ds-ix-metrics">
+                    <div>
+                        <p class="ds-label">Installs</p>
+                        <p class="ds-value"><b>{$ix.installs}</b><span>started, {$ix.from} to {$ix.to}</span></p>
+                    </div>
+                    <div>
+                        <p class="ds-label">Success rate</p>
+                        {if $ix.success_pct|ne( '' )}
+                        <p class="ds-value"><b>{$ix.success_pct}%</b><span>finished without an error, from opt-in reports</span></p>
+                        {else}
+                        <p class="ds-value"><span class="ds-na">not available</span><span>no opt-in reports yet</span></p>
+                        {/if}
+                    </div>
+                    <div>
+                        <p class="ds-label">Median quickstart</p>
+                        {if $ix.median|ne( '' )}
+                        <p class="ds-value"><b>{$ix.median}</b><span>from start to a running site</span></p>
+                        {else}
+                        <p class="ds-value"><span class="ds-na">not available</span><span>no opt-in reports yet</span></p>
+                        {/if}
+                    </div>
+                    <div>
+                        <p class="ds-label">Most used</p>
+                        <p class="ds-value"><b>{if $ix.top_php|ne( '' )}{$ix.top_php|wash}{else}n/a{/if}</b><span>{if $ix.top_os|ne( '' )}on {$ix.top_os|wash}{else}system not reported{/if}</span></p>
+                    </div>
+                </div>
+
+                <figure class="ds-ix-chart">
+                    <figcaption class="ds-label">Installs started per day, {$ix.from} to {$ix.to} (UTC){if $ix.days_max|gt( 0 )}, the busiest day {$ix.days_max}{/if}</figcaption>
+                    <svg class="ds-ix-bars" viewBox="0 0 {$ix.days_width} 60" preserveAspectRatio="none" role="img" aria-label="Installs started per day, last 30 days">
+                        {foreach $ix.days as $d}
+                        <rect class="{if $d.hits|gt( 0 )}ds-ix-bar{else}ds-ix-bar-zero{/if}" x="{$d.x|sum( 1 )}" y="{if $d.hits|gt( 0 )}{$d.y}{else}58{/if}" width="8" height="{if $d.hits|gt( 0 )}{$d.h}{else}2{/if}"><title>{$d.label|wash}: {$d.hits}</title></rect>
+                        {/foreach}
+                    </svg>
+                    <div class="ds-ix-axis" aria-hidden="true"><span>{$ix.days[0].label|wash}</span><span>{$ix.days[$ix.days|count|dec].label|wash}</span></div>
+                </figure>
+
+                <div class="ds-ix-tables">
+                    <div>
+                        <h3 class="ds-panel-title">Installer versions</h3>
+                        <div class="dl-table-wrap"><table class="dl-matrix ds-ix-table">
+                            <thead><tr><th scope="col">Version</th><th scope="col" class="ds-num">Requests</th><th scope="col" class="ds-num">Share</th></tr></thead>
+                            <tbody>
+                            {foreach $ix.versions as $v}
+                                <tr><th scope="row">{$v.key|wash}</th><td class="ds-num">{$v.hits}</td><td class="ds-num">{$v.pct}%</td></tr>
+                            {/foreach}
+                            {if $ix.other_versions|gt( 0 )}
+                                <tr><th scope="row">Test and pre-release builds</th><td class="ds-num">{$ix.other_versions}</td><td class="ds-num">{if $ix.versions_total|gt( 0 )}{$ix.other_versions|mul( 100 )|div( $ix.versions_total )|round}{else}0{/if}%</td></tr>
+                            {/if}
+                            </tbody>
+                        </table></div>
+                    </div>
+                    <div>
+                        <h3 class="ds-panel-title">Quickstart or a recipe</h3>
+                        <div class="dl-table-wrap"><table class="dl-matrix ds-ix-table">
+                            <thead><tr><th scope="col">Recipe</th><th scope="col" class="ds-num">Fetched</th><th scope="col" class="ds-num">Share</th></tr></thead>
+                            <tbody>
+                            {foreach $ix.recipes as $r}
+                                <tr><th scope="row">{$r.key|wash}{if $r.key|eq( 'quickstart' )} <span class="dl-badge">default</span>{/if}</th><td class="ds-num">{$r.hits}</td><td class="ds-num">{$r.pct}%</td></tr>
+                            {/foreach}
+                            </tbody>
+                        </table></div>
+                    </div>
+                    <div>
+                        <h3 class="ds-panel-title">Systems</h3>
+                        <div class="dl-table-wrap"><table class="dl-matrix ds-ix-table">
+                            <thead><tr><th scope="col">System</th><th scope="col" class="ds-num">Requests</th><th scope="col" class="ds-num">Share</th></tr></thead>
+                            <tbody>
+                            {foreach $ix.os as $o}
+                                <tr><th scope="row">{$o.key|wash}</th><td class="ds-num">{$o.hits}</td><td class="ds-num">{$o.pct}%</td></tr>
+                            {/foreach}
+                            </tbody>
+                        </table></div>
+                    </div>
+                </div>
+            </div>
+            {/if}
+        </div>
+        <p class="dl-note">Installs are the installer's downloads of its launcher, each the start of an install. The success
+            rate and the quickstart time come only from the reports people choose to send at the end of an install.
+            Versions and systems count the installer's requests that said which they were; recipes count the recipes it
+            fetched. The installer keeps no addresses: <a href="https://install.exponential.earth/#privacy">what it counts
+            and what it never keeps</a>.</p>
+        <ul class="dl-links ds-ix-links">
+            <li><a href="https://install.exponential.earth/">install.exponential.earth</a></li>
+            <li><a href="https://install.exponential.earth/#docs">Installer documentation</a></li>
+            <li><a href="https://github.com/se7enxweb/exponential-installer#readme">Commands and recipes</a></li>
+            <li><a href="https://github.com/se7enxweb/exponential-installer">Source on GitHub</a></li>
+        </ul>
+    </section>
+    {undef $ix $ix_built}
+    {/cache-block}
+
+    <section class="dl-section" id="packagist" aria-labelledby="ds-pk-title">
+        <h2 class="dl-h2" id="ds-pk-title">Every se7enxweb package on Packagist</h2>
+        <p class="dl-sub">All Composer packages published by se7enxweb, ordered by total installs as Packagist counts them:
+            {$listed|count} packages{if $listed|count|gt( 0 )}, <b>{$t_pk|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> installs in all{/if}.</p>
+        {if $listed|count|gt( 0 )}
+        <input type="checkbox" id="ds-pk-all" class="dl-radio">
+        <div class="dl-table-wrap">
+            <table class="dl-matrix ds-pk-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ds-num">#</th>
+                        <th scope="col">Package</th>
+                        <th scope="col" class="ds-num">Total</th>
+                        <th scope="col" class="ds-num">Monthly</th>
+                        <th scope="col" class="ds-num">Daily</th>
+                        <th scope="col" class="ds-num">Stars</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {foreach $listed as $n => $pkg_item max 25}
+                    <tr>
+                        <td class="ds-num">{inc( $n )}</td>
+                        <th scope="row"><a href="https://packagist.org/packages/{$pkg_item.name|wash}">{$pkg_item.name|wash}</a>{if $pkg_item.details.description}<span class="ds-desc">{$pkg_item.details.description|shorten( 140 )|wash}</span>{/if}</th>
+                        <td class="ds-num">{$pkg_item.details.downloads.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
+                        <td class="ds-num">{$pkg_item.details.downloads.monthly|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
+                        <td class="ds-num">{$pkg_item.details.downloads.daily}</td>
+                        <td class="ds-num">{if is_set( $pkg_item.details.github_stars )}{$pkg_item.details.github_stars}{else}<span class="ds-na">n/a</span>{/if}</td>
+                    </tr>
+                {/foreach}
+                </tbody>
+                {if $listed|count|gt( 25 )}
+                <tbody class="ds-more">
+                {foreach $listed as $n => $pkg_item offset 25}
+                    <tr>
+                        <td class="ds-num">{inc( $n )}</td>
+                        <th scope="row"><a href="https://packagist.org/packages/{$pkg_item.name|wash}">{$pkg_item.name|wash}</a>{if $pkg_item.details.description}<span class="ds-desc">{$pkg_item.details.description|shorten( 140 )|wash}</span>{/if}</th>
+                        <td class="ds-num">{$pkg_item.details.downloads.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
+                        <td class="ds-num">{$pkg_item.details.downloads.monthly|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
+                        <td class="ds-num">{$pkg_item.details.downloads.daily}</td>
+                        <td class="ds-num">{if is_set( $pkg_item.details.github_stars )}{$pkg_item.details.github_stars}{else}<span class="ds-na">n/a</span>{/if}</td>
+                    </tr>
+                {/foreach}
+                </tbody>
+                {/if}
+            </table>
+        </div>
+        {if $listed|count|gt( 25 )}
+        <label for="ds-pk-all" class="dl-btn ds-more-btn"><span class="ds-more-show">Show all {$listed|count} packages</span><span class="ds-more-hide">Show the top 25 only</span></label>
+        {/if}
+        {else}
+        <p class="dl-note"><span class="ds-na">not available</span>: Packagist did not answer when this page was built.</p>
+        {/if}
+    </section>
+
+{undef $repos $groups $group_names $rows $clones $views $rels $pk $sf $newest $relcount $assets $assetdl
+       $t_clones $t_clones_n $t_views $t_views_n $t_sf $t_sf_n $sf_wanted $built
+       $all_packages $hidden_packages $listed $t_pk}
+{/cache-block}
+
+    <section class="dl-section dl-docs" id="reading" aria-labelledby="ds-read-title">
+        <div class="dl-docs-text">
+            <p class="sc-eyebrow">Sources and periods</p>
+            <h2 class="dl-h2" id="ds-read-title">How to read the figures</h2>
+            <ol class="dl-docs-steps">
+                <li><b>Clones and page views</b> come from GitHub's traffic API and cover the last 14 days only; GitHub keeps no older traffic.</li>
+                <li><b>Composer installs</b> are Packagist's counts: all time, monthly and daily, as Packagist reports them.</li>
+                <li><b>SourceForge downloads</b> count every file download since the project was registered on SourceForge.</li>
+                <li><b>Stars, watchers and forks</b> are GitHub's numbers as Packagist last read them, so they are shown only for repositories published on Packagist; Packagist's fork count can differ from GitHub's.</li>
+                <li><b>Installer figures</b> are the Exponential Installer's public statistics for the last 30 days: daily totals of its own requests, and success rate and quickstart time from opt-in reports only.</li>
+                <li>GitHub does not count downloads of a release's source archives (zip, tar.gz), so a release download figure appears only where files are attached to a release.</li>
+            </ol>
+            {if $node.object.data_map.description.has_content}
+            <div class="ds-desc-attr">{attribute_view_gui attribute=$node.data_map.description}</div>
+            {/if}
+        </div>
+        <ul class="dl-docs-links">
+            <li><a href="/download"><b>Download</b><span>Every product with its newest release and install command</span></a></li>
+            <li><a href="https://install.exponential.earth/"><b>Exponential Installer</b><span>Install Exponential with one command, and its public statistics</span></a></li>
+            <li><a href="https://doc.exponential.earth/exphelp/viewer/install/README.md"><b>Installation book</b><span>Requirements, getting the code, the console install</span></a></li>
+            <li><a href="https://github.com/se7enxweb"><b>GitHub</b><span>All se7enxweb repositories</span></a></li>
+            <li><a href="https://packagist.org/packages/se7enxweb/"><b>Packagist</b><span>All se7enxweb Composer packages</span></a></li>
+            <li><a href="https://sourceforge.net/projects/exponentialcms/"><b>SourceForge</b><span>Exponential file releases</span></a></li>
+        </ul>
+    </section>
+
+    {if $node.object.data_map.show_children.data_int}
+        {def $page_limit = 20
+             $children = fetch_alias( 'children', hash( 'parent_node_id', $node.node_id,
+                                                        'offset', $view_parameters.offset,
+                                                        'sort_by', $node.sort_array,
+                                                        'class_filter_type', 'exclude',
+                                                        'class_filter_array', array( 'infobox' ),
+                                                        'limit', $page_limit ) )
+             $children_count = fetch_alias( 'children_count', hash( 'parent_node_id', $node.node_id,
+                                                                    'class_filter_type', 'exclude',
+                                                                    'class_filter_array', array( 'infobox' ) ) )}
+        {if $children_count}
+        <section class="dl-section dl-children" id="more" aria-labelledby="ds-more-title">
+            <h2 class="dl-h2" id="ds-more-title">More</h2>
+            {foreach $children as $child}
+                {node_view_gui view='line' content_node=$child}
+            {/foreach}
+            {include name=navigator
+                     uri='design:navigator/google.tpl'
+                     page_uri=$node.url_alias
+                     item_count=$children_count
+                     view_parameters=$view_parameters
+                     item_limit=$page_limit}
+        </section>
+        {/if}
+        {undef $page_limit $children $children_count}
+    {/if}
+
+    {if $node.view_count|ge( 2 )}
+    <p class="dl-note ds-views">This page has been viewed {$node.view_count} times.</p>
+    {/if}
+</article>

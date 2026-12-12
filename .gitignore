@@ -1,0 +1,32 @@
+# Backups made before hand edits on the live site
+*.bak
+*.bak-*
+*.bak.*
+*.before-*
+*.orig
+*.rej
+*~
+
+# Editor and operating system files
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Caches and build output
+cache/
+.sass-cache/
+node_modules/
+*.log
+
+# Data written on the live site by scheduled jobs
+/design/ezpl/data/catalog-report.json
+/design/ezpl/data/statuses.json
+/design/ezpl/javascript/github-activity.json
+
+# Local settings and secrets
+.env
+.env.*
+*.pem
+*.key
+settings/override/

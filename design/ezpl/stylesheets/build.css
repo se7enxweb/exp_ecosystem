@@ -1,0 +1,194 @@
+/* The Build page (override/templates/full/build.tpl, node 4266): two browser windows with CSS-only radio tabs (ways
+   to start, developer tools), the ready-made features, the product family, guides by role, running in production,
+   extensions and help. Colors come only from the existing tokens: --sc-* of stackcompare.css and --dl-* of
+   download.css, which both have dark values under the site's [data-theme="dark"] switch; this file adds no color of
+   its own. Shared pieces from stackcompare.css: .sc-eyebrow, .sc-dots, .sc-code, .sc-copy. */
+
+.bd-page { color: var(--sc-ink); padding: 2rem 0 3rem; }
+.bd-page code { padding: 0.08rem 0.35rem; border-radius: 5px; background: var(--sc-chrome); color: var(--sc-ink); font-size: 0.88em; overflow-wrap: anywhere; }
+.bd-page .sc-code pre code { padding: 0; background: none; color: inherit; font-size: inherit; }
+.bd-page a { color: var(--sc-accent); }
+
+/* ---------- header ---------- */
+.bd-head { text-align: center; margin-bottom: 2.75rem; }
+.bd-title { margin: 0 0 0.75rem; font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 800; line-height: 1.1; }
+.bd-lead { max-width: 50rem; margin: 0 auto; color: var(--sc-muted); font-size: 1.12rem; line-height: 1.6; }
+.bd-lead p { margin: 0 0 0.5rem; }
+.bd-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.bd-stats li { padding: 0.4rem 0.85rem; border: 1px solid var(--sc-line); border-radius: 999px; background: var(--sc-surface); color: var(--sc-muted); font-size: 0.9rem; }
+.bd-stats b { color: var(--sc-ink); }
+.bd-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.2rem; margin-top: 1.25rem; font-weight: 600; font-size: 0.95rem; }
+.bd-jump a { text-decoration: none; }
+.bd-jump a:hover, .bd-jump a:focus-visible { text-decoration: underline; }
+
+/* ---------- sections ---------- */
+.bd-section { margin: 0 0 3.25rem; scroll-margin-top: 6rem; }
+.bd-section .sc-eyebrow { color: var(--sc-accent); }
+.bd-h2 { margin: 0 0 0.4rem; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; }
+.bd-h3 { margin: 2rem 0 0.4rem; font-size: 1.25rem; font-weight: 800; scroll-margin-top: 6rem; }
+.bd-sub { margin: 0 0 1.25rem; max-width: 54rem; color: var(--sc-muted); line-height: 1.6; }
+.bd-note { margin: 0.75rem 0 0; color: var(--sc-muted); font-size: 0.9rem; line-height: 1.55; }
+
+/* ---------- the windows ---------- */
+.bd-window { border: 1px solid var(--sc-line); border-radius: var(--sc-radius); background: var(--sc-surface); box-shadow: var(--sc-shadow); overflow: hidden; }
+.bd-chrome { display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 1rem; background: var(--sc-chrome); border-bottom: 1px solid var(--sc-line); }
+.bd-address { flex: 1; min-width: 0; overflow: hidden; padding: 0.35rem 0.9rem; border: 1px solid var(--sc-line); border-radius: 999px; background: var(--sc-surface); color: var(--sc-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; white-space: nowrap; text-overflow: ellipsis; }
+.bd-lock { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.5rem; border: 2px solid var(--sc-muted); border-radius: 2px; }
+.bd-chrome-note { flex: none; color: var(--sc-muted); font-size: 0.78rem; white-space: nowrap; }
+
+/* tabs: radio inputs, no JavaScript */
+.bd-radio { position: absolute; opacity: 0; pointer-events: none; }
+.bd-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 0.75rem 0; background: var(--sc-chrome); border-bottom: 1px solid var(--sc-line); }
+.bd-tab { display: flex; flex-direction: column; padding: 0.55rem 1rem 0.5rem; border: 1px solid transparent; border-bottom: 0; border-top: 3px solid transparent; border-radius: 10px 10px 0 0; color: var(--sc-muted); font-weight: 700; font-size: 0.93rem; line-height: 1.25; cursor: pointer; user-select: none; }
+.bd-tab small { font-weight: 500; font-size: 0.75rem; }
+.bd-tab:hover { color: var(--sc-ink); }
+.bd-radio:focus-visible ~ .bd-tabs { outline: 2px solid var(--sc-accent); outline-offset: -2px; }
+
+#bd-start-composer:checked ~ .bd-tabs .bd-tab-composer,
+#bd-start-github:checked ~ .bd-tabs .bd-tab-github,
+#bd-start-starter:checked ~ .bd-tabs .bd-tab-starter,
+#bd-start-release:checked ~ .bd-tabs .bd-tab-release,
+#bd-tool-console:checked ~ .bd-tabs .bd-tab-console,
+#bd-tool-upgrade:checked ~ .bd-tabs .bd-tab-upgrade,
+#bd-tool-migrations:checked ~ .bd-tabs .bd-tab-migrations,
+#bd-tool-velocity:checked ~ .bd-tabs .bd-tab-velocity,
+#bd-tool-rad:checked ~ .bd-tabs .bd-tab-rad,
+#bd-tool-layouts:checked ~ .bd-tabs .bd-tab-layouts { background: var(--sc-surface); border-color: var(--sc-line); color: var(--sc-ink); }
+#bd-start-composer:checked ~ .bd-tabs .bd-tab-composer { border-top-color: var(--dl-tab-exp); }
+#bd-start-github:checked ~ .bd-tabs .bd-tab-github { border-top-color: var(--dl-tab-legacy); }
+#bd-start-starter:checked ~ .bd-tabs .bd-tab-starter { border-top-color: var(--dl-tab-basic); }
+#bd-start-release:checked ~ .bd-tabs .bd-tab-release { border-top-color: var(--dl-tab-nexus); }
+#bd-tool-console:checked ~ .bd-tabs .bd-tab-console { border-top-color: var(--dl-tab-exp); }
+#bd-tool-upgrade:checked ~ .bd-tabs .bd-tab-upgrade { border-top-color: var(--dl-tab-legacy); }
+#bd-tool-migrations:checked ~ .bd-tabs .bd-tab-migrations { border-top-color: var(--dl-tab-nexus); }
+#bd-tool-velocity:checked ~ .bd-tabs .bd-tab-velocity { border-top-color: var(--dl-tab-dxp); }
+#bd-tool-rad:checked ~ .bd-tabs .bd-tab-rad { border-top-color: var(--dl-tab-basic); }
+#bd-tool-layouts:checked ~ .bd-tabs .bd-tab-layouts { border-top-color: var(--sc-g-commerce); }
+
+.bd-panel { display: none; }
+#bd-start-composer:checked ~ .bd-panels .bd-panel-composer,
+#bd-start-github:checked ~ .bd-panels .bd-panel-github,
+#bd-start-starter:checked ~ .bd-panels .bd-panel-starter,
+#bd-start-release:checked ~ .bd-panels .bd-panel-release,
+#bd-tool-console:checked ~ .bd-panels .bd-panel-console,
+#bd-tool-upgrade:checked ~ .bd-panels .bd-panel-upgrade,
+#bd-tool-migrations:checked ~ .bd-panels .bd-panel-migrations,
+#bd-tool-velocity:checked ~ .bd-panels .bd-panel-velocity,
+#bd-tool-rad:checked ~ .bd-panels .bd-panel-rad,
+#bd-tool-layouts:checked ~ .bd-panels .bd-panel-layouts { display: grid; }
+/* a direct link to a panel (#start-github, #tool-velocity) selects its tab: javascript/build.js */
+
+.bd-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem; padding: 1.75rem; scroll-margin-top: 6rem; }
+.bd-main, .bd-side { min-width: 0; }
+.bd-kicker { margin: 0 0 0.25rem; color: var(--sc-accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.bd-name { margin: 0 0 0.75rem; font-size: 1.5rem; font-weight: 800; }
+.bd-text { margin: 0 0 1rem; color: var(--sc-muted); line-height: 1.6; }
+.bd-steps { margin: 0 0 1rem; padding-left: 1.3rem; color: var(--sc-muted); line-height: 1.55; }
+.bd-steps b { color: var(--sc-ink); }
+.bd-steps li + li { margin-top: 0.3rem; }
+.bd-side .sc-code, .bd-main .sc-code { margin: 0 0 0.25rem; }
+.bd-cmd-title { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.35rem; font-weight: 700; font-size: 0.95rem; }
+.bd-cmd-title:not(:first-child) { margin-top: 1.1rem; }
+.bd-tag { padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--sc-accent); color: var(--sc-accent-ink); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.bd-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 1.1rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid var(--sc-line); list-style: none; font-weight: 600; font-size: 0.92rem; }
+
+/* screenshots in the tools window: light or dark to match the page */
+.bd-shot { min-width: 0; margin: 0; }
+.bd-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-chrome); }
+.bd-shot .bd-shot-dark { display: none; }
+[data-theme="dark"] .bd-shot .bd-shot-light { display: none; }
+[data-theme="dark"] .bd-shot .bd-shot-dark { display: block; }
+.bd-shot figcaption { margin-top: 0.5rem; color: var(--sc-muted); font-size: 0.86rem; line-height: 1.45; }
+
+/* ---------- prose: the object's description ---------- */
+.bd-prose { max-width: 60rem; margin-left: auto; margin-right: auto; padding: 2rem 2.25rem; border: 1px solid var(--sc-line); border-left: 4px solid var(--sc-accent); border-radius: var(--sc-radius); background: var(--sc-surface); color: var(--sc-ink); line-height: 1.7; }
+.bd-prose h2 { margin: 0 0 0.75rem; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; }
+.bd-prose h3 { margin: 1.6rem 0 0.5rem; font-size: 1.2rem; font-weight: 800; }
+.bd-prose p, .bd-prose li { color: var(--sc-muted); }
+.bd-prose p { margin: 0 0 1rem; }
+.bd-prose strong, .bd-prose b { color: var(--sc-ink); }
+.bd-prose ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+.bd-prose li + li { margin-top: 0.3rem; }
+.bd-prose img { display: block; max-width: 100%; height: auto; margin: 1rem auto 0.25rem; border: 1px solid var(--sc-line); border-radius: 12px; }
+.bd-prose em { color: var(--sc-muted); font-size: 0.9rem; }
+
+/* ---------- ready-made features ---------- */
+.bd-features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.bd-features li { padding: 0.95rem 1.05rem; border: 1px solid var(--sc-line); border-top: 3px solid var(--sc-accent); border-radius: 12px; background: var(--sc-surface); }
+.bd-features b { display: block; color: var(--sc-ink); }
+.bd-features span { display: block; margin-top: 0.3rem; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.5; }
+.bd-more { margin-top: 0.9rem; }
+.bd-more summary { display: inline-block; padding: 0.5rem 0.95rem; border: 1px solid var(--sc-line); border-radius: 10px; background: var(--sc-surface); color: var(--sc-accent); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+.bd-more summary:hover, .bd-more summary:focus-visible { border-color: var(--sc-accent); }
+.bd-more[open] summary { margin-bottom: 0.9rem; }
+
+/* ---------- product family ---------- */
+.bd-family { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.bd-fam { display: flex; flex-direction: column; min-width: 0; padding: 1.2rem 1.25rem; border: 1px solid var(--sc-line); border-top: 4px solid var(--dl-tab-exp); border-radius: var(--sc-radius); background: var(--sc-surface); }
+.bd-fam-nexus { border-top-color: var(--dl-tab-nexus); }
+.bd-fam-legacy { border-top-color: var(--dl-tab-legacy); }
+.bd-fam-dxp { border-top-color: var(--dl-tab-dxp); }
+.bd-fam-basic { border-top-color: var(--dl-tab-basic); }
+.bd-fam-nexus .bd-kicker { color: var(--dl-tab-nexus); }
+.bd-fam-legacy .bd-kicker { color: var(--dl-tab-legacy); }
+.bd-fam-dxp .bd-kicker { color: var(--dl-tab-dxp); }
+.bd-fam-basic .bd-kicker { color: var(--dl-tab-basic); }
+.bd-fam h3 { margin: 0 0 0.6rem; font-size: 1.2rem; font-weight: 800; }
+.bd-fam p { margin: 0 0 0.8rem; color: var(--sc-muted); font-size: 0.92rem; line-height: 1.55; }
+.bd-fam p.bd-kicker { margin-bottom: 0.25rem; font-size: 0.72rem; }
+/* Exponential 6 is the recommended product: the star badge of download.css and a gold ring around its card */
+.bd-fam-star { box-shadow: 0 0 0 2px var(--dl-star-edge); }
+.bd-fam p.dl-recommended { align-self: flex-start; margin: 0 0 0.8rem; color: var(--dl-star-ink); font-size: inherit; line-height: 1.2; }
+.bd-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.bd-badge { display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px; background: var(--dl-badge-bg); color: var(--sc-ink); font-size: 0.8rem; font-weight: 600; text-decoration: none; }
+.bd-page a.bd-badge-latest, .bd-badge-latest { background: var(--dl-latest-bg); color: var(--dl-latest-ink); text-decoration: none; }
+.bd-page a.bd-badge-latest:hover, .bd-page a.bd-badge-latest:focus-visible { text-decoration: underline; }
+.bd-badge-next { background: var(--dl-next-bg); color: var(--dl-next-ink); }
+.bd-fam p.bd-fam-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: auto 0 0; padding-top: 0.75rem; border-top: 1px solid var(--sc-line); font-weight: 700; }
+
+/* ---------- link cards: starters, guides, run, extensions ---------- */
+.bd-cards, .bd-roles, .bd-run { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.bd-page .bd-cards a, .bd-page .bd-roles a, .bd-page .bd-run a { display: block; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); text-decoration: none; }
+.bd-page .bd-cards a:hover, .bd-page .bd-cards a:focus-visible,
+.bd-page .bd-roles a:hover, .bd-page .bd-roles a:focus-visible,
+.bd-page .bd-run a:hover, .bd-page .bd-run a:focus-visible { border-color: var(--sc-accent); }
+.bd-cards b, .bd-roles b, .bd-run b { display: block; color: var(--sc-accent); }
+.bd-cards span, .bd-roles span, .bd-run span { display: block; margin-top: 0.25rem; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.45; }
+.bd-cards i { font-style: normal; color: var(--sc-ink); }
+.bd-roles a { border-left: 3px solid var(--sc-accent); }
+.bd-run { counter-reset: bd-run; }
+.bd-run li { counter-increment: bd-run; }
+.bd-page .bd-run a { position: relative; padding-left: 3.1rem; }
+.bd-run a::before { content: counter(bd-run); position: absolute; left: 0.9rem; top: 0.95rem; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 800; font-size: 0.85rem; }
+
+/* ---------- help ---------- */
+.bd-help { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.75rem; padding: 1.75rem; border: 1px solid var(--sc-line); border-left: 4px solid var(--sc-accent); border-radius: var(--sc-radius); background: var(--sc-surface); }
+.bd-help-text, .bd-help-links { min-width: 0; }
+.bd-help-text p { margin: 0 0 0.9rem; color: var(--sc-muted); line-height: 1.6; }
+.bd-help-text p.sc-eyebrow { margin-bottom: 0.4rem; }
+.bd-help-text b { color: var(--sc-ink); }
+.bd-help-steps { margin: 0 0 1.1rem; padding-left: 1.3rem; color: var(--sc-muted); line-height: 1.55; }
+.bd-help-steps li + li { margin-top: 0.35rem; }
+.bd-help-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.6rem; align-content: start; margin: 0; padding: 0; list-style: none; }
+.bd-page .bd-help-links a { display: block; height: 100%; padding: 0.8rem 0.95rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-bg); text-decoration: none; }
+.bd-page .bd-help-links a:hover, .bd-page .bd-help-links a:focus-visible { border-color: var(--sc-accent); }
+.bd-help-links b { display: block; color: var(--sc-accent); }
+.bd-help-links span { display: block; margin-top: 0.2rem; color: var(--sc-muted); font-size: 0.86rem; line-height: 1.4; }
+.bd-page .bd-btn { display: inline-flex; align-items: center; padding: 0.5rem 0.95rem; border: 1px solid var(--sc-line); border-radius: 10px; background: var(--sc-surface); color: var(--sc-ink); font-weight: 700; font-size: 0.88rem; text-decoration: none; }
+.bd-page .bd-btn-primary { background: var(--sc-accent); border-color: var(--sc-accent); color: var(--sc-accent-ink); }
+.bd-page .bd-btn-primary:hover, .bd-page .bd-btn-primary:focus-visible { color: var(--sc-accent-ink); filter: brightness(1.08); }
+.bd-btn:focus-visible, .bd-more summary:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.bd-give { margin: 0 0 1rem; text-align: center; color: var(--sc-muted); }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 900px) {
+  .bd-panel, .bd-help { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+  .bd-prose { padding: 1.5rem 1.25rem; }
+}
+@media (max-width: 560px) {
+  .bd-page { padding-top: 1rem; }
+  .bd-chrome-note { display: none; }
+  .bd-tab { padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+  .bd-panel { padding: 1rem; }
+}

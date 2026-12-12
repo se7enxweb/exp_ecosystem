@@ -1,0 +1,73 @@
+/* The Partner page (override/templates/full/partner.tpl, node 949, /partner), 2026-12-05. Benefits first: a header with
+   the offer and the call to action, the benefit cards, the eight levels as cards, how to join, the questions, one
+   closing call to action. Parts: templates/parts/partner/{benefits,levels,steps,faq}.tpl. Builds on download.css
+   (.dl-page, .dl-head, .dl-stats, .dl-section, .dl-h2, .dl-sub, .dl-kicker, .dl-btn, .dl-note, .dl-links), the --sc-*
+   tokens of stackcompare.css and the cm-path cards of community.css. The --pt-* tokens below have dark values under the
+   site's own [data-theme="dark"] switch. Two level columns below 1100px, one column below 560px. */
+
+:root {
+  --pt-mark: #7c3aed;
+  --pt-mark-bg: #f5f3ff;
+  --pt-band-bg: #fff4ed;
+}
+
+[data-theme="dark"] {
+  --pt-mark: #a78bfa;
+  --pt-mark-bg: #221a38;
+  --pt-band-bg: #2a1b14;
+}
+
+/* hero and calls to action */
+.pt-hero .dl-title { max-width: 52rem; margin-left: auto; margin-right: auto; }
+.pt-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.5rem 0 0.25rem; }
+.dl-page .pt-cta { padding: 0.8rem 1.4rem; font-size: 1rem; border-radius: 12px; }
+.dl-page .dl-btn-primary.pt-cta { box-shadow: 0 10px 24px -12px var(--sc-accent); }
+
+/* benefits: the cm-path cards in a grid */
+.pt-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pt-benefits .cm-path-text b { color: var(--sc-ink); }
+
+/* levels as cards */
+.pt-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.pt-level { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1.1rem 1.1rem 1.2rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); }
+.pt-level-mark { border: 2px solid var(--pt-mark); background: var(--pt-mark-bg); }
+.pt-level-name { margin: 0; color: var(--sc-ink); font-size: 1.25rem; font-weight: 800; }
+.pt-price { margin: 0.35rem 0 0.5rem; color: var(--sc-muted); font-size: 0.9rem; }
+.pt-price b { color: var(--sc-ink); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+.pt-level-who { margin: 0 0 0.75rem; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.5; }
+.pt-level-facts { flex: 1; margin: 0 0 1rem; padding: 0; list-style: none; border-top: 1px solid var(--sc-line); font-size: 0.85rem; }
+.pt-level-facts li { padding: 0.38rem 0; border-bottom: 1px solid var(--sc-line); color: var(--sc-muted); line-height: 1.4; }
+.pt-level-flag { margin: 0 0 0.75rem; color: var(--pt-mark); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.dl-page .pt-level-order { align-self: flex-start; }
+
+/* how to join */
+.pt-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; counter-reset: pt-step; }
+.pt-steps li { position: relative; min-width: 0; padding: 2.9rem 1rem 1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); counter-increment: pt-step; }
+.pt-steps li::before { content: counter(pt-step); position: absolute; top: 0.85rem; left: 1rem; display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 800; font-size: 0.9rem; }
+.pt-steps b { display: block; margin-bottom: 0.3rem; color: var(--sc-ink); }
+.pt-steps span { display: block; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.5; }
+
+/* the questions */
+.pt-faq { display: grid; gap: 0.6rem; max-width: 56rem; }
+.pt-faq details { border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); }
+.pt-faq summary { padding: 0.9rem 1.1rem; color: var(--sc-ink); font-weight: 700; cursor: pointer; }
+.pt-faq summary:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.pt-faq details p { margin: 0; padding: 0 1.1rem 1rem; color: var(--sc-muted); line-height: 1.6; }
+
+/* the closing call to action */
+.pt-band { margin: 0 0 2.5rem; padding: 2.25rem 1.5rem; border: 1px solid var(--sc-line); border-radius: var(--sc-radius); background: var(--pt-band-bg); text-align: center; }
+.pt-band > p { max-width: 40rem; margin: 0 auto 1.25rem; color: var(--sc-muted); line-height: 1.6; }
+.pt-band .pt-band-note { margin: 1rem auto 0; font-size: 0.9rem; }
+.pt-more { justify-content: center; }
+
+@media (max-width: 1100px) {
+  .pt-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pt-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pt-benefits, .pt-levels, .pt-steps { grid-template-columns: minmax(0, 1fr); }
+  .dl-page .pt-cta { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,63 @@
+ezecosystem: the exponential.earth design (design/ezpl)
+=======================================================
+
+The key pages
+-------------
+
+Most key pages of exponential.earth are full-view overrides in design/ezpl/override/templates/full/, matched by node
+in settings/siteaccess/exp/override.ini.append.php (and the exp_feed, exp_login, exp_packages and exp_search copies).
+They share the stylesheets download.css (dl-*), community.css (cm-*) and stackcompare.css (--sc-* tokens, light and
+dark under [data-theme="dark"]); a page adds its own stylesheet only for what those cannot do. No inline CSS: styles go
+in design/ezpl/stylesheets/ and are listed in [StylesheetSettings] FrontendCSSFileList of the exp siteaccess
+design.ini; scripts go in design/ezpl/javascript/ and [JavaScriptSettings] JavaScriptList. No ?v= on asset links.
+
+The Projects page (/about/projects, node 909), 2026-12-03
+---------------------------------------------------------
+
+Lists every extension package with an official status: Officially Supported (those not built in), Officially
+Approved and Official Community Project, in three tabs, grouped by category, with a client-side search. Deprecated
+packages, default-installed packages and anything that is not an exponential-extension are never shown; the
+default-installed ones are counted in one "Built into Exponential 6" note.
+
+Files:
+
+  override/templates/full/about_projects.tpl     the page (hero, statuses, catalog, help modernize, calls to action)
+  templates/parts/projects/catalog.tpl           GENERATED: the tabs and cards, rendered server side
+  templates/parts/projects/stats.tpl             GENERATED: the counts of the header
+  data/statuses.json                             the source: the Official Status List export
+  data/catalog-report.json                       GENERATED: what was shown, what was left out and why
+  data/description-overrides.json                hand-written card texts by package, win over the list (e.g. ezfind)
+  stylesheets/projects.css                       the page's styles (--pr-* tokens with dark values)
+  javascript/projects.js                         search, and direct links (#approved, #community-...) open their tab
+  javascript/copycode.js                         the Copy buttons of the composer lines (shared with the home page)
+  bin/php/generate_about_projects_catalog.php    the generator
+
+Why generated partials: the page renders the whole list on the server, so it works without JavaScript and for
+crawlers, costs no JSON parsing per request and needs no PHP class (no application server restart). The data stays
+one JSON file; the partials are rebuilt from it.
+
+Data shape (data/statuses.json): { "generated": "YYYY-MM-DD", "source": "osl.md", "items": [ { "package":
+"vendor/name", "repository": "https://github.com/...", "status": "supported|approved|community|deprecated|...",
+"status_label": "...", "description": "...", "install": "composer require vendor/name", "in_store": bool,
+"default_installed": bool, "category": [ "Category", "Subcategory" ], "exponential": "6" } ] }.
+Any other status (for example "platform") is ignored.
+
+Refreshing the list (after the Official Status List changes, or after packages got their first release):
+
+  1. Copy the new export over data/statuses.json (or pass it with --source=<file>, which copies it there).
+  2. As the site user, from the installation root:
+       php extension/ezecosystem/bin/php/generate_about_projects_catalog.php
+     It fetches the Packagist package list of each vendor once (type check and the Packagist links; a package that is
+     not on Packagist yet shows "first release pending"), writes the partials and the report, and prints PASS with
+     the counts. On any failure it prints FAIL and changes nothing. --packagist=<saved list.json> works offline.
+  3. If several web servers serve the site, copy the three generated files and data/statuses.json to each of them.
+  4. Clear the template, template-block and content view caches (the content view cache of the projects page is
+     enough), then purge any front cache that holds /about/projects.
+
+Links on each card: GitHub, Packagist (when published), the App Store page (when the package is on the store list,
+in_store), the composer line with a Copy button. Community cards add "Help modernize it": the repository's issues,
+share.exponential.earth, projects.exponential.earth and a prefilled review request in
+github.com/se7enxweb/exponential-community. The old product name in upstream descriptions is shown as Exponential.
+A description that is a short review note of the list (it starts in lower case: "site-specific", "overlaps ...") is
+shown as "Review note: ..."; a decision note or "no description" shows "No description yet."; a better text for one
+package goes in data/description-overrides.json.

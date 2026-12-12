@@ -1,0 +1,146 @@
+/* The Download Statistics page (override/templates/full/download_statistics.tpl, node 983). Builds on download.css
+   (.dl-page, .dl-window, .dl-chrome, .dl-tabs, .dl-badge, .dl-matrix, .dl-docs ...) and the --sc-* tokens of
+   stackcompare.css; the tab colors reuse the --dl-tab-* tokens, which have dark values in download.css. The --ds-*
+   tokens below have dark values under the site's own [data-theme="dark"] switch. */
+
+:root {
+  --ds-na-ink: #6b7280;
+  --ds-metric-bg: #f8f9fc;
+}
+
+[data-theme="dark"] {
+  --ds-na-ink: #9ca3af;
+  --ds-metric-bg: #1b1e27;
+}
+
+/* ---------- header pills ---------- */
+.ds-page .dl-stats li { text-align: center; }
+.ds-pill-src { display: block; font-size: 0.74rem; line-height: 1.3; }
+
+/* ---------- tabs: radio inputs, no JavaScript ---------- */
+#ds-tab-exp:checked ~ .dl-tabs .ds-tab-exp,
+#ds-tab-platforms:checked ~ .dl-tabs .ds-tab-platforms,
+#ds-tab-starters:checked ~ .dl-tabs .ds-tab-starters,
+#ds-tab-basic:checked ~ .dl-tabs .ds-tab-basic,
+#ds-tab-all:checked ~ .dl-tabs .ds-tab-all {
+  background: var(--sc-surface);
+  border-color: var(--sc-line);
+  color: var(--sc-ink);
+}
+#ds-tab-exp:checked ~ .dl-tabs .ds-tab-exp { border-top-color: var(--dl-tab-exp); }
+#ds-tab-platforms:checked ~ .dl-tabs .ds-tab-platforms { border-top-color: var(--dl-tab-nexus); }
+#ds-tab-starters:checked ~ .dl-tabs .ds-tab-starters { border-top-color: var(--dl-tab-legacy); }
+#ds-tab-basic:checked ~ .dl-tabs .ds-tab-basic { border-top-color: var(--dl-tab-basic); }
+#ds-tab-all:checked ~ .dl-tabs .ds-tab-all { border-top-color: var(--sc-accent); }
+
+.ds-panel { display: none; padding: 1.5rem; scroll-margin-top: 6rem; }
+#ds-tab-exp:checked ~ .ds-panels .ds-panel-exp,
+#ds-tab-platforms:checked ~ .ds-panels .ds-panel-platforms,
+#ds-tab-starters:checked ~ .ds-panels .ds-panel-starters,
+#ds-tab-basic:checked ~ .ds-panels .ds-panel-basic,
+#ds-tab-all:checked ~ .ds-panels .ds-panel-all { display: block; }
+
+.ds-panel-platforms .dl-kicker { color: var(--dl-tab-nexus); }
+.ds-panel-starters .dl-kicker { color: var(--dl-tab-legacy); }
+.ds-panel-basic .dl-kicker { color: var(--dl-tab-basic); }
+.ds-panel-title { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 800; }
+.ds-table-note { margin: 0 0 1rem; }
+
+/* ---------- repository cards ---------- */
+.ds-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.15rem 1.2rem 1rem;
+  border: 1px solid var(--sc-line);
+  border-radius: 12px;
+  background: var(--sc-surface);
+  scroll-margin-top: 6rem;
+}
+.ds-card-name { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.25; }
+.dl-page .ds-card-name a { color: var(--sc-ink); text-decoration: none; }
+.dl-page .ds-card-name a:hover, .dl-page .ds-card-name a:focus-visible { color: var(--sc-accent); text-decoration: underline; }
+.ds-card-repo { margin: 0.15rem 0 0.75rem; color: var(--sc-muted); font-size: 0.82rem; overflow-wrap: anywhere; }
+.ds-card .dl-badges { margin-bottom: 0.85rem; }
+
+.ds-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 0.25rem; }
+.ds-metrics > div { min-width: 0; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--ds-metric-bg); }
+.ds-metrics .ds-metric-wide { grid-column: 1 / -1; }
+.ds-metrics .ds-label { margin: 0; color: var(--sc-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ds-metrics .ds-value { margin: 0.15rem 0 0; }
+.ds-metrics .ds-value b { display: block; color: var(--sc-ink); font-size: 1.35rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ds-metrics .ds-value span { display: block; color: var(--sc-muted); font-size: 0.78rem; line-height: 1.35; }
+.ds-metrics .ds-value .ds-na { margin: 0.2rem 0 0.1rem; font-size: 0.95rem; }
+.ds-card .dl-links { margin-top: auto; padding-top: 0.8rem; font-size: 0.88rem; }
+
+/* not available */
+.ds-na { color: var(--ds-na-ink); font-style: italic; font-weight: 600; }
+
+/* ---------- tables ---------- */
+.ds-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dl-matrix th.ds-num, .dl-matrix td.ds-num { text-align: right; }
+.ds-table tbody th, .ds-pk-table tbody th { font-weight: 700; }
+.ds-date { display: block; color: var(--sc-muted); font-size: 0.8rem; }
+.ds-desc { display: block; margin-top: 0.15rem; color: var(--sc-muted); font-weight: 400; font-size: 0.84rem; }
+.ds-pk-table { min-width: 40rem; }
+
+/* sortable headings (javascript/download-statistics.js adds the buttons) */
+.ds-sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.ds-sort::after { content: " \2195"; opacity: 0.5; }
+th[aria-sort="ascending"] .ds-sort::after { content: " \2191"; opacity: 1; }
+th[aria-sort="descending"] .ds-sort::after { content: " \2193"; opacity: 1; }
+.ds-sort:hover, .ds-sort:focus-visible { color: var(--sc-accent); }
+.ds-sort:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+/* Packagist list: the rows after 25 open with a checkbox, no JavaScript */
+.ds-more { display: none; }
+#ds-pk-all:checked ~ .dl-table-wrap .ds-more { display: table-row-group; }
+.ds-page .ds-more-btn { margin-top: 0.85rem; cursor: pointer; }
+.ds-more-hide { display: none; }
+#ds-pk-all:checked ~ .ds-more-btn .ds-more-show { display: none; }
+#ds-pk-all:checked ~ .ds-more-btn .ds-more-hide { display: inline; }
+#ds-pk-all:focus-visible ~ .ds-more-btn { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+/* ---------- reading call-out ---------- */
+.ds-desc-attr { padding-top: 0.9rem; border-top: 1px solid var(--sc-line); color: var(--sc-muted); font-size: 0.92rem; }
+.ds-desc-attr p { margin: 0 0 0.5rem; }
+.ds-views { text-align: center; }
+
+/* ---------- Exponential Installer (section #installer, 2026-12-05): figures from installer_stats() ---------- */
+.ds-ix { scroll-margin-top: 6rem; }
+.ds-ix-cmd { max-width: 44rem; margin: 0 0 1.25rem; }
+.ds-ix-window { margin-top: 0; }
+.ds-ix-body { padding: 1.5rem; }
+.ds-ix-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1.25rem; }
+.ds-ix-chart { margin: 0 0 1.5rem; }
+.ds-ix-chart .ds-label { margin: 0 0 0.5rem; color: var(--sc-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ds-ix-bars { display: block; width: 100%; height: 7rem; padding: 0.5rem; border-radius: 10px; background: var(--ds-metric-bg); }
+.ds-ix-bar { fill: var(--sc-accent); }
+.ds-ix-bar-zero { fill: var(--sc-line); }
+.ds-ix-axis { display: flex; justify-content: space-between; margin-top: 0.25rem; color: var(--sc-muted); font-size: 0.78rem; }
+.ds-ix-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+.ds-ix-tables .ds-panel-title { font-size: 1rem; margin-bottom: 0.5rem; }
+.ds-ix-table { width: 100%; min-width: 0; }
+.ds-ix-table tbody th { font-weight: 700; overflow-wrap: anywhere; }
+.ds-ix-links { margin-top: 0.5rem; }
+
+@media (max-width: 860px) {
+  .ds-ix-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 560px) {
+  .ds-panel { padding: 1rem; }
+  .ds-ix-body { padding: 1rem; }
+  .ds-metrics .ds-value b { font-size: 1.15rem; }
+}

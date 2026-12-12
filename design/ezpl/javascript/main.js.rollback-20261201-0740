@@ -1,0 +1,587 @@
+(() => {
+  const GB = {};
+
+  // manage navbar
+  GB.navbarToggle = () => {
+    const toggler = document.querySelector('[data-collapse-menu], .navbar-toggler, [data-bs-toggle="collapse"]');
+    if (!toggler) return;
+
+    const targetId = toggler.getAttribute('data-bs-target') ||
+                     toggler.getAttribute('data-collapse-menu') ||
+                     (toggler.getAttribute('aria-controls') ? '#' + toggler.getAttribute('aria-controls') : '');
+    const navbar = (targetId && document.querySelector(targetId)) ||
+                   document.querySelector('#navbarNav, #navbarCollapse');
+
+    if (!navbar) return;
+
+    const resetDropdwon = function () {
+      document.body.classList.remove("overflow-y-hidden");
+      toggler.classList.remove("active");
+      navbar.classList.remove("show");
+    };
+
+    const toggleCallback = function () {
+      if (!toggler.classList.contains("active")) {
+        document.body.classList.add("overflow-y-hidden");
+        toggler.classList.add("active");
+        navbar.classList.add("show");
+        if (!navbar.style.height) updateHeaderHeight();
+        return;
+      }
+
+      resetDropdwon();
+    };
+
+    toggler.addEventListener("click", toggleCallback);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) {
+        resetDropdwon();
+      }
+    });
+  };
+
+  let header = null;
+  let navbar = null;
+
+  const updateHeaderHeight = () => {
+    if (!navbar) navbar = document.querySelector('#navbarNav, #navbarCollapse');
+    if (!navbar) return;
+    navbar.style.height = 'calc(100vh - var(--header-height, 80px))';
+  };
+
+  // dropdown menu (Bootstrap dropdown behavior without Bootstrap JS)
+  GB.dropdown = () => {
+    const dropdowns = () => Array.from(document.querySelectorAll('.dropdown'));
+
+    const closeAll = (except) => {
+      dropdowns().forEach((d) => {
+        if (d !== except) {
+          d.classList.remove('show');
+          const m = d.querySelector('.dropdown-menu');
+          if (m) m.classList.remove('show');
+          const t = d.querySelector('.dropdown-toggle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        }
+      });
+    };
+
+    const toggle = (dropdown) => {
+      const isOpen = dropdown.classList.contains('show');
+      closeAll(dropdown);
+      const menu = dropdown.querySelector('.dropdown-menu');
+      const btn = dropdown.querySelector('.dropdown-toggle');
+      if (isOpen) {
+        dropdown.classList.remove('show');
+        if (menu) menu.classList.remove('show');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      } else {
+        dropdown.classList.add('show');
+        if (menu) menu.classList.add('show');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    document.addEventListener('click', (e) => {
+      const toggleBtn = e.target.closest('.dropdown-toggle');
+      const inside = e.target.closest('.dropdown');
+
+      if (toggleBtn) {
+        e.preventDefault();
+        const dropdown = toggleBtn.closest('.dropdown');
+        if (dropdown) toggle(dropdown);
+        return;
+      }
+
+      if (!inside) {
+        closeAll(null);
+      }
+    });
+  };
+
+  // multi-dropdown (nested submenu toggles inside the mobile navbar)
+  GB.multiDropdown = () => {
+    document.addEventListener('click', (e) => {
+      const toggle = e.target.closest('.multi-dropdown-toggle');
+      if (!toggle) return;
+
+      e.preventDefault();
+
+      const item = toggle.closest('.multi-dropdown');
+      const menu = toggle.nextElementSibling;
+
+      if (toggle.classList.contains('active')) {
+        toggle.classList.remove('active');
+        if (item) item.classList.remove('active');
+        if (menu) menu.classList.remove('show');
+      } else {
+        toggle.classList.add('active');
+        if (item) item.classList.add('active');
+        if (menu) menu.classList.add('show');
+      }
+    });
+  };
+
+  // Header submenus. A page ships only the top row of the menu (menu/dropdown.tpl), so its content starts early in
+  // the HTML for agents and crawlers that read only the first part of a page. The submenus come from navmenu/sub
+  // (the whole menu, cached), once: when the browser is idle after the load, or as soon as the menu is used. Each
+  // submenu goes into its top item right after the toggle (multiDropdown() opens nextElementSibling), and the links
+  // of the current page and its sections are marked active as the server-side menu did.
+  GB.navMenu = () => {
+    const list = document.querySelector('ul[data-navmenu-src]');
+    if (!list) return;
+    let state = 'idle';
+    const mark = (sub) => {
+      const here = location.pathname.replace(/\/+$/, '');
+      sub.querySelectorAll('a[href]').forEach((a) => {
+        let url;
+        try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+        const path = url.pathname.replace(/\/+$/, '');
+        if (url.host !== location.host || !path) return;
+        if (path === here) a.classList.add('active', 'current');
+        else if (here.indexOf(path + '/') === 0) a.classList.add('active');
+      });
+    };
+    const load = () => {
+      if (state !== 'idle') return;
+      state = 'loading';
+      fetch(list.getAttribute('data-navmenu-src'), { credentials: 'omit' })
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error('navmenu ' + r.status))))
+        .then((html) => {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          doc.querySelectorAll('li[data-navmenu-id]').forEach((src) => {
+            const sub = src.querySelector(':scope > ul.multi-dropdown-menu');
+            const item = list.querySelector('li[data-navmenu-id="' + src.getAttribute('data-navmenu-id') + '"]');
+            if (!sub || !item || item.querySelector(':scope > ul.multi-dropdown-menu')) return;
+            const node = document.importNode(sub, true);
+            mark(node);
+            item.appendChild(node);
+          });
+          state = 'done';
+        })
+        .catch(() => { state = 'idle'; });
+    };
+    ['pointerover', 'focusin', 'touchstart'].forEach((ev) => list.addEventListener(ev, load, { passive: true }));
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500));
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+  };
+
+  // scroll to top
+  GB.scrollToTop = () => {
+    const trigger = document.getElementById("scroll-to-top");
+
+    const goTop = () => {
+      const scrollPosition = window.scrollY;
+
+      if (scrollPosition >= 10) {
+        setTimeout(function () {
+          window.scrollTo(0, scrollPosition - 30);
+          goTop();
+        }, 5);
+      }
+    };
+
+    trigger.addEventListener("click", goTop);
+  };
+
+  // Theme switcher in the header dropdown: Pink, Dark, Orange, Blue
+  GB.initThemeSwitch = () => {
+    const items = document.querySelectorAll('.theme-item[data-theme]');
+    if (!items.length) return;
+
+    items.forEach((item) => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const theme = item.getAttribute('data-theme');
+        if (theme) {
+          if (theme === 'default') {
+            localStorage.removeItem('siteTheme');
+            document.documentElement.removeAttribute('data-theme');
+          } else {
+            localStorage.setItem('siteTheme', theme);
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+        }
+      });
+    });
+  };
+
+  // Hero/screenshot slider with Splide. Mount the 3 design slides upfront so
+  // images render immediately, then append CMS slides in small idle chunks.
+  GB.initHeroSlider = () => {
+    if (typeof window.Splide !== 'function') return;
+    const el = document.querySelector('.hero-slider');
+    if (!el) return;
+
+    const list = el.querySelector('.splide__list');
+    const designSlides = list ? Array.from(list.children).filter((n) => n.classList && n.classList.contains('splide__slide')) : [];
+    const designCount = designSlides.length || 3;
+    const cmsTemplate = document.getElementById('hero-cms-slides');
+
+    const splide = new window.Splide(el, {
+      type: 'slide',
+      autoplay: true,
+      rewind: true,
+      interval: 5000,
+      pauseOnHover: true,
+      arrows: true,
+      pagination: '.hero-slider-controls',
+      speed: 600,
+      easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+    });
+
+    // Add slide nodes in small chunks (up to 3 per idle callback) to stay under 50 ms.
+    const addSlidesInChunks = (slides, onDone, chunkSize = 3) => {
+      let i = 0;
+      const addNext = (deadline) => {
+        if (i >= slides.length) {
+          if (typeof onDone === 'function') onDone();
+          return;
+        }
+        const batch = [];
+        while (i < slides.length && batch.length < chunkSize && (!deadline || deadline.timeRemaining() > 0)) {
+          batch.push(slides[i]);
+          i += 1;
+        }
+        if (batch.length) {
+          splide.add(batch.length === 1 ? batch[0] : batch);
+        }
+        if (i < slides.length) {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(addNext);
+          } else {
+            setTimeout(addNext, 16);
+          }
+        } else if (typeof onDone === 'function') {
+          onDone();
+        }
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(addNext);
+      } else {
+        setTimeout(addNext, 0);
+      }
+    };
+
+    const preloadAdjacent = (newIndex) => {
+      const slides = splide.Components.Elements?.slides || [];
+      // Only the active and immediately upcoming slide need to be ready.
+      // Earlier/later slides are already resolved or can stay lazy.
+      [-1, 0, 1].forEach((offset) => {
+        const slide = slides[newIndex + offset];
+        if (!slide) return;
+        const isActive = offset === 0;
+        const isNext = offset === 1;
+        slide.querySelectorAll('img').forEach((img) => {
+          img.loading = 'eager';
+          img.setAttribute('loading', 'eager');
+          // Decode the active slide synchronously so it is ready for LCP/current view.
+          // Adjacent slides can decode asynchronously in the background.
+          img.decoding = isActive ? 'sync' : 'async';
+          img.setAttribute('decoding', isActive ? 'sync' : 'async');
+          // Keep active and the upcoming slide at high priority; others at low.
+          img.fetchPriority = isActive || isNext ? 'high' : 'low';
+          img.setAttribute('fetchpriority', isActive || isNext ? 'high' : 'low');
+          if (isActive && img.decode) {
+            img.decode().catch(() => {});
+          }
+        });
+      });
+    };
+
+    let cmsAdded = false;
+    const addCmsSlides = () => {
+      if (cmsAdded || !cmsTemplate) return;
+      cmsAdded = true;
+      const slides = Array.from(cmsTemplate.content.children)
+        .filter((n) => n.classList && n.classList.contains('splide__slide'))
+        .map((n) => document.importNode(n, true));
+      if (!slides.length) return;
+      addSlidesInChunks(slides, () => {
+        if (cmsTemplate.parentNode) cmsTemplate.parentNode.removeChild(cmsTemplate);
+      });
+    };
+
+    splide.on('moved', (newIndex) => {
+      if (!cmsAdded && newIndex === designCount - 1) {
+        requestAnimationFrame(addCmsSlides);
+      }
+    });
+
+    // Preload the slide that is about to become active so it is decoded
+    // before the transition, not after.
+    splide.on('move', (newIndex) => {
+      preloadAdjacent(newIndex);
+    });
+
+    splide.mount();
+
+    // Preload the initial active slide immediately so it decodes ASAP.
+    // Adjacent slides are still prepared but without forcing decode on the main thread.
+    preloadAdjacent(splide.index || 0);
+  };
+
+  // Legacy hero-list carousel on community pages (was Owl Carousel, now Splide)
+  GB.initCommunitySlider = () => {
+    if (typeof window.Splide !== 'function') return;
+    const el = document.querySelector('.hero_list');
+    if (!el || el.classList.contains('is-initialized') || el.classList.contains('splide')) return;
+
+    // Splide needs a track/list structure; wrap the existing hero-area slides.
+    const slides = Array.from(el.children).filter((n) => n.nodeType === 1);
+    if (!slides.length) return;
+
+    const track = document.createElement('div');
+    track.className = 'splide__track';
+    const list = document.createElement('div');
+    list.className = 'splide__list';
+
+    slides.forEach((slide) => {
+      slide.classList.add('splide__slide');
+      list.appendChild(slide);
+    });
+
+    track.appendChild(list);
+    el.appendChild(track);
+    el.classList.add('splide');
+
+    const splide = new window.Splide(el, {
+      type: 'loop',
+      autoplay: true,
+      interval: 8000,
+      speed: 800,
+      pauseOnHover: true,
+      arrows: true,
+      pagination: false,
+      perPage: 1,
+      perMove: 1,
+      easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+    });
+
+    splide.mount();
+  };
+
+  // Tech / app scrollers with Splide (auto-scroll extension if available)
+  // Mount only when near the viewport to avoid forced reflows during initial paint.
+  GB.initAppScroller = () => {
+    if (typeof window.Splide !== 'function') return;
+
+    const autoScrollExt = window.splide?.Extensions?.AutoScroll;
+
+    const mount = (el) => {
+      const options = {
+        type: 'loop',
+        autoplay: !autoScrollExt,
+        interval: 4000,
+        pauseOnHover: true,
+        arrows: true,
+        pagination: false,
+        perPage: 3,
+        perMove: 1,
+        gap: '1.5rem',
+        speed: 500,
+        easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+        mediaQuery: 'min',
+        breakpoints: {
+          0: { perPage: 1, gap: '2rem' },
+          768: { perPage: 2, gap: '1.5rem' },
+          992: { perPage: 3, gap: '1.5rem' }
+        }
+      };
+
+      if (autoScrollExt) {
+        options.autoScroll = { speed: 0.6, pauseOnHover: true };
+      }
+
+      const splide = new window.Splide(el, options);
+
+      if (autoScrollExt) {
+        splide.mount({ AutoScroll: autoScrollExt });
+      } else {
+        splide.mount();
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            requestAnimationFrame(() => {
+              mount(entry.target);
+              obs.unobserve(entry.target);
+            });
+          }
+        });
+      }, { rootMargin: '100px 0px 100px 0px' });
+
+      document.querySelectorAll('.app-scroller').forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll('.app-scroller').forEach(mount);
+    }
+  };
+
+  // Lazy-load video poster images until the videos are near the viewport
+  GB.initLazyVideos = () => {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const video = entry.target;
+          const poster = video.dataset.poster;
+          if (poster) {
+            video.poster = poster;
+            video.removeAttribute('data-poster');
+          }
+          obs.unobserve(video);
+        }
+      });
+    }, { rootMargin: '0px' });
+    document.querySelectorAll('video.js-lazy-video[data-poster]').forEach((video) => observer.observe(video));
+  };
+
+  // Click/keyboard play-pause for videos with a js-video-trigger overlay
+  // Wrap videos only when near the viewport to avoid forced reflows during initial paint.
+  GB.initVideoTriggers = () => {
+    const setPoster = (video) => {
+      const poster = video.dataset.poster;
+      if (poster && !video.poster) {
+        video.poster = poster;
+        video.removeAttribute('data-poster');
+      }
+    };
+
+    const updateLabel = (video) => {
+      video.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    };
+
+    const toggle = (video, wrapper) => {
+      setPoster(video);
+      if (video.preload === 'none') {
+        video.preload = 'metadata';
+      }
+      if (video.paused || video.ended) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    const wrapVideo = (video) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'video-wrapper';
+      if (video.style.cssText) {
+        wrapper.style.cssText = video.style.cssText;
+        video.style.cssText = '';
+      }
+      video.parentNode.insertBefore(wrapper, video);
+      wrapper.appendChild(video);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'play-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.innerHTML = '<i class="fa-solid fa-play"></i>';
+      wrapper.appendChild(overlay);
+
+      if (!video.hasAttribute('tabindex')) {
+        video.setAttribute('tabindex', '0');
+      }
+      if (!video.hasAttribute('aria-label')) {
+        video.setAttribute('aria-label', 'Play video');
+      }
+
+      video.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggle(video, wrapper);
+      });
+
+      video.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle(video, wrapper);
+        }
+      });
+
+      video.addEventListener('play', () => { updateLabel(video); wrapper.classList.add('is-playing'); });
+      video.addEventListener('pause', () => { updateLabel(video); wrapper.classList.remove('is-playing'); });
+      video.addEventListener('ended', () => { updateLabel(video); wrapper.classList.remove('is-playing'); });
+    };
+
+    document.querySelectorAll('video.js-video-trigger').forEach(wrapVideo);
+  };
+
+  // YouTube facade: load the iframe only when the user clicks the thumbnail
+  GB.initYouTubeFacade = () => {
+    document.querySelectorAll('.youtube-facade').forEach((facade) => {
+      const play = () => {
+        const id = facade.dataset.videoId;
+        if (!id) return;
+        const iframe = document.createElement('iframe');
+        iframe.width = '860';
+        iframe.height = '665';
+        iframe.loading = 'lazy';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        iframe.title = 'YouTube video player';
+        iframe.frameBorder = '0';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.className = 'youtube-facade';
+        iframe.style.cssText = '';
+        facade.replaceWith(iframe);
+      };
+      facade.addEventListener('click', play);
+      facade.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          play();
+        }
+      });
+    });
+  };
+
+  // window on load
+  document.addEventListener("DOMContentLoaded", () => {
+    header = document.getElementById("headerMain") || document.getElementById("navbar");
+    navbar = document.querySelector("#navbarNav, #navbarCollapse");
+
+    GB.navbarToggle();
+    GB.dropdown();
+    GB.multiDropdown();
+    GB.navMenu();
+    GB.scrollToTop();
+    GB.initYouTubeFacade();
+    GB.initThemeSwitch();
+
+    // Wait until after the first paint to run layout-dependent initializers.
+    // Split them so no single long task blocks the main thread.
+    const scheduleIdle = (fn) => {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(fn, { timeout: 2000 });
+      } else {
+        setTimeout(fn, 0);
+      }
+    };
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scheduleIdle(GB.initHeroSlider);
+        scheduleIdle(GB.initLazyVideos);
+        scheduleIdle(GB.initVideoTriggers);
+        if (typeof GB.initAppScroller === 'function') {
+          scheduleIdle(GB.initAppScroller);
+        }
+        if (typeof GB.initCommunitySlider === 'function') {
+          scheduleIdle(GB.initCommunitySlider);
+        }
+      });
+    });
+  });
+
+  // Fallback for hero slides whose WebP alias URL was constructed from the original PNG
+  document.querySelectorAll("img.hero-img[data-fallback]").forEach((img) => {
+    img.addEventListener("error", () => {
+      const fb = img.dataset.fallback;
+      if (fb && img.src !== fb) img.src = fb;
+    });
+  });
+})();
