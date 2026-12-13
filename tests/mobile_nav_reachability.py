@@ -123,7 +123,16 @@ def run_one(pw, engine, w, h, url, origin):
         if not toggler.is_visible():
             return "SKIP", ["no visible menu toggle at %dx%d (wide layout)" % (w, h)]
 
+        def settle():
+            # a Bootstrap collapse animates (.collapsing) and ignores taps meanwhile: wait for it to end
+            try:
+                page.wait_for_function("() => !document.querySelector('.collapsing')", timeout=3000)
+            except Exception:  # noqa: BLE001
+                pass
+            page.wait_for_timeout(50)
+
         def open_menu():
+            settle()
             if not page.locator("#navbarNav.show").count():
                 toggler.tap()
                 page.wait_for_selector("#navbarNav.show", timeout=5000)
@@ -251,6 +260,7 @@ def run_one(pw, engine, w, h, url, origin):
         # Escape closes the menu, returns focus to the toggle and unlocks the page.
         page.keyboard.press("Escape")
         page.wait_for_timeout(250)
+        settle()
         if page.locator("#navbarNav.show").count():
             errors.append("Escape does not close the menu")
         if page.evaluate("() => document.body.classList.contains('overflow-y-hidden')"):
@@ -262,6 +272,7 @@ def run_one(pw, engine, w, h, url, origin):
             errors.append("the page behind the open menu is not locked")
         toggler.tap()
         page.wait_for_timeout(250)
+        settle()
         if page.locator("#navbarNav.show").count():
             errors.append("the toggle does not close the menu")
         if abs(page.evaluate("() => window.scrollY") - base_scroll) > 1:
