@@ -8,6 +8,8 @@
                     <span class="gradient-text">{attribute_view_gui attribute=$node.data_map.name}</span>
                 </h1>
 
+                {include uri='design:parts/feed_links.tpl' node_id=$node.node_id mode='body'}
+
                 {if eq( ezini( 'folder', 'SummaryInFullView', 'content.ini' ), 'enabled' )}
                     {if $node.object.data_map.short_description.has_content}
                         <div class="attribute-short lead text-muted">

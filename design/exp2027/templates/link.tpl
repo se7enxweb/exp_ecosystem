@@ -30,6 +30,9 @@
 <link rel="Alternate" type="application/rss+xml" title="RSS" href="{$pagedesign.data_map.rss_feed.data_text|ezurl(no)}" />
 {/if}
 
+{* RSS and Atom feeds of this page, when it has its own (parts/feed_links.tpl) *}
+{if is_set( $module_result.node_id )}{include uri='design:parts/feed_links.tpl' node_id=$module_result.node_id mode='head'}{/if}
+
 {if $enable_print}
 <link rel="Alternate" href={concat("layout/set/print/", $site.uri.original_uri)|ezurl} media="print" title="{'Printable version'|i18n('design/ezwebin/link')}" />
 {/if}

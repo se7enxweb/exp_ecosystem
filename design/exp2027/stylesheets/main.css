@@ -5011,3 +5011,39 @@ header {
 .main-content td,
 .main-content dd,
 .main-content a { overflow-wrap: anywhere; }
+
+/* Feed links at the top of a page with its own RSS and Atom feeds (templates/parts/feed_links.tpl: changelog, news).
+   Text in --text-primary on the media category background (4.5:1 and more in every theme), the icon in the
+   category colour; every value is a theme token, so the dark theme needs nothing of its own. */
+.exp-feed-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.page-header .exp-feed-links { justify-content: center; }
+.exp-feed-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--bs-border-radius, 0.375rem);
+  background: var(--category-bg-media);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.main-content a.exp-feed-link { overflow-wrap: normal; }
+.exp-feed-link:hover { border-color: var(--category-fg-media); color: var(--text-primary); text-decoration: underline; }
+.exp-feed-link:focus-visible { outline: 2px solid var(--category-fg-media); outline-offset: 2px; }
+.exp-feed-icon { flex: none; color: var(--category-fg-media); }
+
+/* Breadcrumb path (pagelayout #path): space around each separator, so "Exponential / About / Project" never runs
+   together, whatever white space the markup keeps between the crumbs. */
+#path p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0; row-gap: 0.25rem; }
+#path .path-separator { padding: 0 0.5rem; color: var(--text-secondary); }

@@ -16,6 +16,9 @@
         {/if}
     </div>
 
+    {* RSS and Atom links of folders that have their own feeds (parts/feed_links.tpl; nothing for the others) *}
+    {include uri='design:parts/feed_links.tpl' node_id=$node.node_id mode='body'}
+
     {* Short description / summary *}
     {if eq( ezini( 'folder', 'SummaryInFullView', 'content.ini' ), 'enabled' )}
         {if $node.object.data_map.short_description.has_content}
