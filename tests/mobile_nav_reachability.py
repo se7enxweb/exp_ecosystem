@@ -226,11 +226,20 @@ def run_one(pw, engine, w, h, url, origin):
                 sig = now
             p1 = page.evaluate(JS_PANEL)
             lastlink = top.nth(n_top - 1).locator(":scope > a.nav-link").first
-            why = lastlink.evaluate(JS_HIT)
-            if why:
-                errors.append("after swiping the open menu to its end, the last item is not reachable: %s" % why)
+            # the swipes must bring the menu's scroll box to its very end (the last item may then sit above the
+            # bottom when content follows it, so the end of the scroll box is the measure, not the item's position)
+            left = lastlink.evaluate("""(el) => {
+              for (let e = el.parentElement; e; e = e.parentElement) {
+                const o = getComputedStyle(e).overflowY;
+                if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 1)
+                  return Math.round(e.scrollHeight - e.clientHeight - e.scrollTop);
+              }
+              return 0;
+            }""")
+            if left > 2:
+                errors.append("swiping the open menu stops %dpx before its end: the last items cannot be reached by touch" % left)
             else:
-                note.append("swipe reaches last item")
+                note.append("swipe reaches the end")
             if abs(p1["docScroll"] - p0["docScroll"]) > 1:
                 errors.append("swiping the open menu scrolled the page behind it (%d -> %d)" % (p0["docScroll"], p1["docScroll"]))
             if first.count():
