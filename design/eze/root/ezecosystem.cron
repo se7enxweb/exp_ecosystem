@@ -1,7 +1,7 @@
 # Where cron sends its mail (empty: none)
 MAILTO=
 
-# This must be set to the directory where eZ Publish is installed.
+# This must be set to the directory where Exponential is installed.
 EZPUBLISHROOT=/path/to/exponential
 
 # Location of the PHP Command Line Interface binary.

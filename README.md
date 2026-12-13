@@ -53,6 +53,6 @@ package installed). It prints PASS/FAIL per engine and viewport and exits non-ze
 
 ## License
 
-GNU General Public License v2, as stated in `ezinfo.php`.
+GNU General Public License v2, see `LICENSE`.
 
 Copyright (C) 1999 - 2014 Brookins Consulting and 2007 Damien POBEL.
