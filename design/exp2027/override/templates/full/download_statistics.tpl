@@ -435,6 +435,10 @@
             Installer, the Basic installer, xne and the CJW multisite installer. New installations and re-installations,
             requirements checks only, each install path and each version, and the upgrades from and to a version.</p>
         {include uri='design:exppackagestats/wizard.tpl' wizard=$wz json_url='/download/statistics/setup-wizard.json' tz_label='PT'}
+        {* exppackagestats 1.0.2 shows the internal line only once public runs exist *}
+        {if and( $wz.available|not, is_set( $wz.internal.runs ), $wz.internal.runs|gt( 0 ) )}
+        <p class="dl-note">Our own automation (demo rebuilds, tests, continuous integration) is counted on its own line and is not in the figures above: {$wz.internal.installs_f} installations in {$wz.internal.runs_f} runs.</p>
+        {/if}
         <p class="dl-note">An installation is a run that reached its end; a re-installation is one on a site that was
             installed before. Requirements checks only are runs that never went past the system check. Each run reports twice
             (the wizard from its server and from the browser; the command line and the installers their start and their
