@@ -30,9 +30,9 @@
 
 /* one card per demo */
 .dm-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0; margin: 1.25rem 0 1.5rem; border: 1px solid var(--sc-line); border-radius: var(--sc-radius); background: var(--sc-surface); box-shadow: var(--sc-shadow); overflow: hidden; scroll-margin-top: 6rem; }
-.dm-shot { min-width: 0; background: var(--sc-chrome); border-right: 1px solid var(--sc-line); }
-.dm-shot a { display: block; height: 100%; }
-.dm-shot img { display: block; width: 100%; height: 100%; max-height: 26rem; object-fit: cover; object-position: top left; }
+.dm-shot { position: relative; min-width: 0; min-height: 16rem; background: var(--sc-chrome); border-right: 1px solid var(--sc-line); }
+.dm-shot a { position: absolute; inset: 0; display: block; }
+.dm-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .dm-body { min-width: 0; padding: 1.5rem 1.6rem 1.4rem; }
 .dm-badge { display: inline-block; margin: 0 0 0.6rem; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--dm-badge-bg); color: var(--dm-badge-ink); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
 .dm-title { margin: 0; color: var(--sc-ink); font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
@@ -74,8 +74,7 @@
 
 @media (max-width: 900px) {
   .dm-card { grid-template-columns: minmax(0, 1fr); }
-  .dm-shot { border-right: 0; border-bottom: 1px solid var(--sc-line); }
-  .dm-shot img { max-height: 15rem; }
+  .dm-shot { min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--sc-line); }
 }
 @media (max-width: 720px) {
   /* the comparison table scrolls sideways inside itself, never the page */
