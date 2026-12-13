@@ -32,8 +32,9 @@
         <div class="dl-lead">{attribute_view_gui attribute=$node.data_map.short_description}</div>
         {/if}
 
-{def $pks_stamp=fetch( 'exppackagestats', 'stamp' )}
-{cache-block keys=array( 'download_stats_dashboard_v4', $node.node_id, $pks_stamp ) expiry=7200}
+{def $pks_stamp=fetch( 'exppackagestats', 'stamp' )
+     $wz_stamp=fetch( 'exppackagestats', 'wizard_stamp' )}
+{cache-block keys=array( 'download_stats_dashboard_v5', $node.node_id, $pks_stamp, $wz_stamp ) expiry=7200}
 {def $repos=array(
         hash( 'repo', 'exponential', 'name', 'Exponential 6', 'group', 'exp', 'package', 'se7enxweb/exponential', 'sf', 'exponentialcms', 'site', 'exponential.earth' ),
         hash( 'repo', 'exponential-starter', 'name', 'Exponential Starter', 'group', 'exp', 'package', '', 'sf', 'exponential-starter', 'site', 'exponential.earth' ),
@@ -99,7 +100,8 @@
      $pks_combined=fetch( 'exppackagestats', 'combined', hash( 'sources', array( 'packagist', 'npm' ) ) )
      $pks_url=ezini( 'JsonSettings', 'PublicURL', 'exppackagestats.ini' )
      $pks_json_packagist=$pks_url|explode( '%s' )|implode( 'packagist' )
-     $pks_json_npm=$pks_url|explode( '%s' )|implode( 'npm' )}
+     $pks_json_npm=$pks_url|explode( '%s' )|implode( 'npm' )
+     $wz=fetch( 'exppackagestats', 'wizard' )}
 
         <ul class="dl-stats">
             <li><b>{$repos|count}</b> GitHub repositories</li>
@@ -111,12 +113,14 @@
             {def $ix_pill=installer_stats( 30 )}
             <li>{if $ix_pill.error|eq( '' )}<b>{$ix_pill.installs}</b> installs <span class="ds-pill-src"><a href="#installer">Exponential Installer</a>, 30 days</span>{else}Installer figures not available{/if}</li>
             {undef $ix_pill}
+            <li><b>{$wz.totals.installs_f}</b> installations <span class="ds-pill-src"><a href="#setup-wizard">Setup wizard</a>, {$wz.totals.runs_f} runs</span></li>
         </ul>
         <nav class="dl-jump" aria-label="On this page">
             <a href="#downloads">All downloads</a>
             <a href="#dashboard">Dashboard</a>
             <a href="#all-repositories">All repositories</a>
             <a href="#installer">Installer</a>
+            <a href="#setup-wizard">Setup wizard</a>
             <a href="#packagist">Packagist packages</a>
             <a href="#npm">npm packages</a>
             <a href="#reading">How to read the figures</a>
@@ -416,6 +420,24 @@
     {undef $ix $ix_built}
     {/cache-block}
 
+    {* 2026-12-13: the Exponential setup wizard (kernel/setup) reports its use from its PHP and from the browser, both
+       counted once per run by extension exppackagestats (receiver /download/statistics/setup-wizard). Anonymous: a
+       random run id, the version, the steps, the outcome, PHP major.minor and the database type; no addresses. *}
+    <section class="dl-section" id="setup-wizard" aria-labelledby="ds-wz-title">
+        <p class="sc-eyebrow">Installations</p>
+        <h2 class="dl-h2" id="ds-wz-title">Exponential setup wizard</h2>
+        <p class="dl-sub">Every Exponential installation made with the setup wizard in the browser, from Exponential 6.0.15:
+            new installations and re-installations, every run of the wizard, and the runs that only checked the
+            requirements (the first pages, no installation), per version.</p>
+        {include uri='design:exppackagestats/wizard.tpl' wizard=$wz json_url='/download/statistics/setup-wizard.json' tz_label='PT'}
+        <p class="dl-note">Installations count the wizard runs that reached their last page; a re-installation is a run on
+            a site that was installed before. Requirements checks only are runs that never went past the system check.
+            The wizard reports each page from its server and from the browser, and both count once. The reports are
+            anonymous: a random id for the run, the version, the steps, the outcome, the PHP version and the database
+            type. No addresses or host names are kept. A site turns them off with <code>[SetupSettings] Telemetry=disabled</code>
+            in <code>settings/override/site.ini.append.php</code>.</p>
+    </section>
+
     <section class="dl-section" id="packagist" aria-labelledby="ds-pk-title">
         <p class="sc-eyebrow">Composer</p>
         <h2 class="dl-h2" id="ds-pk-title">Every se7enxweb package on Packagist</h2>
@@ -434,9 +456,9 @@
 
 {undef $repos $groups $group_names $rows $clones $views $rels $pk $sf $newest $relcount $assets $assetdl
        $t_clones $t_clones_n $t_views $t_views_n $t_sf $t_sf_n $sf_wanted $built
-       $pks_packagist $pks_npm $pks_combined $pks_url $pks_json_packagist $pks_json_npm}
+       $pks_packagist $pks_npm $pks_combined $pks_url $pks_json_packagist $pks_json_npm $wz}
 {/cache-block}
-{undef $pks_stamp}
+{undef $pks_stamp $wz_stamp}
 
     <section class="dl-section dl-docs" id="reading" aria-labelledby="ds-read-title">
         <div class="dl-docs-text">
@@ -449,6 +471,7 @@
                 <li><b>Top movers</b> are the three packages with the largest gain of the last 7 days over the 7 days before.</li>
                 <li><b>SourceForge downloads</b> count every file download since the project was registered on SourceForge.</li>
                 <li><b>Stars, watchers and forks</b> are GitHub's numbers as Packagist last read them, so they are shown only for repositories published on Packagist; Packagist's fork count can differ from GitHub's.</li>
+                <li><b>Setup wizard figures</b> are the anonymous reports of the Exponential setup wizard, from version 6.0.15 on: one count per run, whether its server, its browser or both reported it. Also as JSON: <a href="/download/statistics/setup-wizard.json">setup-wizard.json</a>.</li>
                 <li><b>Installer figures</b> are the Exponential Installer's public statistics for the last 30 days: daily totals of its own requests, and success rate and quickstart time from opt-in reports only.</li>
                 <li>GitHub does not count downloads of a release's source archives (zip, tar.gz), so a release download figure appears only where files are attached to a release.</li>
             </ol>
