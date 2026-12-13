@@ -282,8 +282,10 @@
             </div>
         </div>
         <p class="dl-note">Built {$built|datetime( 'custom', '%Y-%m-%d %H:%i' )} Pacific time from the server's copies of the
-            GitHub, Packagist and SourceForge answers. Each copy is renewed when it is older than 10 hours, and this page
-            is rebuilt every 2 hours, so a figure can be up to 12 hours old.</p>
+            GitHub, Packagist and SourceForge answers. Each copy is renewed when it is older than 10 hours, and this part
+            of the page is rebuilt every 2 hours, so a figure here can be up to 12 hours old. The Packagist and npm package
+            lists below are fetched every 6 hours instead. The page itself can be kept for up to 6 hours by the site's
+            page cache and for up to a day by Cloudflare, unless a change on the site clears them sooner.</p>
     </section>
 
     {* 2026-12-05: the Exponential Installer (install.exponential.earth). installer_stats() (extension githubstats,
