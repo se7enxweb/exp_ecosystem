@@ -113,14 +113,14 @@
             {def $ix_pill=installer_stats( 30 )}
             <li>{if $ix_pill.error|eq( '' )}<b>{$ix_pill.installs}</b> installs <span class="ds-pill-src"><a href="#installer">Exponential Installer</a>, 30 days</span>{else}Installer figures not available{/if}</li>
             {undef $ix_pill}
-            <li><b>{$wz.totals.installs_f}</b> installations <span class="ds-pill-src"><a href="#setup-wizard">Setup wizard</a>, {$wz.totals.runs_f} runs</span></li>
+            <li><b>{$wz.totals.installs_f}</b> installations <span class="ds-pill-src"><a href="#setup-wizard">every install path</a>, {$wz.totals.runs_f} runs</span></li>
         </ul>
         <nav class="dl-jump" aria-label="On this page">
             <a href="#downloads">All downloads</a>
             <a href="#dashboard">Dashboard</a>
             <a href="#all-repositories">All repositories</a>
             <a href="#installer">Installer</a>
-            <a href="#setup-wizard">Setup wizard</a>
+            <a href="#setup-wizard">Installations</a>
             <a href="#packagist">Packagist packages</a>
             <a href="#npm">npm packages</a>
             <a href="#reading">How to read the figures</a>
@@ -422,22 +422,28 @@
     {undef $ix $ix_built}
     {/cache-block}
 
-    {* 2026-12-13: the Exponential setup wizard (kernel/setup) reports its use from its PHP and from the browser, both
-       counted once per run by extension exppackagestats (receiver /download/statistics/setup-wizard). Anonymous: a
-       random run id, the version, the steps, the outcome, PHP major.minor and the database type; no addresses. *}
+    {* 2026-12-13: installations and upgrades of every install path (the setup wizard, kickstart.ini, the kickstarter,
+       the Exponential Installer, the Basic installer, xne, the CJW multisite installer) report to the one call-in
+       address install.exponential.earth/api/v1/telemetry (extension expinstaller); each run counts once. The section
+       shows the view it keeps in ezsite_data (exppackagestats [WizardSettings] ViewSiteData=expinstaller_runs_view).
+       Anonymous: a random run id, the install path, the version, the steps, the outcome, PHP and database type. *}
     <section class="dl-section" id="setup-wizard" aria-labelledby="ds-wz-title">
         <p class="sc-eyebrow">Installations</p>
-        <h2 class="dl-h2" id="ds-wz-title">Exponential setup wizard</h2>
-        <p class="dl-sub">Every Exponential installation made with the setup wizard in the browser, from Exponential 6.0.15:
-            new installations and re-installations, every run of the wizard, and the runs that only checked the
-            requirements (the first pages, no installation), per version.</p>
+        <h2 class="dl-h2" id="ds-wz-title">Exponential installations and upgrades</h2>
+        <p class="dl-sub">Every Exponential installation from version 6.0.15 on, counted once whichever way it was made: the
+            setup wizard in the browser, the wizard with kickstart.ini, the kickstarter on the command line, the Exponential
+            Installer, the Basic installer, xne and the CJW multisite installer. New installations and re-installations,
+            requirements checks only, each install path and each version, and the upgrades from and to a version.</p>
         {include uri='design:exppackagestats/wizard.tpl' wizard=$wz json_url='/download/statistics/setup-wizard.json' tz_label='PT'}
-        <p class="dl-note">Installations count the wizard runs that reached their last page; a re-installation is a run on
-            a site that was installed before. Requirements checks only are runs that never went past the system check.
-            The wizard reports each page from its server and from the browser, and both count once. The reports are
-            anonymous: a random id for the run, the version, the steps, the outcome, the PHP version and the database
-            type. No addresses or host names are kept. A site turns them off with <code>[SetupSettings] Telemetry=disabled</code>
-            in <code>settings/override/site.ini.append.php</code>.</p>
+        <p class="dl-note">An installation is a run that reached its end; a re-installation is one on a site that was
+            installed before. Requirements checks only are runs that never went past the system check. Each run reports twice
+            (the wizard from its server and from the browser; the command line and the installers their start and their
+            result) and counts once. Upgrades are counted on their own and never as installations. Our own automation
+            (demo rebuilds, tests) is on its own line. The reports are anonymous: a random id for the run, the install path,
+            the version, the steps, the outcome, the PHP version and the database type; no addresses or host names are
+            kept. They go to <a href="https://install.exponential.earth/schema/telemetry.schema.json">install.exponential.earth</a>
+            and are turned off with <code>[SetupSettings] Telemetry=disabled</code>, <code>EXP_SETUP_TELEMETRY=0</code> or
+            <code>DO_NOT_TRACK=1</code>.</p>
     </section>
 
     <section class="dl-section" id="packagist" aria-labelledby="ds-pk-title">
@@ -473,7 +479,7 @@
                 <li><b>Top movers</b> are the three packages with the largest gain of the last 7 days over the 7 days before.</li>
                 <li><b>SourceForge downloads</b> count every file download since the project was registered on SourceForge.</li>
                 <li><b>Stars, watchers and forks</b> are GitHub's numbers as Packagist last read them, so they are shown only for repositories published on Packagist; Packagist's fork count can differ from GitHub's.</li>
-                <li><b>Setup wizard figures</b> are the anonymous reports of the Exponential setup wizard, from version 6.0.15 on: one count per run, whether its server, its browser or both reported it. Also as JSON: <a href="/download/statistics/setup-wizard.json">setup-wizard.json</a>.</li>
+                <li><b>Installation figures</b> are the anonymous reports of every Exponential install path, from version 6.0.15 on, sent to install.exponential.earth: one count per run, upgrades on their own, our own automation on its own line. Daily and monthly totals as JSON: <a href="/download/statistics/setup-wizard.json">setup-wizard.json</a> and <a href="https://install.exponential.earth/api/v1/stats/runs">install.exponential.earth/api/v1/stats/runs</a>.</li>
                 <li><b>Installer figures</b> are the Exponential Installer's public statistics for the last 30 days: daily totals of its own requests, and success rate and quickstart time from opt-in reports only.</li>
                 <li>GitHub does not count downloads of a release's source archives (zip, tar.gz), so a release download figure appears only where files are attached to a release.</li>
             </ol>

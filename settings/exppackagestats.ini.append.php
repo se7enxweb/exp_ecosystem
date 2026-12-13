@@ -15,6 +15,12 @@ ExcludePackages[]=se7enxweb/ezpublish-legacy-installer
 ExcludePackages[]=se7enxweb/ezpublish
 ExcludePackages[]=se7enxweb/ezpublishbasic
 
+[WizardSettings]
+# exppackagestats 1.0.2: the installations section shows the one store of every install path, kept by expinstaller
+# behind install.exponential.earth/api/v1/telemetry (2026-12-13); the old /download/statistics/setup-wizard
+# receiver answers 410
+ViewSiteData=expinstaller_runs_view
+
 [JsonSettings]
 # the URL wildcard download/statistics/*.json -> exppackagestats/json/{1} serves these
 PublicURL=/download/statistics/%s.json
