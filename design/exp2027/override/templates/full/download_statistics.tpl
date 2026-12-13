@@ -8,14 +8,23 @@
      github_stats( repo, 'releases' )         GitHub releases, first page (30), newest first
      packagist_stats( package )               Packagist package JSON: installs, and GitHub stars/watchers/forks
                                               as Packagist last read them
-     packagist_user_packages( vendor, true )  every package of the vendor, sorted by total installs
      sourceforge_stats( project )             SourceForge file downloads since the project was registered
+   and, for every se7enxweb package on Packagist and npm, the extension exppackagestats (2026-12-12):
+     fetch( 'exppackagestats', 'view', hash( 'source', 'packagist'|'npm' ) )   totals, rows, times
+     fetch( 'exppackagestats', 'combined' )                                      both sources together, with shares
+   whose figures a timer fetches every 6 hours and keeps in ezsite_data: the page never asks npm or Packagist. Its
+   chart and full lists read /download/statistics/<source>.json (URL wildcard to exppackagestats/json).
    A figure an operator did not return is shown as "not available", never as 0. Repositories without a Packagist
    package or a SourceForge project do not call those operators at all.
-   Styles: stylesheets/download.css (dl-*) and stylesheets/download-statistics.css (ds-*).
+   Styles: stylesheets/download.css (dl-*), stylesheets/download-statistics.css (ds-*) and the extension's
+   stylesheets/exppackagestats.css (pks-*); its javascript/exppackagestats.js draws the charts and runs the tables.
    javascript/download-statistics.js opens a tab from a direct link (#all-repositories) and sorts the table. *}
 {set-block scope=global variable=cache_ttl}7200{/set-block}
 <article class="dl-page ds-page">
+{* The styles and script of the package statistics (extension exppackagestats), packed by ezjscore and loaded on this
+   page only, so no other page's bundle grows. *}
+{foreach ezcssfiles( array( 'exppackagestats.css' ), 3, true() ) as $pks_css}<link rel="stylesheet" href="{$pks_css}" />{/foreach}
+{foreach ezscriptfiles( array( 'exppackagestats.js' ), 3, true() ) as $pks_js}<script src="{$pks_js}" defer></script>{/foreach}
     <header class="dl-head">
         <p class="sc-eyebrow">Open source, counted in the open</p>
         <h1 class="dl-title">{$node.data_map.name.content|wash}</h1>
@@ -23,7 +32,8 @@
         <div class="dl-lead">{attribute_view_gui attribute=$node.data_map.short_description}</div>
         {/if}
 
-{cache-block keys=array( 'download_stats_dashboard_v3', $node.node_id ) expiry=7200}
+{def $pks_stamp=fetch( 'exppackagestats', 'stamp' )}
+{cache-block keys=array( 'download_stats_dashboard_v4', $node.node_id, $pks_stamp ) expiry=7200}
 {def $repos=array(
         hash( 'repo', 'exponential', 'name', 'Exponential 6', 'group', 'exp', 'package', 'se7enxweb/exponential', 'sf', 'exponentialcms', 'site', 'exponential.earth' ),
         hash( 'repo', 'exponential-starter', 'name', 'Exponential Starter', 'group', 'exp', 'package', '', 'sf', 'exponential-starter', 'site', 'exponential.earth' ),
@@ -84,37 +94,44 @@
                                    'pk', $pk, 'sf', $sf ) )}
 {/foreach}
 
-{def $all_packages=packagist_user_packages( 'se7enxweb', true() )
-     $hidden_packages=array( 'se7enxweb/ezpublish-legacy-installer', 'se7enxweb/ezpublish', 'se7enxweb/ezpublishbasic' )
-     $listed=array()
-     $t_pk=0}
-{if is_set( $all_packages.packages )}
-    {foreach $all_packages.packages as $pkg_item}
-        {if $hidden_packages|contains( $pkg_item.name )|not}
-            {set $listed=$listed|append( $pkg_item ) $t_pk=sum( $t_pk, $pkg_item.details.downloads.total )}
-        {/if}
-    {/foreach}
-{/if}
+{def $pks_packagist=fetch( 'exppackagestats', 'view', hash( 'source', 'packagist' ) )
+     $pks_npm=fetch( 'exppackagestats', 'view', hash( 'source', 'npm' ) )
+     $pks_combined=fetch( 'exppackagestats', 'combined', hash( 'sources', array( 'packagist', 'npm' ) ) )
+     $pks_url=ezini( 'JsonSettings', 'PublicURL', 'exppackagestats.ini' )
+     $pks_json_packagist=$pks_url|explode( '%s' )|implode( 'packagist' )
+     $pks_json_npm=$pks_url|explode( '%s' )|implode( 'npm' )}
 
         <ul class="dl-stats">
             <li><b>{$repos|count}</b> GitHub repositories</li>
             <li>{if $t_clones_n|gt( 0 )}<b>{$t_clones|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> clones{else}Clones not available{/if} <span class="ds-pill-src">GitHub, 14 days{if and( $t_clones_n|gt( 0 ), $t_clones_n|lt( $repos|count ) )}, {$t_clones_n} of {$repos|count} answered{/if}</span></li>
             <li>{if $t_views_n|gt( 0 )}<b>{$t_views|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> page views{else}Page views not available{/if} <span class="ds-pill-src">GitHub, 14 days{if and( $t_views_n|gt( 0 ), $t_views_n|lt( $repos|count ) )}, {$t_views_n} of {$repos|count} answered{/if}</span></li>
-            <li>{if $listed|count|gt( 0 )}<b>{$t_pk|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> Composer installs <span class="ds-pill-src">Packagist, all time, {$listed|count} packages</span>{else}Composer installs not available{/if}</li>
+            <li>{if $pks_packagist.available}<b>{$pks_packagist.totals.total_f}</b> Composer installs <span class="ds-pill-src"><a href="#packagist">Packagist</a>, all time, {$pks_packagist.package_count_f} packages</span>{else}Composer installs not available{/if}</li>
+            <li>{if $pks_npm.available}<b>{$pks_npm.totals.total_f}</b> npm downloads <span class="ds-pill-src"><a href="#npm">npm</a>, since first publish, {$pks_npm.package_count_f} packages</span>{else}npm downloads not available{/if}</li>
             <li>{if $t_sf_n|gt( 0 )}<b>{$t_sf|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> downloads <span class="ds-pill-src">SourceForge, since registration{if $t_sf_n|lt( $sf_wanted )}, {$t_sf_n} of {$sf_wanted} answered{/if}</span>{else}SourceForge downloads not available{/if}</li>
             {def $ix_pill=installer_stats( 30 )}
             <li>{if $ix_pill.error|eq( '' )}<b>{$ix_pill.installs}</b> installs <span class="ds-pill-src"><a href="#installer">Exponential Installer</a>, 30 days</span>{else}Installer figures not available{/if}</li>
             {undef $ix_pill}
         </ul>
         <nav class="dl-jump" aria-label="On this page">
+            <a href="#downloads">All downloads</a>
             <a href="#dashboard">Dashboard</a>
             <a href="#all-repositories">All repositories</a>
             <a href="#installer">Installer</a>
             <a href="#packagist">Packagist packages</a>
+            <a href="#npm">npm packages</a>
             <a href="#reading">How to read the figures</a>
             <a href="/download">Download</a>
         </nav>
     </header>
+
+    {if $pks_combined.available}
+    <section class="dl-section" id="downloads" aria-labelledby="ds-all-dl-title">
+        <h2 class="dl-h2" id="ds-all-dl-title">All downloads at a glance</h2>
+        <p class="dl-sub">Every se7enxweb package on Packagist and npm together: Composer installs and npm downloads, with
+            the change against the period before and each source's share.</p>
+        {include uri='design:exppackagestats/combined.tpl' combined=$pks_combined links=hash( 'packagist', '#packagist', 'npm', '#npm' )}
+    </section>
+    {/if}
 
     <section class="dl-section" id="dashboard" aria-labelledby="ds-dash-title">
         <h2 class="dl-h2" id="ds-dash-title">Repositories at a glance</h2>
@@ -400,63 +417,26 @@
     {/cache-block}
 
     <section class="dl-section" id="packagist" aria-labelledby="ds-pk-title">
+        <p class="sc-eyebrow">Composer</p>
         <h2 class="dl-h2" id="ds-pk-title">Every se7enxweb package on Packagist</h2>
-        <p class="dl-sub">All Composer packages published by se7enxweb, ordered by total installs as Packagist counts them:
-            {$listed|count} packages{if $listed|count|gt( 0 )}, <b>{$t_pk|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</b> installs in all{/if}.</p>
-        {if $listed|count|gt( 0 )}
-        <input type="checkbox" id="ds-pk-all" class="dl-radio">
-        <div class="dl-table-wrap">
-            <table class="dl-matrix ds-pk-table">
-                <thead>
-                    <tr>
-                        <th scope="col" class="ds-num">#</th>
-                        <th scope="col">Package</th>
-                        <th scope="col" class="ds-num">Total</th>
-                        <th scope="col" class="ds-num">Monthly</th>
-                        <th scope="col" class="ds-num">Daily</th>
-                        <th scope="col" class="ds-num">Stars</th>
-                    </tr>
-                </thead>
-                <tbody>
-                {foreach $listed as $n => $pkg_item max 25}
-                    <tr>
-                        <td class="ds-num">{inc( $n )}</td>
-                        <th scope="row"><a href="https://packagist.org/packages/{$pkg_item.name|wash}">{$pkg_item.name|wash}</a>{if $pkg_item.details.description}<span class="ds-desc">{$pkg_item.details.description|shorten( 140 )|wash}</span>{/if}</th>
-                        <td class="ds-num">{$pkg_item.details.downloads.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
-                        <td class="ds-num">{$pkg_item.details.downloads.monthly|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
-                        <td class="ds-num">{$pkg_item.details.downloads.daily}</td>
-                        <td class="ds-num">{if is_set( $pkg_item.details.github_stars )}{$pkg_item.details.github_stars}{else}<span class="ds-na">n/a</span>{/if}</td>
-                    </tr>
-                {/foreach}
-                </tbody>
-                {if $listed|count|gt( 25 )}
-                <tbody class="ds-more">
-                {foreach $listed as $n => $pkg_item offset 25}
-                    <tr>
-                        <td class="ds-num">{inc( $n )}</td>
-                        <th scope="row"><a href="https://packagist.org/packages/{$pkg_item.name|wash}">{$pkg_item.name|wash}</a>{if $pkg_item.details.description}<span class="ds-desc">{$pkg_item.details.description|shorten( 140 )|wash}</span>{/if}</th>
-                        <td class="ds-num">{$pkg_item.details.downloads.total|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
-                        <td class="ds-num">{$pkg_item.details.downloads.monthly|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>
-                        <td class="ds-num">{$pkg_item.details.downloads.daily}</td>
-                        <td class="ds-num">{if is_set( $pkg_item.details.github_stars )}{$pkg_item.details.github_stars}{else}<span class="ds-na">n/a</span>{/if}</td>
-                    </tr>
-                {/foreach}
-                </tbody>
-                {/if}
-            </table>
-        </div>
-        {if $listed|count|gt( 25 )}
-        <label for="ds-pk-all" class="dl-btn ds-more-btn"><span class="ds-more-show">Show all {$listed|count} packages</span><span class="ds-more-hide">Show the top 25 only</span></label>
-        {/if}
-        {else}
-        <p class="dl-note"><span class="ds-na">not available</span>: Packagist did not answer when this page was built.</p>
-        {/if}
+        <p class="dl-sub">All Composer packages published by se7enxweb, ordered by total installs as Packagist counts them.
+            Search, sort by any column, switch to cards, and copy the install command of each.</p>
+        {include uri='design:exppackagestats/section.tpl' view=$pks_packagist json_url=$pks_json_packagist limit=25 tz_label='PT' schedule='every 6 hours'}
+    </section>
+
+    <section class="dl-section" id="npm" aria-labelledby="ds-npm-title">
+        <p class="sc-eyebrow">JavaScript and TypeScript</p>
+        <h2 class="dl-h2" id="ds-npm-title">Every se7enxweb package on npm</h2>
+        <p class="dl-sub">The client libraries, framework integrations and tools for the Exponential APIs that se7enxweb
+            publishes on npm, ordered by downloads since each package's first publish.</p>
+        {include uri='design:exppackagestats/section.tpl' view=$pks_npm json_url=$pks_json_npm limit=50 tz_label='PT' schedule='every 6 hours'}
     </section>
 
 {undef $repos $groups $group_names $rows $clones $views $rels $pk $sf $newest $relcount $assets $assetdl
        $t_clones $t_clones_n $t_views $t_views_n $t_sf $t_sf_n $sf_wanted $built
-       $all_packages $hidden_packages $listed $t_pk}
+       $pks_packagist $pks_npm $pks_combined $pks_url $pks_json_packagist $pks_json_npm}
 {/cache-block}
+{undef $pks_stamp}
 
     <section class="dl-section dl-docs" id="reading" aria-labelledby="ds-read-title">
         <div class="dl-docs-text">
@@ -464,7 +444,9 @@
             <h2 class="dl-h2" id="ds-read-title">How to read the figures</h2>
             <ol class="dl-docs-steps">
                 <li><b>Clones and page views</b> come from GitHub's traffic API and cover the last 14 days only; GitHub keeps no older traffic.</li>
-                <li><b>Composer installs</b> are Packagist's counts: all time, monthly and daily, as Packagist reports them.</li>
+                <li><b>Composer installs</b> are Packagist's counts: all time as Packagist reports it; the last day, 7 days and 30 days from its daily figures, ending on the last whole day (UTC).</li>
+                <li><b>npm downloads</b> are npm's daily counts: the last day, 7 days and 30 days end on the last day npm has counted; all time adds up every day since each package's first publish. Both lists are renewed every 6 hours and are also published as JSON: <a href="/download/statistics/packagist.json">packagist.json</a> and <a href="/download/statistics/npm.json">npm.json</a>.</li>
+                <li><b>Top movers</b> are the three packages with the largest gain of the last 7 days over the 7 days before.</li>
                 <li><b>SourceForge downloads</b> count every file download since the project was registered on SourceForge.</li>
                 <li><b>Stars, watchers and forks</b> are GitHub's numbers as Packagist last read them, so they are shown only for repositories published on Packagist; Packagist's fork count can differ from GitHub's.</li>
                 <li><b>Installer figures</b> are the Exponential Installer's public statistics for the last 30 days: daily totals of its own requests, and success rate and quickstart time from opt-in reports only.</li>
@@ -480,6 +462,7 @@
             <li><a href="https://doc.exponential.earth/exphelp/viewer/install/README.md"><b>Installation book</b><span>Requirements, getting the code, the console install</span></a></li>
             <li><a href="https://github.com/se7enxweb"><b>GitHub</b><span>All se7enxweb repositories</span></a></li>
             <li><a href="https://packagist.org/packages/se7enxweb/"><b>Packagist</b><span>All se7enxweb Composer packages</span></a></li>
+            <li><a href="https://www.npmjs.com/~se7enxweb"><b>npm</b><span>All se7enxweb npm packages</span></a></li>
             <li><a href="https://sourceforge.net/projects/exponentialcms/"><b>SourceForge</b><span>Exponential file releases</span></a></li>
         </ul>
     </section>

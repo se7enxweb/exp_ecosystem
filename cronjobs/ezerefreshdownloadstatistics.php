@@ -72,7 +72,8 @@ foreach ( $repos as $repo => $info )
     if ( $info[1] !== '' )
         $count( $callOperator( $sourceforge, 'sourceforge_stats', array( 'project' => $info[1], 'start_date' => '', 'end_date' => '' ) ) );
 }
-$count( $callOperator( $packagist, 'packagist_user_packages', array( 'vendor' => 'se7enxweb', 'sort_by_downloads' => true, 'exclude_packages' => array() ) ) );
+// The list of every se7enxweb package (Packagist and npm) is no longer built from these operators: the extension
+// exppackagestats fetches it every 6 hours (its own timer) and the page reads the stored figures (2026-12-12).
 
 // The Exponential Installer's public statistics (install.exponential.earth, operator installer_stats): renewed when
 // the copies are older than half of their CacheTTL, so the page never waits for the installer's API either
