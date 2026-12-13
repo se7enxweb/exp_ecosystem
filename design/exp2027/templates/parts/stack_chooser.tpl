@@ -1,10 +1,10 @@
 {* Home page: "Coming from another stack to Exponential", a browser-window path chooser.
-   Data: extension/ezecosystem/settings/stackcompare.ini (shared with full/stack_compare.tpl).
+   Data: extension/exp_ecosystem/settings/stackcompare.ini (shared with full/stack_compare.tpl).
    Tabs are radio inputs (no JavaScript); styles in stylesheets/stackcompare.css. *}
 {def $sc_ini   = 'stackcompare.ini'
-     $sc_groups = ezini( 'StackCompare', 'Groups', $sc_ini, 'extension/ezecosystem/settings', true() )
-     $sc_ids    = ezini( 'StackCompare', 'Competitors', $sc_ini, 'extension/ezecosystem/settings', true() )
-     $sc_page   = ezini( 'StackCompare', 'Page', $sc_ini, 'extension/ezecosystem/settings', true() )
+     $sc_groups = ezini( 'StackCompare', 'Groups', $sc_ini, 'extension/exp_ecosystem/settings', true() )
+     $sc_ids    = ezini( 'StackCompare', 'Competitors', $sc_ini, 'extension/exp_ecosystem/settings', true() )
+     $sc_page   = ezini( 'StackCompare', 'Page', $sc_ini, 'extension/exp_ecosystem/settings', true() )
      $sc_first  = true()
      $sc_group  = ''
      $sc_dp     = array()}
@@ -46,19 +46,19 @@
                 {foreach $sc_groups as $gkey => $glabel}
                 <div class="sc-panel sc-panel-{$gkey|wash}">
                     {foreach $sc_ids as $id}
-                    {set $sc_group = ezini( concat( 'Competitor_', $id ), 'Group', $sc_ini, 'extension/ezecosystem/settings', true() )}
+                    {set $sc_group = ezini( concat( 'Competitor_', $id ), 'Group', $sc_ini, 'extension/exp_ecosystem/settings', true() )}
                     {if eq( $sc_group, $gkey )}
                     <div class="sc-tile">
                         <a class="sc-tile-link" href="{$sc_page|wash}#{$id|wash}">
-                            <span class="sc-mono sc-mono-{$gkey|wash}" aria-hidden="true">{ezini( concat( 'Competitor_', $id ), 'Mono', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</span>
-                            <span class="sc-name">{ezini( concat( 'Competitor_', $id ), 'Name', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</span>
-                            <span class="sc-teaser">{ezini( concat( 'Competitor_', $id ), 'Teaser', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</span>
+                            <span class="sc-mono sc-mono-{$gkey|wash}" aria-hidden="true">{ezini( concat( 'Competitor_', $id ), 'Mono', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</span>
+                            <span class="sc-name">{ezini( concat( 'Competitor_', $id ), 'Name', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</span>
+                            <span class="sc-teaser">{ezini( concat( 'Competitor_', $id ), 'Teaser', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</span>
                             <span class="sc-go" aria-hidden="true">Compare &rarr;</span>
                         </a>
                         {* Key documentation for this move, from doc.exponential.earth ([Competitor_*] Docs[]=label|url) *}
-                        {if ezini_hasvariable( concat( 'Competitor_', $id ), 'Docs', $sc_ini, 'extension/ezecosystem/settings', true() )}
+                        {if ezini_hasvariable( concat( 'Competitor_', $id ), 'Docs', $sc_ini, 'extension/exp_ecosystem/settings', true() )}
                         <ul class="sc-docs" aria-label="Documentation">
-                            {foreach ezini( concat( 'Competitor_', $id ), 'Docs', $sc_ini, 'extension/ezecosystem/settings', true() ) as $sc_doc}
+                            {foreach ezini( concat( 'Competitor_', $id ), 'Docs', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $sc_doc}
                             {set $sc_dp = $sc_doc|explode( '|' )}
                             {if is_set( $sc_dp[1] )}<li><a href="{$sc_dp[1]|wash}">{$sc_dp[0]|wash}</a></li>{/if}
                             {/foreach}

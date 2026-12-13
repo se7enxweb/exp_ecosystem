@@ -7,8 +7,8 @@ else
 siteaccess="$1";
 fi
 
-./extension/ezecosystem/bin/shell/fetchsyndicatedatomcontent.sh $siteaccess;
+./extension/exp_ecosystem/bin/shell/fetchsyndicatedatomcontent.sh $siteaccess;
 
-./extension/ezecosystem/bin/shell/fetchsyndicatedrsscontent.sh $siteaccess;
+./extension/exp_ecosystem/bin/shell/fetchsyndicatedrsscontent.sh $siteaccess;
 
 exit;

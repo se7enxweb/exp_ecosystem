@@ -6,7 +6,7 @@ else
 siteaccess="$1";
 fi
 
-./extension/ezecosystem/bin/php/ezsubtreeremoveallblogs.php;
+./extension/exp_ecosystem/bin/php/ezsubtreeremoveallblogs.php;
 
 php ./runcronjobs.php --siteaccess=$siteaccess rssimport;
 

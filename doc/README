@@ -1,15 +1,15 @@
-ezecosystem: the exponential.earth design (design/ezpl)
+exp_ecosystem: the exponential.earth design (design/exp2027)
 =======================================================
 
 The key pages
 -------------
 
-Most key pages of exponential.earth are full-view overrides in design/ezpl/override/templates/full/, matched by node
+Most key pages of exponential.earth are full-view overrides in design/exp2027/override/templates/full/, matched by node
 in settings/siteaccess/exp/override.ini.append.php (and the exp_feed, exp_login, exp_packages and exp_search copies).
 They share the stylesheets download.css (dl-*), community.css (cm-*) and stackcompare.css (--sc-* tokens, light and
 dark under [data-theme="dark"]); a page adds its own stylesheet only for what those cannot do. No inline CSS: styles go
-in design/ezpl/stylesheets/ and are listed in [StylesheetSettings] FrontendCSSFileList of the exp siteaccess
-design.ini; scripts go in design/ezpl/javascript/ and [JavaScriptSettings] JavaScriptList. No ?v= on asset links.
+in design/exp2027/stylesheets/ and are listed in [StylesheetSettings] FrontendCSSFileList of the exp siteaccess
+design.ini; scripts go in design/exp2027/javascript/ and [JavaScriptSettings] JavaScriptList. No ?v= on asset links.
 
 The Projects page (/about/projects, node 909), 2026-12-03
 ---------------------------------------------------------
@@ -46,7 +46,7 @@ Refreshing the list (after the Official Status List changes, or after packages g
 
   1. Copy the new export over data/statuses.json (or pass it with --source=<file>, which copies it there).
   2. As the site user, from the installation root:
-       php extension/ezecosystem/bin/php/generate_about_projects_catalog.php
+       php extension/exp_ecosystem/bin/php/generate_about_projects_catalog.php
      It fetches the Packagist package list of each vendor once (type check and the Packagist links; a package that is
      not on Packagist yet shows "first release pending"), writes the partials and the report, and prints PASS with
      the counts. On any failure it prints FAIL and changes nothing. --packagist=<saved list.json> works offline.

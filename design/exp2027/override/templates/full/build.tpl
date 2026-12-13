@@ -14,7 +14,7 @@
    follow javascript/github-activity.json when it has a newer release of the same line. Styles: stylesheets/build.css,
    code blocks and copy buttons from stackcompare.css (.sc-code, .sc-copy, javascript/copycode.js). *}
 {def $bd_ini   = 'stackfeatures.ini'
-     $bd_dir   = 'extension/ezecosystem/settings'
+     $bd_dir   = 'extension/exp_ecosystem/settings'
      $bd_ready = ezini( 'Area_ready', 'Features', $bd_ini, $bd_dir, true() )
      $bd_parts = array()
      $bd_shot  = false()}

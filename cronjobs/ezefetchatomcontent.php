@@ -9,7 +9,7 @@
  */
 
 // General cronjob part options
-$generatorWorkerScript = './extension/ezecosystem/bin/shell/fetchsyndicatedatomcontent.sh';
+$generatorWorkerScript = './extension/exp_ecosystem/bin/shell/fetchsyndicatedatomcontent.sh';
 $currentSiteAccess = $GLOBALS['eZCurrentAccess']['name'];
 $options = $currentSiteAccess;
 $result = '';

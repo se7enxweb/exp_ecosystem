@@ -9,7 +9,7 @@
  */
 
 // General cronjob part options
-$generatorWorkerScript = './extension/ezecosystem/bin/php/ezpresetviewcount.php';
+$generatorWorkerScript = './extension/exp_ecosystem/bin/php/ezpresetviewcount.php';
 $currentSiteAccess = $GLOBALS['eZCurrentAccess']['name'];
 $options = "--siteaccess=$currentSiteAccess --classes=issue_post --threshold=20 --reset-number=0 --script-verbose --script-verbose-level=1";
 $result = '';

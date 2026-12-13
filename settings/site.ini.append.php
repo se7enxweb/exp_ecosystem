@@ -1,10 +1,10 @@
 <?php /*
 
 [TemplateSettings]
-ExtensionAutoloadPath[]=ezecosystem
+ExtensionAutoloadPath[]=exp_ecosystem
 
 [RegionalSettings]
-TranslationExtensions[]=ezecosystem
+TranslationExtensions[]=exp_ecosystem
 
 [RSSSettings]
 DefaultFeedItemClasses[folder]=article
@@ -30,7 +30,7 @@ OffsetSelectors[]
 OffsetSelectors[]=#navbar
 OffsetSelectors[]=#ezwt
 OffsetGap=8
-Stylesheet=/extension/ezecosystem/design/ezpl/stylesheets/ezpl-anchors-2026-12-09.css
-Script=/extension/ezecosystem/design/ezpl/javascript/exp_anchors.js
+Stylesheet=/extension/exp_ecosystem/design/exp2027/stylesheets/ezpl-anchors-2026-12-09.css
+Script=/extension/exp_ecosystem/design/exp2027/javascript/exp_anchors.js
 
 */ ?>

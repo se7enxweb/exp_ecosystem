@@ -24,7 +24,7 @@ php ./extension/sqliimport/bin/php/sqlidoimport.php --siteaccess=$siteaccess --s
 done
 
 # Clear the sqliimport ezsite_data status entry / row
-php ./extension/ezecosystem/bin/php/ezesqliimportstatusreset.php;
+php ./extension/exp_ecosystem/bin/php/ezesqliimportstatusreset.php;
 
 # Clear view cache for all importated content
 php -d memory_limit=-1 ./runcronjobs.php --siteaccess $siteaccess sqliimport_cleanup;

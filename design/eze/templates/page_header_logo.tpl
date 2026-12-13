@@ -1,5 +1,5 @@
 <div id="logo">
-    <a href={"/"|ezurl} title="{ezini('SiteSettings','SiteName')|wash}"><img src="/extension/ezecosystem/design/eze/images/eZecosystem.png" title="eZecosystem : An eZ Publish Community Planet" alt="eZecosystem : An eZ Publish Community Planet" width="327" height="107"></a>
+    <a href={"/"|ezurl} title="{ezini('SiteSettings','SiteName')|wash}"><img src="/extension/exp_ecosystem/design/eze/images/eZecosystem.png" title="eZecosystem : An eZ Publish Community Planet" alt="eZecosystem : An eZ Publish Community Planet" width="327" height="107"></a>
 
 {* if $pagedesign.data_map.image.content.is_valid|not()}
     <h1><a href={"/"|ezurl} title="{ezini('SiteSettings','SiteName')|wash}">{ezini('SiteSettings','SiteName')|wash}</a></h1>

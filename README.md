@@ -1,7 +1,7 @@
-# ezecosystem
+# exp_ecosystem
 
-The `ezecosystem` extension is the theme of [exponential.earth](https://exponential.earth/).
-It provides the site's designs (`ezpl` is the active one), templates, stylesheets,
+The `exp_ecosystem` extension is the theme of [exponential.earth](https://exponential.earth/).
+It provides the site's designs (`exp2027` is the active one), templates, stylesheets,
 JavaScript, images and videos, together with the extension's settings, modules,
 classes, cron jobs and command line scripts.
 
@@ -9,12 +9,12 @@ Version: 0.5.2 (see `ezinfo.php`).
 
 ## Installation
 
-Place the extension in `extension/ezecosystem` of an Exponential installation and
+Place the extension in `extension/exp_ecosystem` of an Exponential installation and
 activate it in `settings/override/site.ini.append.php`:
 
 ```ini
 [ExtensionSettings]
-ActiveExtensions[]=ezecosystem
+ActiveExtensions[]=exp_ecosystem
 ```
 
 Then regenerate the autoloads and clear the caches:
@@ -29,9 +29,9 @@ php bin/php/ezcache.php --clear-all
 A few data files are written on the live site by scheduled jobs and are not
 kept in this repository:
 
-- `design/ezpl/data/catalog-report.json` and `design/ezpl/data/statuses.json`
+- `design/exp2027/data/catalog-report.json` and `design/exp2027/data/statuses.json`
   (the projects catalog, see `bin/php/generate_about_projects_catalog.php`)
-- `design/ezpl/javascript/github-activity.json` (recent GitHub activity)
+- `design/exp2027/javascript/github-activity.json` (recent GitHub activity)
 
 ## Tests
 

@@ -3,8 +3,8 @@
    statuses, the extension catalog in three tabs (Supported, Approved, Community Projects), how to help modernize a
    Community Project, the App Store and review calls to action, and the folder's own text (the sites and projects 7x
    runs) folded at the bottom.
-   The catalog and the counts are GENERATED from the Official Status List export (design/ezpl/data/statuses.json) by
-   extension/ezecosystem/bin/php/generate_about_projects_catalog.php into templates/parts/projects/*.tpl; see
+   The catalog and the counts are GENERATED from the Official Status List export (design/exp2027/data/statuses.json) by
+   extension/exp_ecosystem/bin/php/generate_about_projects_catalog.php into templates/parts/projects/*.tpl; see
    doc/README. Search: javascript/projects.js. Styles: stylesheets/projects.css on top of download.css, community.css
    and stackcompare.css; copy buttons: javascript/copycode.js. *}
 <article class="dl-page cm-page pr-page">

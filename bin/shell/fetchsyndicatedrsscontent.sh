@@ -14,7 +14,7 @@ else
 timelimitseconds="$2";
 fi
 
-./extension/ezecosystem/bin/shell/timeout.sh $timelimitseconds php ./runcronjobs.php --siteaccess $siteaccess ezerssimport;
+./extension/exp_ecosystem/bin/shell/timeout.sh $timelimitseconds php ./runcronjobs.php --siteaccess $siteaccess ezerssimport;
 
 # Test to determin if script is not being used on production siteacess
 if [[ $siteaccess != "ezwebin_site_user" ]]; then

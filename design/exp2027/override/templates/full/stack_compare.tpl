@@ -1,9 +1,9 @@
 {* Full view of the FAQ article "Coming from another stack to Exponential" (override.ini of the exp siteaccess,
-   [full_stack_compare]). The comparison itself comes from extension/ezecosystem/settings/stackcompare.ini, the same
+   [full_stack_compare]). The comparison itself comes from extension/exp_ecosystem/settings/stackcompare.ini, the same
    data as the home page path chooser (parts/stack_chooser.tpl). Styles: stylesheets/stackcompare.css. *}
 {def $sc_ini    = 'stackcompare.ini'
-     $sc_groups = ezini( 'StackCompare', 'Groups', $sc_ini, 'extension/ezecosystem/settings', true() )
-     $sc_ids    = ezini( 'StackCompare', 'Competitors', $sc_ini, 'extension/ezecosystem/settings', true() )
+     $sc_groups = ezini( 'StackCompare', 'Groups', $sc_ini, 'extension/exp_ecosystem/settings', true() )
+     $sc_ids    = ezini( 'StackCompare', 'Competitors', $sc_ini, 'extension/exp_ecosystem/settings', true() )
      $sc_c      = ''
      $sc_name   = ''
      $sc_pp     = array()}
@@ -100,10 +100,10 @@
     {* Freedom and total cost of ownership: [StackFreedom] and [StackCost] in stackcompare.ini *}
     <section class="sc-freedom" id="freedom" aria-labelledby="sc-freedom-title">
         <div class="container">
-            <h2 class="sc-h2" id="sc-freedom-title">{ezini( 'StackFreedom', 'Title', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</h2>
-            <p class="sc-lead">{ezini( 'StackFreedom', 'Lead', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</p>
+            <h2 class="sc-h2" id="sc-freedom-title">{ezini( 'StackFreedom', 'Title', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</h2>
+            <p class="sc-lead">{ezini( 'StackFreedom', 'Lead', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</p>
             <div class="sc-role-grid sc-freedom-grid">
-                {foreach ezini( 'StackFreedom', 'Items', $sc_ini, 'extension/ezecosystem/settings', true() ) as $line}
+                {foreach ezini( 'StackFreedom', 'Items', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $line}
                 {set $sc_pp = $line|explode( '|' )}
                 <section class="sc-role sc-freedom-item">
                     <h3>{$sc_pp[0]|wash}</h3>
@@ -116,21 +116,21 @@
 
     <section class="sc-cost" id="cost" aria-labelledby="sc-cost-title">
         <div class="container">
-            <h2 class="sc-h2" id="sc-cost-title">{ezini( 'StackCost', 'Title', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</h2>
-            <p class="sc-lead">{ezini( 'StackCost', 'Lead', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</p>
+            <h2 class="sc-h2" id="sc-cost-title">{ezini( 'StackCost', 'Title', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</h2>
+            <p class="sc-lead">{ezini( 'StackCost', 'Lead', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</p>
             <div class="sc-matrix-wrap">
                 <table class="sc-matrix sc-cost-table">
                     <thead><tr><th scope="col">Cost you carry for the life of the site</th><th scope="col">What the other stacks document</th><th scope="col">With Exponential</th></tr></thead>
                     <tbody>
-                    {foreach ezini( 'StackCost', 'Rows', $sc_ini, 'extension/ezecosystem/settings', true() ) as $line}
+                    {foreach ezini( 'StackCost', 'Rows', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $line}
                     {set $sc_pp = $line|explode( '|' )}
                     <tr><td>{$sc_pp[0]|wash}</td><td>{if is_set( $sc_pp[1] )}{$sc_pp[1]|wash}{/if}</td><td class="sc-cost-exp">{if is_set( $sc_pp[2] )}{$sc_pp[2]|wash}{/if}</td></tr>
                     {/foreach}
                     </tbody>
                 </table>
             </div>
-            <p class="sc-cost-total">{ezini( 'StackCost', 'Total', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</p>
-            <blockquote class="sc-cost-quote">{ezini( 'StackCost', 'Brooks', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</blockquote>
+            <p class="sc-cost-total">{ezini( 'StackCost', 'Total', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</p>
+            <blockquote class="sc-cost-quote">{ezini( 'StackCost', 'Brooks', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</blockquote>
             <p class="sc-cost-note">The examples come from the sourced points in the comparison cards below; each one links to its source.</p>
         </div>
     </section>
@@ -210,34 +210,34 @@
     </section>
 
     {def $sx_ini   = 'stackfeatures.ini'
-         $sx_areas = ezini( 'StackFeatures', 'Areas', $sx_ini, 'extension/ezecosystem/settings', true() )
+         $sx_areas = ezini( 'StackFeatures', 'Areas', $sx_ini, 'extension/exp_ecosystem/settings', true() )
          $sx_a     = ''
          $sx_parts = array()
          $sx_total = 0}
     {foreach $sx_areas as $aid}
-        {set $sx_total = sum( $sx_total, ezini( concat( 'Area_', $aid ), 'Features', $sx_ini, 'extension/ezecosystem/settings', true() )|count )}
+        {set $sx_total = sum( $sx_total, ezini( concat( 'Area_', $aid ), 'Features', $sx_ini, 'extension/exp_ecosystem/settings', true() )|count )}
     {/foreach}
     {if gt( $sx_total, 0 )}
     <section class="sc-features" id="features" aria-labelledby="sc-features-title">
         <div class="container">
             <h2 class="sc-h2" id="sc-features-title">What you get in Exponential 6.0.15</h2>
-            <p class="sc-lead">{ezini( 'StackFeatures', 'Lead', $sx_ini, 'extension/ezecosystem/settings', true() )|wash}
+            <p class="sc-lead">{ezini( 'StackFeatures', 'Lead', $sx_ini, 'extension/exp_ecosystem/settings', true() )|wash}
                 Below are {$sx_total} of them, area by area, each one checked against the changelog or the documentation.</p>
             <nav class="sc-jump sc-jump-left" aria-label="Feature areas">
                 {foreach $sx_areas as $aid}
-                <a href="#features-{$aid|wash}">{ezini( concat( 'Area_', $aid ), 'Title', $sx_ini, 'extension/ezecosystem/settings', true() )|wash}</a>
+                <a href="#features-{$aid|wash}">{ezini( concat( 'Area_', $aid ), 'Title', $sx_ini, 'extension/exp_ecosystem/settings', true() )|wash}</a>
                 {/foreach}
             </nav>
             {foreach $sx_areas as $aid}
             {set $sx_a = concat( 'Area_', $aid )}
             <details class="sc-area" id="features-{$aid|wash}">
                 <summary>
-                    <span class="sc-area-title">{ezini( $sx_a, 'Title', $sx_ini, 'extension/ezecosystem/settings', true() )|wash}</span>
-                    <span class="sc-area-count">{ezini( $sx_a, 'Features', $sx_ini, 'extension/ezecosystem/settings', true() )|count} features</span>
+                    <span class="sc-area-title">{ezini( $sx_a, 'Title', $sx_ini, 'extension/exp_ecosystem/settings', true() )|wash}</span>
+                    <span class="sc-area-count">{ezini( $sx_a, 'Features', $sx_ini, 'extension/exp_ecosystem/settings', true() )|count} features</span>
                 </summary>
-                <p class="sc-area-intro">{ezini( $sx_a, 'Intro', $sx_ini, 'extension/ezecosystem/settings', true() )|wash}</p>
+                <p class="sc-area-intro">{ezini( $sx_a, 'Intro', $sx_ini, 'extension/exp_ecosystem/settings', true() )|wash}</p>
                 <ul class="sc-feature-list">
-                    {foreach ezini( $sx_a, 'Features', $sx_ini, 'extension/ezecosystem/settings', true() ) as $f}
+                    {foreach ezini( $sx_a, 'Features', $sx_ini, 'extension/exp_ecosystem/settings', true() ) as $f}
                     {set $sx_parts = $f|explode( '|' )}
                     <li class="sc-feature"><b>{$sx_parts[0]|wash}</b> <span>{$sx_parts[1]|wash}</span></li>
                     {/foreach}
@@ -249,7 +249,7 @@
     {/if}
     {undef $sx_ini $sx_areas $sx_a $sx_parts $sx_total}
 
-    {def $sf_ids   = ezini( 'StackFamily', 'Products', $sc_ini, 'extension/ezecosystem/settings', true() )
+    {def $sf_ids   = ezini( 'StackFamily', 'Products', $sc_ini, 'extension/exp_ecosystem/settings', true() )
          $sf_c     = ''
          $sf_parts = array()}
     <section class="sc-family" id="family" aria-labelledby="sc-family-title">
@@ -269,30 +269,30 @@
                 {foreach $sf_ids as $fid}
                 {set $sf_c = concat( 'Family_', $fid )}
                 <section class="sc-fam" id="family-{$fid|wash}" aria-labelledby="sc-fam-{$fid|wash}">
-                    <p class="sc-portal-bar"><span class="sc-dots" aria-hidden="true"><span></span><span></span><span></span></span>{ezini( $sf_c, 'Repository', $sc_ini, 'extension/ezecosystem/settings', true() )|explode( 'https://' )|implode( '' )|wash}</p>
+                    <p class="sc-portal-bar"><span class="sc-dots" aria-hidden="true"><span></span><span></span><span></span></span>{ezini( $sf_c, 'Repository', $sc_ini, 'extension/exp_ecosystem/settings', true() )|explode( 'https://' )|implode( '' )|wash}</p>
                     <div class="sc-fam-body">
-                        <h3 id="sc-fam-{$fid|wash}">{ezini( $sf_c, 'Name', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</h3>
-                        <p class="sc-fam-tag">{ezini( $sf_c, 'Tagline', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</p>
+                        <h3 id="sc-fam-{$fid|wash}">{ezini( $sf_c, 'Name', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</h3>
+                        <p class="sc-fam-tag">{ezini( $sf_c, 'Tagline', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</p>
                         <h4>Supported version points</h4>
                         <ul class="sc-versions">
-                            {foreach ezini( $sf_c, 'Versions', $sc_ini, 'extension/ezecosystem/settings', true() ) as $v}
+                            {foreach ezini( $sf_c, 'Versions', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $v}
                             {set $sf_parts = $v|explode( '|' )}
                             <li class="sc-v sc-v-{$sf_parts[2]|wash}"><b>{$sf_parts[0]|wash}</b> <span>{$sf_parts[1]|wash}</span> <em>{$sf_parts[2]|wash}</em></li>
                             {/foreach}
                         </ul>
                         <h4>For you if you run</h4>
                         <ul class="sc-fam-list">
-                            {foreach ezini( $sf_c, 'For', $sc_ini, 'extension/ezecosystem/settings', true() ) as $line}
+                            {foreach ezini( $sf_c, 'For', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $line}
                             <li>{$line|wash}</li>
                             {/foreach}
                         </ul>
                         <h4>How you move</h4>
                         <ol class="sc-fam-list">
-                            {foreach ezini( $sf_c, 'Steps', $sc_ini, 'extension/ezecosystem/settings', true() ) as $line}
+                            {foreach ezini( $sf_c, 'Steps', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $line}
                             <li>{$line|wash}</li>
                             {/foreach}
                         </ol>
-                        <a class="sc-fam-repo" href="{ezini( $sf_c, 'Repository', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}">Source and releases on GitHub</a>
+                        <a class="sc-fam-repo" href="{ezini( $sf_c, 'Repository', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}">Source and releases on GitHub</a>
                     </div>
                 </section>
                 {/foreach}
@@ -326,24 +326,24 @@
             <h2 class="sc-h2" id="sc-group-{$gkey|wash}">{$glabel|wash}</h2>
             {foreach $sc_ids as $id}
             {set $sc_c = concat( 'Competitor_', $id )}
-            {if eq( ezini( $sc_c, 'Group', $sc_ini, 'extension/ezecosystem/settings', true() ), $gkey )}
-            {set $sc_name = ezini( $sc_c, 'Name', $sc_ini, 'extension/ezecosystem/settings', true() )}
+            {if eq( ezini( $sc_c, 'Group', $sc_ini, 'extension/exp_ecosystem/settings', true() ), $gkey )}
+            {set $sc_name = ezini( $sc_c, 'Name', $sc_ini, 'extension/exp_ecosystem/settings', true() )}
             <section class="sc-card" id="{$id|wash}" aria-labelledby="sc-name-{$id|wash}">
                 <div class="sc-card-head">
-                    <span class="sc-mono sc-mono-{$gkey|wash}" aria-hidden="true">{ezini( $sc_c, 'Mono', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</span>
+                    <span class="sc-mono sc-mono-{$gkey|wash}" aria-hidden="true">{ezini( $sc_c, 'Mono', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</span>
                     <div>
                         <h3 class="sc-card-title" id="sc-name-{$id|wash}">Coming from {$sc_name|wash}</h3>
-                        <p class="sc-card-teaser">{ezini( $sc_c, 'Teaser', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</p>
+                        <p class="sc-card-teaser">{ezini( $sc_c, 'Teaser', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</p>
                     </div>
                 </div>
                 <div class="sc-card-body">
                     <div class="sc-col sc-col-pain">
                         <h4>What you deal with on {$sc_name|wash}: how it limits your freedom</h4>
                         <ul>
-                            {if ezini_hasvariable( $sc_c, 'Build', $sc_ini, 'extension/ezecosystem/settings', true() )}
-                            <li class="sc-build"><strong>You build it yourself:</strong> {ezini( $sc_c, 'Build', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</li>
+                            {if ezini_hasvariable( $sc_c, 'Build', $sc_ini, 'extension/exp_ecosystem/settings', true() )}
+                            <li class="sc-build"><strong>You build it yourself:</strong> {ezini( $sc_c, 'Build', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</li>
                             {/if}
-                            {foreach ezini( $sc_c, 'Pains', $sc_ini, 'extension/ezecosystem/settings', true() ) as $line}
+                            {foreach ezini( $sc_c, 'Pains', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $line}
                             {set $sc_pp = $line|explode( '|' )}
                             <li>{$sc_pp[0]|wash}{if is_set( $sc_pp[1] )}{if $sc_pp[1]|begins_with( 'https://' )} <a class="sc-src" href="{$sc_pp[1]|wash}" rel="nofollow noopener" target="_blank">source</a>{/if}{/if}</li>
                             {/foreach}
@@ -352,8 +352,8 @@
                     <div class="sc-col sc-col-answer">
                         <h4>With Exponential: your freedom back, no lock-in</h4>
                         <ul>
-                            <li class="sc-build"><strong>{ezini( 'StackBuild', 'Answer', $sc_ini, 'extension/ezecosystem/settings', true() )|wash}</strong></li>
-                            {foreach ezini( $sc_c, 'Answers', $sc_ini, 'extension/ezecosystem/settings', true() ) as $line}
+                            <li class="sc-build"><strong>{ezini( 'StackBuild', 'Answer', $sc_ini, 'extension/exp_ecosystem/settings', true() )|wash}</strong></li>
+                            {foreach ezini( $sc_c, 'Answers', $sc_ini, 'extension/exp_ecosystem/settings', true() ) as $line}
                             <li>{$line|wash}</li>
                             {/foreach}
                         </ul>

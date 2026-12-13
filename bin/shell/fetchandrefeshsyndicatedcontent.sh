@@ -8,9 +8,9 @@ siteaccess="$1";
 fi
 
 # Fetch all syndicated content atom and rss
-./extension/ezecosystem/bin/shell/fetchsyndicatedcontent.sh $siteaccess;
+./extension/exp_ecosystem/bin/shell/fetchsyndicatedcontent.sh $siteaccess;
 
 # Refresh home page(s) static cache
-./extension/ezecosystem/bin/shell/refreshhomepagestaticcache.sh $siteaccess;
+./extension/exp_ecosystem/bin/shell/refreshhomepagestaticcache.sh $siteaccess;
 
 exit;

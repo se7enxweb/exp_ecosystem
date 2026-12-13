@@ -9,7 +9,7 @@
  */
 
 // General cronjob part options
-$generatorWorkerScript = './extension/ezecosystem/bin/php/ezpremoveviewcountformissingnodes.php';
+$generatorWorkerScript = './extension/exp_ecosystem/bin/php/ezpremoveviewcountformissingnodes.php';
 $currentSiteAccess = $GLOBALS['eZCurrentAccess']['name'];
 $options = "--siteaccess=$currentSiteAccess --classIDs=45 --sectionIDs=11";
 $result = '';

@@ -20,9 +20,9 @@ node_modules/
 *.log
 
 # Data written on the live site by scheduled jobs
-/design/ezpl/data/catalog-report.json
-/design/ezpl/data/statuses.json
-/design/ezpl/javascript/github-activity.json
+/design/exp2027/data/catalog-report.json
+/design/exp2027/data/statuses.json
+/design/exp2027/javascript/github-activity.json
 
 # Local settings and secrets
 .env
@@ -30,3 +30,6 @@ node_modules/
 *.pem
 *.key
 settings/override/
+
+# Compatibility symlink kept on the live nodes for one release cycle (design/ezpl -> exp2027)
+/design/ezpl

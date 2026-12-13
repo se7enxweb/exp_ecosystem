@@ -4,6 +4,6 @@
 ModuleList[]=content2
 ModuleList[]=generatestaticcache
 ModuleList[]=navmenu
-ExtensionRepositories[]=ezecosystem
+ExtensionRepositories[]=exp_ecosystem
 
 */?>

@@ -9,7 +9,7 @@
  */
 
 // General cronjob part options
-$generatorWorkerScript = './extension/ezecosystem/bin/shell/refreshhomepagestaticcache.sh';
+$generatorWorkerScript = './extension/exp_ecosystem/bin/shell/refreshhomepagestaticcache.sh';
 $currentSiteAccess = $GLOBALS['eZCurrentAccess']['name'];
 $options = $currentSiteAccess;
 $result = '';

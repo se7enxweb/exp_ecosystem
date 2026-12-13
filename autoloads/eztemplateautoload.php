@@ -29,7 +29,7 @@ $operators = array(
 foreach ( $operators as $operatorName => $operatorClass )
 {
     $eZTemplateOperatorArray[$operatorName] = array(
-        'script' => 'extension/ezecosystem/classes/operators/' . strtolower( $operatorClass ) . '.php',
+        'script' => 'extension/exp_ecosystem/classes/operators/' . strtolower( $operatorClass ) . '.php',
         'class' => $operatorClass,
         'operator_names' => array( $operatorName )
     );

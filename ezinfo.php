@@ -1,18 +1,18 @@
 <?php
 /**
- * File containing the ezecosystem copyright information file
+ * File containing the exp_ecosystem copyright information file
  *
  * @copyright Copyright (C) 1999 - 2014 Brookins Consulting and 2007 Damien POBEL
  * @license http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
  * @version //autogentag//
- * @package ezecosystem
+ * @package exp_ecosystem
  */
 
-class ezecosystemInfo
+class exp_ecosystemInfo
 {
     static function info()
     {
-        return array( 'Name' => 'eZ Ecosystem : Website Design and Functionality',
+        return array( 'Name' => 'Exponential Ecosystem (exp_ecosystem): website design and functionality of exponential.earth',
                       'Version' => '0.5.2',
                       'Copyright' => 'Copyright (C) 1999 - 2014 Brookins Consulting',
                       'License' => 'GNU General Public License'

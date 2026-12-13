@@ -47,7 +47,7 @@ Scripts[]=ezerefreshdownloadstatistics.php
 Scripts[]=ezeresetviewcount.php
 
 [CronjobSettings]
-ExtensionDirectories[]=ezecosystem
+ExtensionDirectories[]=exp_ecosystem
 Scripts[]
 Scripts[]=unpublish.php
 #Scripts[]=rssimport.php

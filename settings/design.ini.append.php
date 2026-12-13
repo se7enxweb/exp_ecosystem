@@ -2,7 +2,7 @@
 # eZ publish configuration file for modules
 
 [ExtensionSettings]
-DesignExtensions[]=ezecosystem
+DesignExtensions[]=exp_ecosystem
 
 # List of javascripts to use in footer
 [JavaScriptSettings]
