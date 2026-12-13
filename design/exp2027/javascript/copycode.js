@@ -1,7 +1,8 @@
 /*
  * Copy buttons for code blocks: <button class="sc-copy" data-copy="#id"> copies the text of the element #id.
  * Uses the Clipboard API, with a hidden text area as fallback for older browsers and plain http. The button says
- * "Copied" for two seconds; without JavaScript the commands stay selectable by hand.
+ * "Copied" for two seconds; without JavaScript the commands stay selectable by hand. data-copy-plain on the button
+ * copies the text exactly, without the closing line break (user names and passwords of the demo page).
  */
 (function () {
     'use strict';
@@ -34,7 +35,7 @@
         if (!button) { return; }
         var source = document.querySelector(button.getAttribute('data-copy'));
         if (!source) { return; }
-        var text = source.textContent.replace(/\s+$/, '') + '\n';
+        var text = source.textContent.replace(/\s+$/, '') + (button.hasAttribute('data-copy-plain') ? '' : '\n');
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(text).then(function () { done(button, true); }, function () { done(button, fallback(text)); });
         } else {

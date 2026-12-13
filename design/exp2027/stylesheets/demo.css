@@ -1,0 +1,88 @@
+/* The Demo page (override/templates/full/about_demo.tpl, node 845, /about/demo), 2026-12-12. A header from the node's
+   name and short description, then the description: one card per public demo (custom tag demo_card,
+   templates/content/datatype/view/ezxmltags/demo_card.tpl), the comparison table and the notes on how the demos work.
+   Builds on download.css (.dl-page, .dl-head, .dl-title, .dl-lead, .dl-jump, .dl-btn) and the --sc-* tokens of
+   stackcompare.css (with their dark values). The --dm-* tokens below have dark values under the site's own
+   [data-theme="dark"] switch. Cards: screenshot beside the text from 900px, stacked below; one column on phones. */
+
+:root {
+  --dm-badge-bg: #fff4ed;
+  --dm-badge-ink: #9a3412;
+  --dm-signin-bg: #f6f7fb;
+  --dm-code-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --dm-badge-bg: #2a1b14;
+  --dm-badge-ink: #fdba74;
+  --dm-signin-bg: #0f1117;
+  --dm-code-bg: #1f232d;
+}
+
+.dm-hero .dl-lead { max-width: 50rem; }
+.dm-hero .dl-lead a { font-weight: 600; }
+
+/* the description: section headings and text */
+.dm-content { max-width: 74rem; margin: 0 auto; }
+.dm-content > h2, .dm-content h2 { margin: 2.75rem 0 0.4rem; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; color: var(--sc-ink); scroll-margin-top: 6rem; }
+.dm-content > p, .dm-content > ul { max-width: 52rem; color: var(--sc-muted); line-height: 1.6; }
+.dm-content a[name] { scroll-margin-top: 6rem; }
+
+/* one card per demo */
+.dm-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0; margin: 1.25rem 0 1.5rem; border: 1px solid var(--sc-line); border-radius: var(--sc-radius); background: var(--sc-surface); box-shadow: var(--sc-shadow); overflow: hidden; scroll-margin-top: 6rem; }
+.dm-shot { min-width: 0; background: var(--sc-chrome); border-right: 1px solid var(--sc-line); }
+.dm-shot a { display: block; height: 100%; }
+.dm-shot img { display: block; width: 100%; height: 100%; max-height: 26rem; object-fit: cover; object-position: top left; }
+.dm-body { min-width: 0; padding: 1.5rem 1.6rem 1.4rem; }
+.dm-badge { display: inline-block; margin: 0 0 0.6rem; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--dm-badge-bg); color: var(--dm-badge-ink); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.dm-title { margin: 0; color: var(--sc-ink); font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.dm-url { margin: 0.25rem 0 0.9rem; font-weight: 600; overflow-wrap: anywhere; }
+.dm-text { color: var(--sc-muted); line-height: 1.6; }
+.dm-text p { margin: 0 0 0.6rem; }
+.dm-text strong, .dm-text b { color: var(--sc-ink); }
+.dm-text ul { margin: 0 0 0.9rem; padding-left: 1.2rem; }
+.dm-text li { margin: 0.2rem 0; }
+.dm-text li p { margin: 0; }
+
+/* the sign-in box */
+.dm-signin { margin: 0.4rem 0 0.9rem; padding: 0.9rem 1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--dm-signin-bg); }
+.dm-signin-title { margin: 0 0 0.6rem; color: var(--sc-ink); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.dm-signin-row + .dm-signin-row { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--sc-line); }
+.dm-signin-label { margin: 0 0 0.55rem; font-weight: 700; color: var(--sc-ink); }
+.dm-page .dm-signin-open { padding: 0.45rem 0.95rem; font-size: 0.92rem; }
+.dm-signin-note { margin: 0.4rem 0 0; color: var(--sc-muted); font-size: 0.92rem; line-height: 1.5; }
+.dm-cred { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0; }
+.dm-cred-item { min-width: 0; }
+.dm-cred-name { display: block; margin: 0 0 0.2rem; color: var(--sc-muted); font-size: 0.8rem; font-weight: 700; }
+.dm-cred-value { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+.dm-page .dm-cred code { flex: 1; min-width: 0; padding: 0.4rem 0.6rem; border: 1px solid var(--sc-line); border-radius: 8px; background: var(--dm-code-bg); color: var(--sc-ink); font-size: 0.95rem; font-weight: 700; }
+.dm-cred .sc-copy { position: static; flex: none; }
+.dm-cred .sc-copy:focus-visible { outline-color: var(--sc-ink); }
+
+.dm-resets { margin: 0; color: var(--sc-muted); font-size: 0.9rem; line-height: 1.5; }
+.dm-resets-label { display: inline-block; margin-right: 0.35rem; color: var(--sc-ink); font-weight: 800; }
+
+/* the comparison table */
+.dm-content table { width: 100%; margin: 1rem 0 0.5rem; border: 1px solid var(--sc-line); border-collapse: separate; border-spacing: 0; border-radius: 12px; background: var(--sc-surface); font-size: 0.92rem; overflow: hidden; }
+.dm-content th, .dm-content td { padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--sc-line); color: var(--sc-muted); text-align: left; vertical-align: top; }
+.dm-content th { background: var(--sc-chrome); color: var(--sc-ink); font-weight: 800; }
+.dm-content tr:last-child td { border-bottom: 0; }
+.dm-content td p, .dm-content th p { margin: 0; }
+.dm-content td:first-child { color: var(--sc-ink); font-weight: 700; }
+
+.dm-views { margin: 2rem 0 0; color: var(--sc-muted); font-size: 0.85rem; text-align: right; }
+
+@media (max-width: 900px) {
+  .dm-card { grid-template-columns: minmax(0, 1fr); }
+  .dm-shot { border-right: 0; border-bottom: 1px solid var(--sc-line); }
+  .dm-shot img { max-height: 15rem; }
+}
+@media (max-width: 720px) {
+  /* the comparison table scrolls sideways inside itself, never the page */
+  .dm-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .dm-content th, .dm-content td { min-width: 9rem; }
+}
+@media (max-width: 560px) {
+  .dm-body { padding: 1.1rem 1rem 1rem; }
+  .dm-cred { grid-template-columns: minmax(0, 1fr); }
+}

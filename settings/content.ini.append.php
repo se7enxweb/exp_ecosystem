@@ -15,6 +15,8 @@ CustomAttributes[]
 AvailableCustomTags[]=separator
 AvailableCustomTags[]=children_menu
 AvailableCustomTags[]=video
+# 2026-12-12: one card per public demo on /about/demo (design exp2027, ezxmltags/demo_card.tpl)
+AvailableCustomTags[]=demo_card
 
 [folder]
 SummaryInFullView=enabled
@@ -38,6 +40,28 @@ CustomAttributes[]=height
 CustomAttributes[]=source
 CustomAttributes[]=allow_full_screen
 CustomAttributes[]=allow_script_access
+
+# One public demo as a card (the /about/demo page): screenshot, name, address, what it shows (the tag's own text,
+# with a "What to try" list), the sign-in box with copy buttons, and the reset schedule. image = node id of an image
+# object. Up to two sign-ins (admin_url/user/password, admin2_url/user2/password2, labels signin_label/signin2_label).
+# Without a password the box shows signin_note instead. Template: design/exp2027/templates/content/datatype/view/ezxmltags/demo_card.tpl
+[demo_card]
+CustomAttributes[]=anchor
+CustomAttributes[]=title
+CustomAttributes[]=badge
+CustomAttributes[]=url
+CustomAttributes[]=url_label
+CustomAttributes[]=image
+CustomAttributes[]=resets
+CustomAttributes[]=signin_label
+CustomAttributes[]=admin_url
+CustomAttributes[]=user
+CustomAttributes[]=password
+CustomAttributes[]=signin2_label
+CustomAttributes[]=admin2_url
+CustomAttributes[]=user2
+CustomAttributes[]=password2
+CustomAttributes[]=signin_note
 
 [ChildrenNodeList]
 ExcludedClasses[]=folder
