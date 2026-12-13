@@ -53,10 +53,40 @@
       toggler.classList.remove("active");
       toggler.setAttribute("aria-expanded", "false");
       navbar.classList.remove("show");
-      // the open menu's full-screen height is set inline; drop it, or the expanded bar keeps it after a resize
-      navbar.style.height = "";
+      navbar.style.removeProperty("--ezpl-menu-top");
       headerMenus.closeSubmenus(null);
     };
+
+    // The open panel is the menu's only scrolling box and must end above the bottom of the visible screen
+    // (main.res.css caps it at 100dvh minus its top edge). Its top edge depends on the header bar, which wraps on
+    // narrow screens, so it is measured here instead of guessed, and again whenever the visible screen changes.
+    const measureMenu = () => {
+      if (!navbar.classList.contains("show")) return;
+      const top = Math.max(0, Math.round(navbar.getBoundingClientRect().top));
+      navbar.style.setProperty("--ezpl-menu-top", top + "px");
+    };
+    window.addEventListener("resize", measureMenu, { passive: true });
+    window.addEventListener("orientationchange", measureMenu, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", measureMenu, { passive: true });
+
+    // While the menu is open, keyboard focus stays in the header: Tab from its last control goes to the first,
+    // Shift+Tab from the first to the last (Escape closes the menu and returns focus to the toggle, multiDropdown()).
+    const header = navbar.closest("#navbar, nav, header") || navbar;
+    header.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || !navbar.classList.contains("show")) return;
+      const items = [...header.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
     headerMenus.collapseClose = () => {
       if (toggler.classList.contains("active") || navbar.classList.contains("show")) resetDropdwon();
     };
@@ -68,7 +98,7 @@
         toggler.classList.add("active");
         toggler.setAttribute("aria-expanded", "true");
         navbar.classList.add("show");
-        if (!navbar.style.height) updateHeaderHeight();
+        measureMenu();
         return;
       }
 
@@ -113,14 +143,6 @@
     if (narrow.addEventListener) narrow.addEventListener("change", apply); else if (narrow.addListener) narrow.addListener(apply);
   };
 
-  let header = null;
-  let navbar = null;
-
-  const updateHeaderHeight = () => {
-    if (!navbar) navbar = document.querySelector('#navbarNav, #navbarCollapse');
-    if (!navbar) return;
-    navbar.style.height = 'calc(100vh - var(--header-height, 80px))';
-  };
 
   // dropdown menu (Bootstrap dropdown behavior without Bootstrap JS)
   GB.dropdown = () => {
@@ -773,9 +795,6 @@
 
   // window on load
   document.addEventListener("DOMContentLoaded", () => {
-    header = document.getElementById("headerMain") || document.getElementById("navbar");
-    navbar = document.querySelector("#navbarNav, #navbarCollapse");
-
     GB.narrowStyles();
     GB.navbarToggle();
     GB.dropdown();

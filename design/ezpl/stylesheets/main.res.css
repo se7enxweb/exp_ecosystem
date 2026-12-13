@@ -528,9 +528,39 @@
     box-sizing: border-box;
   }
 
-  .navbar-nav {
-    max-height: 81vh;
-    overflow: hidden auto;
+  /* The open menu has exactly one scrolling box: the panel (#navbarNav). The list inside it never scrolls on its
+     own (it had max-height: 81vh, a second scroller nested in a panel that was itself cut off by the screen, so the
+     last rows could not be reached by touch). */
+  html body #navbar .navbar-collapse .navbar-nav {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* The panel ends above the bottom of the visible screen, whatever the browser bars do: its top edge is measured
+     by main.js (--ezpl-menu-top, set when the menu opens and on every resize, rotation and toolbar change), with
+     the fixed header's height as the fallback. 100vh first, 100dvh where supported (100vh is the height with the
+     toolbars hidden on iOS Safari and Android Chrome, so the panel's lower part sat under the toolbar). */
+  html body #navbar .navbar-collapse.show {
+    --ezpl-menu-gap: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    height: auto !important;
+    max-height: calc(100vh - var(--ezpl-menu-top, var(--page-top-offset, 4.25rem)) - var(--ezpl-menu-gap)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @supports (height: 100dvh) {
+    html body #navbar .navbar-collapse.show {
+      max-height: calc(100dvh - var(--ezpl-menu-top, var(--page-top-offset, 4.25rem)) - var(--ezpl-menu-gap)) !important;
+    }
+  }
+
+  /* The page behind the open menu stays where it is (main.js sets .overflow-y-hidden on body). */
+  html:has(> body.overflow-y-hidden) {
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 }
 
