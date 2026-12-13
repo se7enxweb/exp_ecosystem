@@ -95,6 +95,10 @@ def make_router(origin, host):
         conn.request(request.method, path, body=request.post_data_buffer, headers=headers)
         resp = conn.getresponse()
         body = resp.read()
+        if 300 <= resp.status < 400:
+            # Playwright cannot fulfill a redirect: let the browser fetch it itself (the target is usually another host)
+            conn.close()
+            return route.continue_()
         out = {k: v for k, v in resp.getheaders() if k.lower() not in ("transfer-encoding", "content-encoding", "content-length", "connection")}
         conn.close()
         route.fulfill(status=resp.status, headers=out, body=body)
@@ -279,8 +283,10 @@ def run_one(pw, engine, w, h, url, origin):
     except Exception as e:  # noqa: BLE001
         errors.append("error: %s" % str(e).splitlines()[0])
     finally:
-        ctx.close()
-        browser.close()
+        try:
+            ctx.close()
+        finally:
+            browser.close()
     return ("FAIL" if errors else "PASS"), (errors or note)
 
 
