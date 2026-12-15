@@ -173,7 +173,7 @@
                             <li><b>2002 to 2014</b><small>The 3.x, 4.x and 5.x legacy lines, all on the same kernel.</small></li>
                             <li><b>2023 and 2024</b><small>7x forked the maintained legacy kernel; 6.0.0 ran stable on PHP 8, with SQLite.</small></li>
                             <li><b>August 2025</b><small>Renamed Exponential; 6.0.10 was the first release under the new name.</small></li>
-                            <li><b>Today</b><small>6.0.15, the current line, on PHP 8.0 to 8.5.</small></li>
+                            <li><b>Today</b><small>6.0.15, the current line, PHP 8.6 compatible out of the box (8.0 to 8.6).</small></li>
                         </ul>
                         <p class="dl-note"><a href="https://doc.exponential.earth/exphelp/viewer/HISTORY.md">History of Exponential (1999 to 2026)</a></p>
                     </section>
@@ -277,7 +277,7 @@
                     <div><dt>License</dt><dd>GNU GPL v2 or later</dd></div>
                     <div><dt>Maintained by</dt><dd><a href="/about/project">the Exponential project</a></dd></div>
                     <div><dt>Operated by</dt><dd><a href="https://foundation.exponential.earth">Exponential Foundation</a></dd></div>
-                    <div><dt>PHP</dt><dd>8.0 to 8.5</dd></div>
+                    <div><dt>PHP</dt><dd>8.0 to 8.6, PHP 8.6 out of the box (7.4 usable)</dd></div>
                     <div><dt>Database</dt><dd>SQLite by default, no server needed</dd></div>
                 </dl>
             </section>

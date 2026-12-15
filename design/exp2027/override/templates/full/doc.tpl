@@ -93,7 +93,7 @@
                     <section class="cm-path cm-path-partner" id="install-and-run" aria-labelledby="dc-path-install">
                         <p class="dl-kicker">Administrator</p>
                         <h3 class="cm-path-title" id="dc-path-install">Install and run</h3>
-                        <p class="cm-path-text">PHP 8.0 to 8.5, Composer and SQLite or a database server. The installation book
+                        <p class="cm-path-text">PHP 8.0 to 8.6 (8.6 out of the box), Composer and SQLite or a database server. The installation book
                             goes from the requirements to security hardening.</p>
                         <ul class="cm-path-links">
                             <li><a href="https://doc.exponential.earth/exphelp/viewer/install/02-requirements.md">Requirements</a></li>

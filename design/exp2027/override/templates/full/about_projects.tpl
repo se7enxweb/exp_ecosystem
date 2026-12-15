@@ -82,7 +82,7 @@
                 <h3 class="cm-path-title">From Community to Approved</h3>
                 <ol class="pr-steps">
                     <li>Pick a project from the <a href="#community">Community Projects</a> tab. <span>Say so in its issues, so nobody does the work twice.</span></li>
-                    <li>Make it run on PHP 8.0 to 8.5. <span>A lint of every file is the first check.</span></li>
+                    <li>Make it run on PHP 8.0 to 8.6. <span>A lint of every file is the first check.</span></li>
                     <li>Complete its composer.json (type <code>exponential-extension</code>), ezinfo.php and extension.xml.</li>
                     <li>Install it on an Exponential 6 test site and fix what you find.</li>
                     <li>Open a pull request, then request a review.</li>

@@ -39,7 +39,7 @@
             <li><b>GPL v2</b> or later, free software</li>
             <li><b>6.0.15</b> in progress on main</li>
             <li><b>5</b> products in the family</li>
-            <li><b>PHP 8.0 to 8.5</b> on 6.0.15</li>
+            <li><b>PHP 8.0 to 8.6</b> on 6.0.15, 8.6 out of the box</li>
             <li><b>{$children|count}</b> project links on this page</li>
         </ul>
         <nav class="dl-jump" aria-label="On this page">

@@ -18,7 +18,7 @@
             <li><b>5</b> products</li>
             <li>Exponential <b>6.0.14</b> latest release</li>
             <li><b>6.0.15</b> on the main branch</li>
-            <li>PHP <b>8.0 to 8.5</b></li>
+            <li>PHP <b>8.0 to 8.6</b></li>
             <li><b>6</b> database engines</li>
         </ul>
         <nav class="dl-jump" aria-label="On this page">
@@ -79,7 +79,7 @@
                             design and content. 6.0.15 is the current line: it is developed on the <code>main</code> branch
                             and has no release tag yet.</p>
                         <dl class="dl-facts">
-                            <div><dt>PHP</dt><dd>8.0 to 8.5 on the 6.0.15 line (7.4 usable without support); the 6.0.14 release needs 8.1 or later</dd></div>
+                            <div><dt>PHP</dt><dd>8.0 to 8.6 on the 6.0.15 line, PHP 8.6 out of the box (7.4 usable without support); the 6.0.14 release needs 8.1 or later</dd></div>
                             <div><dt>Databases</dt><dd>SQLite 3 (default, no server), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL</dd></div>
                             <div><dt>Web server</dt><dd>None needed to start (Velocity or PHP's built-in server); Apache or nginx with PHP-FPM</dd></div>
                             <div><dt>License</dt><dd>GNU GPL v2 or later</dd></div>
@@ -332,7 +332,7 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                     <tr><th scope="col">Product</th><th scope="col">Version</th><th scope="col">PHP</th><th scope="col">Framework</th><th scope="col">Databases</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">Exponential 6</th><td>6.0.15 (main)</td><td>8.0 to 8.5; 7.4 usable without support</td><td>Exponential kernel</td><td>SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL</td></tr>
+                    <tr><th scope="row">Exponential 6</th><td>6.0.15 (main)</td><td>8.0 to 8.6 (8.6 out of the box); 7.4 usable without support</td><td>Exponential kernel</td><td>SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL</td></tr>
                     <tr><th scope="row">Exponential 6</th><td>v6.0.14</td><td>8.1 or later</td><td>Exponential kernel</td><td>as above</td></tr>
                     <tr><th scope="row">Platform Nexus</th><td>1.3.0.11 (1.3.0.x)</td><td>8.4 or later</td><td>DXP 5 OSS, Symfony 7.4 LTS, Exponential Layouts 2</td><td>SQLite 3.35+ (default), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+</td></tr>
                     <tr><th scope="row">Platform Nexus</th><td>v1.2.0.5 (1.2.0.x)</td><td>8.2 or later</td><td>Platform v4 (DXP 4.6 OSS), Symfony 5.4 LTS</td><td>as above</td></tr>

@@ -19,7 +19,7 @@
                 <li><b>{$sc_ids|count}</b> stacks compared</li>
                 <li><b>6,547</b> extension points</li>
                 <li><b>5</b> database engines</li>
-                <li><b>PHP 7.4 to 8.5</b></li>
+                <li><b>PHP 7.4 to 8.6</b></li>
                 <li><b>0</b> license fees</li>
                 <li><b>0</b> vendor lock-in</li>
             </ul>
@@ -74,7 +74,7 @@
                     <ul>
                         <li>Apache with PHP-FPM, nginx, or the Velocity application server; no <code>.htaccess</code> needed.</li>
                         <li>One-command deploys, and upgrades with backup, dry run and rollback.</li>
-                        <li>PHP 7.4 to 8.5, Linux or Windows, single server to cluster.</li>
+                        <li>PHP 7.4 to 8.6 (8.6 out of the box), Linux or Windows, single server to cluster.</li>
                     </ul>
                 </section>
                 <section class="sc-role">

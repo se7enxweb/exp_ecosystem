@@ -28,7 +28,7 @@
         <ul class="bd-stats">
             <li>Exponential <b data-bd-repo="exponential" data-bd-part="tag">v6.0.14</b> latest release</li>
             <li><b>6.0.15</b> on the main branch</li>
-            <li>PHP <b>8.0 to 8.5</b></li>
+            <li>PHP <b>8.0 to 8.6</b></li>
             <li><b>6</b> database engines</li>
             <li><b>{$bd_ready|count}</b> ready-made features</li>
             <li><b>5</b> products, <b>6</b> starters</li>
@@ -51,7 +51,7 @@
         <p class="sc-eyebrow">From an empty folder to a running site</p>
         <h2 class="bd-h2" id="bd-start-title">Start building in minutes</h2>
         <p class="bd-sub">Pick the way that suits you. Each one ends with a website and an administration you can sign in
-            to. You need PHP 8.0 to 8.5 and Composer 2; no database server, because SQLite is the default.</p>
+            to. You need PHP 8.0 to 8.6 (PHP 8.6 works out of the box) and Composer 2; no database server, because SQLite is the default.</p>
 
         <div class="bd-window bd-start" id="bd-start-window">
             <div class="bd-chrome">
@@ -249,7 +249,7 @@ cd exponential-starter</code></pre>
                     <span><b>Strongly recommended</b> The product to start with</span>
                 </p>
                 <p class="bd-badges"><a class="bd-badge bd-badge-latest" data-bd-repo="exponential" data-bd-part="release" href="https://github.com/se7enxweb/exponential/releases/tag/v6.0.14">Latest release <b data-bd-repo="exponential" data-bd-part="tag">v6.0.14</b></a><span class="bd-badge bd-badge-next">6.0.15 on main</span></p>
-                <p>PHP 8.0 to 8.5 on the 6.0.15 line; SQLite, PostgreSQL, MongoDB, MariaDB, Oracle and MySQL. The product
+                <p>PHP 8.0 to 8.6 on the 6.0.15 line, PHP 8.6 out of the box in every installation; SQLite, PostgreSQL, MongoDB, MariaDB, Oracle and MySQL. The product
                     this page is about, and the one this site runs on.</p>
                 <p class="bd-fam-links"><a href="/download#exponential-6">Download</a><a href="https://github.com/se7enxweb/exponential">GitHub</a><a href="https://demo.exponential.earth/">Demo</a></p>
             </li>
@@ -440,7 +440,7 @@ cd exponential-starter</code></pre>
                         <h3 class="bd-name" id="bd-tv-title">Velocity, the built-in server</h3>
                         <p class="bd-text">As of 6.0.15 the Velocity Internet and web application server is part of
                             Exponential: <code>composer.json</code> requires it, so every Composer installation has it, on
-                            PHP 8.0 to 8.5. <code>exp:velocity deploy</code> refreshes autoloads, settings, caches, the PHP
+                            PHP 8.0 to 8.6. <code>exp:velocity deploy</code> refreshes autoloads, settings, caches, the PHP
                             processes and the server in one ordered run and stops at the first failure. Newest Velocity
                             release: <b data-bd-repo="exponential-velocity" data-bd-part="tag">v0.0.4.59</b>.</p>
                         <div class="sc-code">

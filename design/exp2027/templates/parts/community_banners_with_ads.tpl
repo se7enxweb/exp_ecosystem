@@ -80,7 +80,7 @@
 
     <ul style="list-style: none; padding-left: 0;">
         <li>✅ <strong>All-in-One Package:</strong> Hosting + Exponential 6 CMS + Full Support</li>
-        <li>🚀 <strong>High Performance:</strong> Optimized for speed, stability, and PHP 8.4 compatibility</li>
+        <li>🚀 <strong>High Performance:</strong> Optimized for speed, stability, and PHP 8.6 compatibility out of the box</li>
         <li>🔒 <strong>Secure by Design:</strong> Regular updates, DDoS protection, and daily backups</li>
         <li>🎛️ <strong>Turnkey Deployment:</strong> Your site is ready-to-run — no setup headaches</li>
         <li>🌍 <strong>Global Reach:</strong> Data centers across North America and Europe</li>

@@ -20,7 +20,7 @@
                 <li><b>{$sc_ids|count}</b> stacks compared</li>
                 <li><b>6,547</b> extension points</li>
                 <li><b>5</b> database engines</li>
-                <li><b>PHP 7.4 to 8.5</b></li>
+                <li><b>PHP 7.4 to 8.6</b></li>
                 <li><b>0</b> license fees</li>
             </ul>
         </div>

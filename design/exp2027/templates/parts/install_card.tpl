@@ -7,7 +7,7 @@
         <p class="sc-eyebrow">Free, open source, GPL v2 or later</p>
         <h2 class="sc-demo-title" id="sc-install-title">Install <span class="gradient-text">Exponential</span> Today! <a class="home-anchor" href="#install" aria-label="Link to this section">#</a></h2>
         <p class="sc-lead">Three commands from an empty folder to a running site with an administration you can sign in to.
-            You need PHP 8.0 to 8.5, Composer 2 and, for the GitHub way, Git. No database server: SQLite is the default.</p>
+            You need PHP 8.0 to 8.6 (8.6 works out of the box), Composer 2 and, for the GitHub way, Git. No database server: SQLite is the default.</p>
         <p class="sc-lead">On a server, one command does it all: <code>curl -fsSL https://install.exponential.earth/installer.sh | sh</code>,
             the <a href="#installer">Exponential Installer</a> (<a href="https://install.exponential.earth/">install.exponential.earth</a>).</p>
 

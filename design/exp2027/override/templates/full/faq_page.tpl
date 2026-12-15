@@ -84,7 +84,7 @@
                         <ul class="cm-path-links">
                             <li><a href="#install">How do I install it?</a> <span>one command, or a few with Composer</span></li>
                             <li><a href="https://install.exponential.earth/">Exponential Installer</a> <span>install.exponential.earth</span></li>
-                            <li><a href="#requirements">What does it run on?</a> <span>PHP 8.0 to 8.5, six databases</span></li>
+                            <li><a href="#requirements">What does it run on?</a> <span>PHP 8.0 to 8.6, six databases</span></li>
                             <li><a href="/faq/getting-started-hosting-your-first-exponential-website">What do I need to put a site online?</a></li>
                             <li><a href="https://doc.exponential.earth/exphelp/viewer/install/12-troubleshooting.md">Why does my install fail?</a> <span>troubleshooting</span></li>
                         </ul>
@@ -231,7 +231,7 @@
                 <dl class="cm-facts">
                     <div><dt>License</dt><dd>GNU GPL v2 or later</dd></div>
                     <div><dt>Current line</dt><dd>6.0.15, on main</dd></div>
-                    <div><dt>PHP</dt><dd>8.0 to 8.5</dd></div>
+                    <div><dt>PHP</dt><dd>8.0 to 8.6, PHP 8.6 out of the box (7.4 usable)</dd></div>
                     <div><dt>Database</dt><dd>SQLite by default, no server needed</dd></div>
                 </dl>
             </section>

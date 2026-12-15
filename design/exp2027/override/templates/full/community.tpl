@@ -86,7 +86,7 @@
                     <section class="cm-path cm-path-dev" id="developer" aria-labelledby="cm-path-dev">
                         <p class="dl-kicker">Developer</p>
                         <h3 class="cm-path-title" id="cm-path-dev">Read the code, run it locally</h3>
-                        <p class="cm-path-text">PHP 8.0 to 8.5, Composer, SQLite or a database server, and a console for every
+                        <p class="cm-path-text">PHP 8.0 to 8.6 (8.6 out of the box), Composer, SQLite or a database server, and a console for every
                             task. The installation book and the PHP developer path take you from clone to first extension.</p>
                         <ul class="cm-path-links">
                             <li><a href="https://doc.exponential.earth/exphelp/viewer/install/README.md">Installation book</a> <span>requirements to upgrade</span></li>
@@ -299,7 +299,7 @@
                     <div><dt>License</dt><dd>GNU GPL, free software</dd></div>
                     <div><dt>Maintained by</dt><dd><a href="/about/project">the Exponential project</a></dd></div>
                     <div><dt>Operated by</dt><dd><a href="https://foundation.exponential.earth">Exponential Foundation</a></dd></div>
-                    <div><dt>PHP</dt><dd>8.0 to 8.5</dd></div>
+                    <div><dt>PHP</dt><dd>8.0 to 8.6, PHP 8.6 out of the box (7.4 usable)</dd></div>
                     <div><dt>Releases</dt><dd><a href="https://github.com/se7enxweb/exponential/releases">GitHub releases</a></dd></div>
                     <div><dt>In progress</dt><dd><a href="https://github.com/se7enxweb/exponential/commits/main/">Built in public on main</a></dd></div>
                 </dl>
