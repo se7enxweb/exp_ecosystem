@@ -202,32 +202,11 @@ var ezpReturnURL = {cond( is_set( $module_result.node_id ), $module_result.uri, 
   {include uri='design:page_footer.tpl'}
   <!-- Footer area: END -->
 
-  {* Scarf usage pixel (owner 2026-12-16), only with the visitor's consent to statistics. The image sits inert in a
-     <template> (a template's content is never requested) and is copied into the page once, when the cookie banner's
-     statistics category ("analytics", window.ExpCookieConsent.has( 'analytics' )) is accepted, or when a banner calls
-     window.expScarfPixelConsent(). Without a consent nothing is requested from Scarf; no cookie of our own is set.
-     Static markup, so cached pages keep working. Scarf Systems, Inc. receives the IP address, user agent and
-     referrer; the privacy policy page names it. *}
+  {* Scarf usage pixel (owner 2026-12-16), only with the visitor's consent to statistics: the image sits inert in a
+     <template> (a template's content is never requested); javascript/exp-statistics-consent.js copies it into the
+     page once, when the cookie banner's "Statistics (Google Analytics, Scarf)" is accepted. No cookie of our own.
+     Scarf Systems, Inc. receives the IP address, user agent and referrer; the privacy policy names it. *}
   <template id="exp-scarf-pixel"><img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=869297bb-1dda-405a-a9e2-5536a4422dde" alt="" /></template>
-  {literal}
-  <script>
-    (function () {
-      var shown = false;
-      function show() {
-        var holder = document.getElementById("exp-scarf-pixel");
-        if (shown || !holder || !holder.content) return;
-        shown = true;
-        document.body.appendChild(document.importNode(holder.content, true));
-      }
-      window.expScarfPixelConsent = show;
-      function check() {
-        var consent = window.ExpCookieConsent;
-        if (consent && typeof consent.has === "function" && consent.has("analytics")) show();
-      }
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check); else check();
-    })();
-  </script>
-  {/literal}
 
   {*include uri="design:page_footer_secondary.tpl"*}
 
@@ -245,33 +224,13 @@ var ezpReturnURL = {cond( is_set( $module_result.node_id ), $module_result.uri, 
 
   <!-- Custom Scripts -->
   {include uri='design:page_head_script.tpl'}
-
   <!-- Google tag (gtag.js) -->
   {* The tags bc_ga_urchin() writes (bcwebsitestatistics.ini: account, script, host name) are kept inert in a
-     <template> and started after the page has loaded and painted (idle time after the load event), in the same
-     order, so the Google tag never competes with the page's own files for the first paint. *}
+     <template>; javascript/exp-statistics-consent.js starts them, in the same order, only after the visitor accepts
+     "Statistics (Google Analytics, Scarf)" in the cookie banner (owner 2026-12-16). Before a choice, after "Reject
+     all" or a withdrawal nothing is loaded from Google. *}
   <template id="exp-deferred-gtag">{'false'|bc_ga_urchin()}</template>
-  {literal}
-  <script>
-    (function () {
-      function start() {
-        var holder = document.getElementById("exp-deferred-gtag");
-        if (!holder || !holder.content) return;
-        Array.prototype.forEach.call(holder.content.querySelectorAll("script"), function (inert) {
-          var script = document.createElement("script");
-          Array.prototype.forEach.call(inert.attributes, function (a) { script.setAttribute(a.name, a.value); });
-          if (!inert.hasAttribute("async")) script.async = false;
-          if (inert.textContent) script.textContent = inert.textContent;
-          document.body.appendChild(script);
-        });
-      }
-      function later() {
-        if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2000 }); else setTimeout(start, 1);
-      }
-      if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
-    })();
-  </script>
-  {/literal}
+  {include uri='design:parts/cookie_consent.tpl'}
   {/cache-block}
 
   {* This comment will be replaced with actual debug report (if debug is on). *}

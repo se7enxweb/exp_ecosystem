@@ -194,6 +194,9 @@
           <li>
             <a href="https://exponential.earth/about/terms-and-conditions">Terms &amp; Conditions</a>
           </li>
+          <li>
+            <a href="#cookie-settings">Cookie settings</a>
+          </li>
         </ul>
       </div>
     </div>

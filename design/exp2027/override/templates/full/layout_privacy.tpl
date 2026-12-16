@@ -164,8 +164,9 @@
                 understand how visitors interact with the Website by
                 collecting and reporting information anonymously. They are
                 used with Google Analytics to measure Website performance
-                and user engagement. These cookies are only set with your
-                explicit consent.
+                and user engagement. Google Analytics is loaded, and these
+                cookies are set, only after You accept &quot;Statistics
+                (Google Analytics, Scarf)&quot; in the cookie banner.
                 </li>
             </ul>
 
@@ -178,8 +179,11 @@
                 <strong>Cookie Consent:</strong> When you first visit our
                 Website, you'll see a cookie consent banner. You can choose
                 to accept all cookies, decline optional cookies, or manage
-                your preferences. Your consent choices are stored locally in
-                your browser and you can change them at any time.
+                your preferences. Your choice is kept in the cookie
+                ng-cc-consent for 6 months, and you can change it at any time
+                under &quot;Cookie settings&quot; at the foot of every page;
+                turning statistics off stops Google Analytics and the Scarf
+                pixel and deletes the Google Analytics cookies.
                 </div>
             </div>
 
@@ -197,10 +201,11 @@
 
             <h4 class="fw-semibold mb-3">2.4 Website Usage Pixel (Scarf)</h4>
             <p class="fs-5 mb-4">
-                Only with Your consent to statistics, every page of the
-                Website loads one small image (a &quot;pixel&quot;) from Scarf
-                Systems, Inc. (USA) at static.scarf.sh; without that consent
-                nothing is requested from Scarf. The request for it sends Scarf Your IP
+                Only with Your consent to statistics (&quot;Statistics
+                (Google Analytics, Scarf)&quot; in the cookie banner), every
+                page of the Website loads one small image (a &quot;pixel&quot;)
+                from Scarf Systems, Inc. (USA) at static.scarf.sh; without that
+                consent nothing is requested from Scarf. The request for it sends Scarf Your IP
                 address, Your browser&apos;s user agent and the address of the
                 page You came from (the referrer). Scarf processes this data on
                 behalf of the Developer and provides aggregate statistics about
