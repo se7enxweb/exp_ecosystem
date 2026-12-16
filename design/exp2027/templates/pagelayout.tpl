@@ -202,9 +202,32 @@ var ezpReturnURL = {cond( is_set( $module_result.node_id ), $module_result.uri, 
   {include uri='design:page_footer.tpl'}
   <!-- Footer area: END -->
 
-  {* Scarf usage pixel (owner 2026-12-16): one static image request per public page, no cookie, no script. Scarf
-     Systems, Inc. receives the IP address, user agent and referrer; the privacy policy page names it. *}
-  <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=869297bb-1dda-405a-a9e2-5536a4422dde" alt="" />
+  {* Scarf usage pixel (owner 2026-12-16), only with the visitor's consent to statistics. The image sits inert in a
+     <template> (a template's content is never requested) and is copied into the page once, when the cookie banner's
+     statistics category ("analytics", window.ExpCookieConsent.has( 'analytics' )) is accepted, or when a banner calls
+     window.expScarfPixelConsent(). Without a consent nothing is requested from Scarf; no cookie of our own is set.
+     Static markup, so cached pages keep working. Scarf Systems, Inc. receives the IP address, user agent and
+     referrer; the privacy policy page names it. *}
+  <template id="exp-scarf-pixel"><img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=869297bb-1dda-405a-a9e2-5536a4422dde" alt="" /></template>
+  {literal}
+  <script>
+    (function () {
+      var shown = false;
+      function show() {
+        var holder = document.getElementById("exp-scarf-pixel");
+        if (shown || !holder || !holder.content) return;
+        shown = true;
+        document.body.appendChild(document.importNode(holder.content, true));
+      }
+      window.expScarfPixelConsent = show;
+      function check() {
+        var consent = window.ExpCookieConsent;
+        if (consent && typeof consent.has === "function" && consent.has("analytics")) show();
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check); else check();
+    })();
+  </script>
+  {/literal}
 
   {*include uri="design:page_footer_secondary.tpl"*}
 
