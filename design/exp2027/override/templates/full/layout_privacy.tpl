@@ -12,7 +12,7 @@
             use, and protect your information.
         </p>
         <p class="text-muted">
-            <small>Last updated: June 12, 2026</small>
+            <small>Last updated: December 16, 2026</small>
         </p>
         </div>
     </div>
@@ -193,6 +193,24 @@
                 >Google's Privacy Policy</a
                 >. We have configured Google Analytics to anonymize IP
                 addresses and use secure, strict cookie settings.
+            </p>
+
+            <h4 class="fw-semibold mb-3">2.4 Website Usage Pixel (Scarf)</h4>
+            <p class="fs-5 mb-4">
+                Every page of the Website loads one small image (a
+                &quot;pixel&quot;) from Scarf Systems, Inc. (USA) at
+                static.scarf.sh. The request for it sends Scarf Your IP
+                address, Your browser&apos;s user agent and the address of the
+                page You came from (the referrer). Scarf processes this data on
+                behalf of the Developer and provides aggregate statistics about
+                the use of Exponential and the companies that use it. The
+                pixel sets no cookie and runs no script. See
+                <a
+                href="https://about.scarf.sh/privacy-policy"
+                target="_blank"
+                rel="noopener"
+                >Scarf&apos;s Privacy Policy</a
+                >.
             </p>
             </div>
 
