@@ -202,6 +202,10 @@ var ezpReturnURL = {cond( is_set( $module_result.node_id ), $module_result.uri, 
   {include uri='design:page_footer.tpl'}
   <!-- Footer area: END -->
 
+  {* Scarf usage pixel (owner 2026-12-16): one static image request per public page, no cookie, no script. Scarf
+     Systems, Inc. receives the IP address, user agent and referrer; the privacy policy page names it. *}
+  <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=869297bb-1dda-405a-a9e2-5536a4422dde" alt="" />
+
   {*include uri="design:page_footer_secondary.tpl"*}
 
   <!-- Scroll to Top: START -->
