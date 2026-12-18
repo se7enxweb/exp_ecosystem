@@ -28,7 +28,8 @@
                 return;
             }
             pill.querySelector('b').textContent = data.count.toLocaleString('en-US');
-            pill.querySelector('span').textContent = data.count === 1 ? 'download' : 'downloads';
+            // The space goes with the word: the site's HTML minifier drops whitespace between tags.
+            pill.querySelector('span').textContent = data.count === 1 ? ' download' : ' downloads';
             if (data.since_label) {
                 pill.title = 'Downloads of the PDF counted by Exponential\'s content/download since ' + data.since_label;
             }

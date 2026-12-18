@@ -9,6 +9,6 @@
     <li><b>v1.1</b> 11 November 2026</li>
     <li><b>PDF</b> 476 KB</li>
     <li><b>GNU GPLv2</b> or later</li>
-    <li class="sc-deck-downloads" data-exp-download-count={"/ezjscore/call/expecosystem::downloadCount::6241::70461"|ezurl} hidden><b></b> <span>downloads</span></li>
+    <li class="sc-deck-downloads" data-exp-download-count={"/ezjscore/call/expecosystem::downloadCount::6241::70461"|ezurl} hidden><b></b><span> downloads</span></li>
 </ul>
 {ezscript_load( array( 'techdeck-downloads.js' ) )}
