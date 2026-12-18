@@ -694,3 +694,21 @@ html { scroll-padding-top: var(--exp-anchor-offset, 152px); }
 @media (max-width: 575.98px) {
   .sc-headless-tiles { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Home page "Explore Exponential World" (parts/world_card.tpl): the eight network sites beside the facts and the link
+   to the documentation page; the same card frame as the Tech Deck (.sc-deck-grid) */
+.sc-world { border-top: 1px solid var(--sc-line); }
+.sc-world-grid { align-items: start; }
+.sc-world-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.sc-world-sites a { display: flex; flex-direction: column; gap: 0.25rem; height: 100%; box-sizing: border-box; padding: 0.85rem 1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); color: var(--sc-ink); text-decoration: none; transition: transform 0.2s ease; }
+.sc-world-sites a:hover, .sc-world-sites a:focus-visible { transform: translateY(-2px); border-color: var(--sc-accent); }
+.sc-world-sites a:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.sc-world-sites a[aria-current] { border: 2px solid var(--sc-accent); }
+.sc-world-sites b { font-weight: 800; color: var(--sc-ink); }
+.sc-world-sites span { color: var(--sc-muted); font-size: 0.92rem; line-height: 1.45; }
+@media (max-width: 575.98px) {
+  .sc-world-sites { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-world-sites a { transition: none; }
+}

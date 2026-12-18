@@ -1404,6 +1404,7 @@ Your browser doesn't support video playback.
 {include uri='design:parts/install_card.tpl'}
 {include uri='design:parts/docs_card.tpl'}
 {include uri='design:parts/techdeck_card.tpl'}
+{include uri='design:parts/world_card.tpl'}
 
 {* def $node_view_count_limit=2 *}
 
