@@ -292,8 +292,10 @@
        classes/installerstatsoperator.php) reads the installer's public statistics API, the figures its landing page
        shows: daily aggregates only, never a single install, no addresses. Copies are kept for 90 minutes and renewed by
        the cronjob part ezerefreshdownloadstatistics; this block is rebuilt every 2 hours like the dashboard above.
-       Styles: download-statistics.css (ds-ix-*). *}
-    {cache-block keys=array( 'download_stats_installer_v2', $node.node_id ) expiry=7200}
+       2026-12-17: an "Updated" line under the window says when the figures were read from the API (fetched_at), like
+       the npm and Packagist sections; when the API stops answering (failing_since) a status line says since when and
+       that the figures shown are the last good answer. Styles: download-statistics.css (ds-ix-*), pks-updated. *}
+    {cache-block keys=array( 'download_stats_installer_v3', $node.node_id ) expiry=7200}
     {def $ix=installer_stats( 30 )
          $ix_built=currentdate()}
     <section class="dl-section ds-ix" id="installer" aria-labelledby="ds-ix-title">
@@ -322,11 +324,11 @@
         <div class="dl-window ds-window ds-ix-window">
             <div class="dl-chrome">
                 <span class="sc-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="dl-address"><span class="dl-lock" aria-hidden="true"></span>install.exponential.earth/api/v1/stats</span>
+                <span class="dl-address"><span class="dl-lock" aria-hidden="true"></span>install.exponential.earth/api/v1/stats/summary</span>
                 <span class="dl-live">Built <time datetime="{$ix_built|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{$ix_built|datetime( 'custom', '%Y-%m-%d %H:%i' )} PT</time></span>
             </div>
             {if $ix.error|ne( '' )}
-            <p class="dl-note ds-ix-body"><span class="ds-na">not available</span>: the installer's statistics did not answer when this page was built.</p>
+            <p class="dl-note ds-ix-body"><span class="ds-na">not available</span>: the installer's statistics did not answer{if $ix.failing_since|gt( 0 )} since <time datetime="{$ix.failing_since|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{$ix.failing_since|datetime( 'custom', '%Y-%m-%d %H:%i' )} PT</time>{else} when this page was built{/if}.</p>
             {else}
             <div class="ds-ix-body">
                 <div class="ds-metrics ds-ix-metrics">
@@ -407,6 +409,11 @@
             </div>
             {/if}
         </div>
+        {if $ix.failing_since|gt( 0 )}
+        <p class="pks-updated is-stale" role="status">Data source unavailable since <time datetime="{$ix.failing_since|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{$ix.failing_since|datetime( 'custom', '%Y-%m-%d %H:%i' )} PT</time>: the installer's statistics API does not answer{if and( $ix.error|eq( '' ), $ix.fetched_at|gt( 0 ) )}; these are the figures of its last answer, <time datetime="{$ix.fetched_at|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{$ix.fetched_at|datetime( 'custom', '%Y-%m-%d %H:%i' )} PT</time>, up to {$ix.to|wash} (UTC){/if}.</p>
+        {elseif $ix.fetched_at|gt( 0 )}
+        <p class="pks-updated">Updated <time datetime="{$ix.fetched_at|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{$ix.fetched_at|datetime( 'custom', '%Y-%m-%d %H:%i' )} PT</time> from the installer's public API (renewed at least every 90 minutes); counted up to {$ix.to|wash} (UTC).</p>
+        {/if}
         <p class="dl-note">Installs are the installer's downloads of its launcher, each the start of an install. The success
             rate and the quickstart time come only from the reports people choose to send at the end of an install.
             Versions and systems count the installer's requests that said which they were; recipes count the recipes it
