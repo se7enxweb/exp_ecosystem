@@ -245,7 +245,7 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                         </div>
                         <p class="dl-note">Then configure <code>.env.local</code> and import the database as the installation guide describes.</p>
                         <ul class="dl-links">
-                            <li><a href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/blob/master/INSTALL.md">Installation guide</a></li>
+                            <li><a href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/blob/5.x/INSTALL.md">Installation guide</a></li>
                             <li><a href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/releases">All releases</a></li>
                             <li><a href="https://platform.exponential.earth/about/demo">Online demo</a></li>
                             <li><a href="https://platform.exponential.earth/about/screenshots">Screenshots</a></li>
