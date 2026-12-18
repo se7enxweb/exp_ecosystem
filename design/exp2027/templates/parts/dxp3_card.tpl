@@ -1,12 +1,12 @@
 {* Home page, right after "Headless Out of the Box": Exponential Platform DXP v3.0, the 6.x line of the DXP skeleton
    (se7enxweb/exponential-platform-dxp-skeleton). Facts: the metapackage se7enxweb/exponential-platform-dxp, branch 6.0,
    requires the ibexa/* 6.0 packages synced into the 7x forks and Symfony ^8.1 (checked 2026-12-18). The release
-   decides {{VERSION}} (proposed 3.0.0.0), {{RELEASE_DATE}} and {{PHP_RANGE}} (proposed 8.3 to 8.7): they are the three
+   decides {{VERSION}} (proposed 3.0.0.0), {{RELEASE_DATE}} and {{PHP_RANGE}} (proposed 8.4 to 8.7): they are the three
    variables below; set them before this card is merged. Same markup and classes as parts/headless_card.tpl (stylesheets/stackcompare.css,
    .sc-docsec, .sc-headless*), so light and dark come from the existing rules; no styles of its own. *}
 {def $dxp3_version = '3.0.0.0'
      $dxp3_date    = 'RELEASE_DATE'
-     $dxp3_php     = '8.3 to 8.7'}
+     $dxp3_php     = '8.4 to 8.7'}
 <section class="sc-docsec sc-headless" id="dxp-v3" aria-labelledby="sc-dxp3-title">
     <div class="container">
         <p class="sc-eyebrow">New &middot; Platform 6 &middot; Symfony 8 &middot; PHP {$dxp3_php}</p>
