@@ -5047,3 +5047,13 @@ header {
    together, whatever white space the markup keeps between the crumbs. */
 #path p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0; row-gap: 0.25rem; }
 #path .path-separator { padding: 0 0.5rem; color: var(--text-secondary); }
+
+/* Exponential World footer row (page_footer.tpl, extension exp_world: exp_world.css): the site's own footer colors,
+   which follow every [data-theme] */
+.exp-world-footer {
+  --xw-ink: var(--text-primary);
+  --xw-ink-soft: var(--text-secondary);
+  --xw-accent-ink: var(--text-primary);
+  --xw-focus: var(--text-primary);
+  margin: 1.5rem 0 0.5rem;
+}

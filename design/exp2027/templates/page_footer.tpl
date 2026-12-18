@@ -201,6 +201,9 @@
       </div>
     </div>
 
+    {* Exponential World: one link per site of the network (extension exp_world, list in expworld.ini) *}
+    <div class="exp-world-footer">{include uri='design:exp_world/footer_row.tpl'}</div>
+
     <hr class="footer-divider">
 
     <div class="row align-items-center">

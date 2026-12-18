@@ -1,7 +1,7 @@
 {* Home page, after "Read the Tech Deck": Exponential World, the network of Exponential sites (the project home, the
    documentation, Share, eZpedia and the regional portals for the Americas, Africa, Europe and Asia). The full story is
-   the documentation page EXPONENTIAL_WORLD.md; the regional portals show the same eight sites from the exp_world
-   extension's expworld.ini (keep the two lists the same). Styles: stylesheets/stackcompare.css (.sc-world*). *}
+   the documentation page EXPONENTIAL_WORLD.md; the sites come from the exp_world extension's expworld.ini, the one list
+   the regional portals and the footers read too. Styles: stylesheets/stackcompare.css (.sc-world*). *}
 <section class="sc-docsec sc-world" id="exponential-world" aria-labelledby="sc-world-title">
     <div class="container">
         <p class="sc-eyebrow">The Exponential network &middot; 8 sites</p>
@@ -11,16 +11,15 @@
             Africa, Europe and Asia.</p>
 
         <div class="sc-deck-grid sc-world-grid">
+            {def $world_host = ezsys( 'hostname' )|downcase
+                 $world_here = false()}
             <ul class="sc-world-sites">
-                <li><a href="https://exponential.earth/" aria-current="page"><b>Exponential</b> <span>The project home: downloads, the live demo and the news. You are here.</span></a></li>
-                <li><a href="https://doc.exponential.earth/"><b>Documentation</b> <span>Install, configure, extend and upgrade, in English and German.</span></a></li>
-                <li><a href="https://share.exponential.earth/"><b>Share</b> <span>The community gateway: develop, localize, learn, teach and spread the word.</span></a></li>
-                <li><a href="https://ezpedia.exponential.earth/"><b>eZpedia</b> <span>The community wiki: tutorials, snippets and solutions.</span></a></li>
-                <li><a href="https://exponentialamerica.com/"><b>Exponential America</b> <span>North, Central and South America and the Caribbean.</span></a></li>
-                <li><a href="https://exponentialafrica.com/"><b>Exponential Africa</b> <span>All of Africa, from 7x in Nairobi, Kenya.</span></a></li>
-                <li><a href="https://exponentialeurope.com/"><b>Exponential Europe</b> <span>The EU, EFTA, the United Kingdom, the Balkans and Eastern Europe.</span></a></li>
-                <li><a href="https://exponentialasia.com/"><b>Exponential Asia</b> <span>All of Asia, from the Bosporus to the Pacific.</span></a></li>
+            {foreach ezini( 'ExponentialWorld', 'SiteList', 'expworld.ini' ) as $world_id}
+                {set $world_here = ezini( concat( 'Site_', $world_id ), 'Hosts', 'expworld.ini' )|contains( $world_host )}
+                <li><a href="{ezini( concat( 'Site_', $world_id ), 'Url', 'expworld.ini' )|wash}"{if $world_here} aria-current="page"{/if}><b>{ezini( concat( 'Site_', $world_id ), 'Name', 'expworld.ini' )|wash}</b> <span>{ezini( concat( 'Site_', $world_id ), 'Purpose', 'expworld.ini' )|wash}{if $world_here} You are here.{/if}</span></a></li>
+            {/foreach}
             </ul>
+            {undef $world_host $world_here}
             <div class="sc-deck-text">
                 <ul class="sc-stats sc-deck-stats">
                     <li><b>8</b> sites</li>
