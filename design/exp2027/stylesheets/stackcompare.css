@@ -662,6 +662,9 @@ html { scroll-padding-top: var(--exp-anchor-offset, 152px); }
 .sc-deck-cover:hover, .sc-deck-cover:focus-visible { transform: translateY(-3px); }
 .sc-deck-cover img { display: block; width: 100%; height: auto; }
 .sc-deck-stats { justify-content: flex-start; margin: 0 0 1rem; }
+/* The downloads pill (parts/techdeck_stats.tpl) stays out until techdeck-downloads.js has a figure. */
+.sc-stats li[hidden] { display: none; }
+.class-file > .sc-deck-stats { margin: 0.5rem 0 1.25rem; }
 .sc-deck-text p { color: var(--sc-muted); line-height: 1.6; }
 .sc-deck-cta { margin-top: 1.25rem; }
 @media (max-width: 767.98px) {

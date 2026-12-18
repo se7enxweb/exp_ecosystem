@@ -1,7 +1,7 @@
 {* Home page, after "Study the Documentation": the 7x Exponential Foundation Tech Deck (2026/Q4), a File object under
    /about (node 5111, object 6241) with a second location under /doc (node 5112). The cover image is the deck's first
-   page (images/exp/img/techdeck-2026q4-cover.webp); the download link is the object's file attribute. Styles:
-   stylesheets/stackcompare.css (.sc-deck*). *}
+   page (images/exp/img/techdeck-2026q4-cover.webp); the download link is the object's file attribute. The facts and the
+   downloads pill: parts/techdeck_stats.tpl. Styles: stylesheets/stackcompare.css (.sc-deck*). *}
 <section class="sc-docsec sc-deck" id="tech-deck" aria-labelledby="sc-deck-title">
     <div class="container">
         <p class="sc-eyebrow">Exponential Foundation &middot; 2026/Q4</p>
@@ -16,12 +16,7 @@
                      alt="Cover of the Exponential Tech Deck, version 1.1, 11 November 2026, by the Exponential Foundation">
             </a>
             <div class="sc-deck-text">
-                <ul class="sc-stats sc-deck-stats">
-                    <li><b>45</b> slides</li>
-                    <li><b>v1.1</b> 11 November 2026</li>
-                    <li><b>PDF</b> 476 KB</li>
-                    <li><b>GNU GPLv2</b> or later</li>
-                </ul>
+                {include uri='design:parts/techdeck_stats.tpl'}
                 <p>A summary comes first and is repeated at the end; the proof sits in between. Figures that cannot be
                     sourced are left out or offered on request, never guessed.</p>
                 <p class="sc-docsec-cta sc-deck-cta">
