@@ -301,6 +301,8 @@
 {include uri='design:parts/installer_card.tpl'}
 {include uri='design:parts/stack_chooser.tpl'}
 {include uri='design:parts/headless_card.tpl'}
+{* 2026-12-18: Exponential Platform DXP v3.0, the 6.x line, right after the headless card (parts/dxp3_card.tpl) *}
+{include uri='design:parts/dxp3_card.tpl'}
 {*
 <section class="py-5">
     <div class="container">
