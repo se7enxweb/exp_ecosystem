@@ -1,11 +1,12 @@
 {* Home page, right after "Headless Out of the Box": Exponential Platform DXP v3.0, the 6.x line of the DXP skeleton
    (se7enxweb/exponential-platform-dxp-skeleton). Facts: the metapackage se7enxweb/exponential-platform-dxp, branch 6.0,
-   requires the ibexa/* 6.0 packages synced into the 7x forks and Symfony ^8.1 (checked 2026-12-18). The release
-   decides {{VERSION}} (proposed 3.0.0.0), {{RELEASE_DATE}} and {{PHP_RANGE}} (proposed 8.4 to 8.7): they are the three
-   variables below; set them before this card is merged. Same markup and classes as parts/headless_card.tpl (stylesheets/stackcompare.css,
+   requires the ibexa/* 6.0 packages synced into the 7x forks and Symfony ^8.1 (checked 2026-12-18). Released 2026-12-19:
+   metapackage v6.0.0.1 (7x Synergy 8.2.3 for Symfony 8), skeleton v3.0.0.0, starter 2.0.0.0, PHP 8.4 to 8.7; the values
+   are the variables below. Same markup and classes as parts/headless_card.tpl (stylesheets/stackcompare.css,
    .sc-docsec, .sc-headless*), so light and dark come from the existing rules; no styles of its own. *}
 {def $dxp3_version = '3.0.0.0'
-     $dxp3_date    = 'RELEASE_DATE'
+     $dxp3_meta    = '6.0.0.1'
+     $dxp3_date    = 'December 19, 2026'
      $dxp3_php     = '8.4 to 8.7'}
 <section class="sc-docsec sc-headless" id="dxp-v3" aria-labelledby="sc-dxp3-title">
     <div class="container">
@@ -13,7 +14,7 @@
         <h2 class="sc-demo-title" id="sc-dxp3-title"><span class="gradient-text">Exponential Platform DXP</span> v3.0 <a class="home-anchor" href="#dxp-v3" aria-label="Link to this section">#</a></h2>
         <p class="sc-lead">The next line of Exponential Platform DXP: the Platform 6 kernel, synced from the upstream open
             source 6.0 release into the 7x forks, on Symfony 8. One Symfony application with the Admin UI, REST,
-            GraphQL and the Platform content repository, installed with Composer. Release {$dxp3_version},
+            GraphQL and the Platform content repository, installed with Composer. Metapackage v{$dxp3_meta}, project skeleton v{$dxp3_version}, released
             {$dxp3_date}.</p>
 
         <ul class="sc-stats sc-headless-stats">
@@ -28,7 +29,7 @@
             <ul class="sc-headless-tiles">
                 <li>
                     <h3>Symfony 8</h3>
-                    <p>DXP v3.0 runs on the current Symfony 8 release line: the framework, console, security, forms,
+                    <p>DXP v3.0 runs on the current Symfony 8 release line through 7x Synergy: the framework, console, security, forms,
                         mailer and cache components all on 8.x.</p>
                     <a href="https://platform.exponential.earth/exponential-platform-dxp">Exponential Platform DXP</a>
                 </li>
@@ -62,12 +63,12 @@
                     <div class="sc-code">
                         <button type="button" class="sc-copy" data-copy="#sc-dxp3-cmd1" aria-label="Copy the command that creates a DXP v3.0 project">Copy</button>
 <pre id="sc-dxp3-cmd1"><code>composer create-project \
-  se7enxweb/exponential-platform-dxp-skeleton:{$dxp3_version} my_dxp_site</code></pre>
+  se7enxweb/exponential-platform-dxp-skeleton my-project ^3.0</code></pre>
                     </div>
                     <p class="sc-headless-step"><b>2</b> Follow the installation guide for your database</p>
                     <div class="sc-code">
                         <button type="button" class="sc-copy" data-copy="#sc-dxp3-cmd2" aria-label="Copy the command that opens the project">Copy</button>
-<pre id="sc-dxp3-cmd2"><code>cd my_dxp_site &amp;&amp; php bin/console list</code></pre>
+<pre id="sc-dxp3-cmd2"><code>cd my-project &amp;&amp; php bin/console list</code></pre>
                     </div>
                 </div>
             </div>
@@ -80,4 +81,4 @@
         </p>
     </div>
 </section>
-{undef $dxp3_version $dxp3_date $dxp3_php}
+{undef $dxp3_version $dxp3_meta $dxp3_date $dxp3_php}
