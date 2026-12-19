@@ -151,7 +151,7 @@
                 <ul class="cm-links">
                     <li><a href="https://github.com/se7enxweb/exponential"><b>Exponential 6</b><span>The CMS that runs this site: kernel, administration, editor portal and website</span></a></li>
                     <li><a href="https://github.com/se7enxweb/exponential-platform-legacy"><b>Exponential Platform Legacy</b><span>Symfony with the full legacy kernel inside one application</span></a></li>
-                    <li><a href="https://github.com/se7enxweb/exponential-platform-nexus"><b>Exponential Platform Nexus</b><span>The media site with Exponential Layouts 2 and SQLite</span></a></li>
+                    <li><a href="https://github.com/se7enxweb/exponential-platform-nexus"><b>Exponential Platform Nexus</b><span>The media site with Exponential Platform Layouts 2 and SQLite</span></a></li>
                     <li><a href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton"><b>Exponential Platform DXP</b><span>The new-stack digital experience platform, as a project skeleton</span></a></li>
                     <li><a href="https://github.com/se7enxweb/exponentialbasic"><b>Exponential Basic</b><span>The classic 2.x CMS, modernized for PHP 8</span></a></li>
                     <li><a href="https://github.com/se7enxweb/exponential-velocity"><b>Exponential Velocity</b><span>The application server: HTTP and HTTPS without a separate web server</span></a></li>

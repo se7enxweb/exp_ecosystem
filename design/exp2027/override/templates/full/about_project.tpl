@@ -164,7 +164,7 @@
                         <h3 class="cm-path-title" id="pj-rel-family">Platform and Basic</h3>
                         <ul class="cm-demo-list">
                             <li><a href="https://github.com/se7enxweb/exponential-platform-legacy/releases"><b>Exponential Platform Legacy</b><span>Symfony with the Exponential 6 kernel built in</span></a></li>
-                            <li><a href="https://github.com/se7enxweb/exponential-platform-nexus/releases"><b>Exponential Platform Nexus</b><span>the media site with Exponential Layouts 2</span></a></li>
+                            <li><a href="https://github.com/se7enxweb/exponential-platform-nexus/releases"><b>Exponential Platform Nexus</b><span>the media site with Exponential Platform Layouts 2</span></a></li>
                             <li><a href="https://github.com/se7enxweb/exponential-platform/releases"><b>Exponential Platform</b><span>the new kernel design under Symfony</span></a></li>
                             <li><a href="https://github.com/se7enxweb/exponentialbasic/releases"><b>Exponential Basic</b><span>the original kernel design, on PHP 8</span></a></li>
                         </ul>
