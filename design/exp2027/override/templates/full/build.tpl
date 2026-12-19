@@ -254,10 +254,10 @@ cd exponential-starter</code></pre>
                 <p class="bd-fam-links"><a href="/download#exponential-6">Download</a><a href="https://github.com/se7enxweb/exponential">GitHub</a><a href="https://demo.exponential.earth/">Demo</a></p>
             </li>
             <li class="bd-fam bd-fam-nexus">
-                <p class="bd-kicker">The media site on the DXP, with Exponential Layouts and SQLite</p>
+                <p class="bd-kicker">The media site on the DXP, with Exponential Platform Layouts and SQLite</p>
                 <h3>Exponential Platform Nexus</h3>
                 <p class="bd-badges"><a class="bd-badge bd-badge-latest" href="https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/1.3.0.11">Latest release <b>1.3.0.11</b></a><span class="bd-badge bd-badge-next">Also v1.2.0.5, v1.1.0.14</span></p>
-                <p>Nexus v5 on Exponential Platform DXP 5: the media site, tags and the Exponential Layouts 2 page builder,
+                <p>Nexus v5 on Exponential Platform DXP 5: the media site, tags and the Exponential Platform Layouts 2 page builder,
                     Symfony 7.4 LTS, PHP 8.4+, SQLite by default. 7x versions Nexus in four lines (1.0.0.x to 1.3.0.x);
                     start with 1.3.0.x and always name a version when you install it.</p>
                 <p class="bd-fam-links"><a href="/download#platform-nexus">Download</a><a href="https://github.com/se7enxweb/exponential-platform-nexus">GitHub</a><a href="https://platform.exponential.earth/about/demo">Demo</a></p>
