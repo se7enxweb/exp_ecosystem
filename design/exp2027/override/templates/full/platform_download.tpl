@@ -5,8 +5,8 @@
    hand except the node's own text (short description above the cards, description below them), so a new release,
    line or package shows up by itself. Pages never ask Packagist or GitHub: the catalog is read from ezsite_data.
    Styles: stylesheets/release-cards.css (rc-*), the --sc-* and --dl-* tokens of stackcompare.css and download.css,
-   copy buttons .sc-code/.sc-copy with javascript/copycode.js. 2026-12-20. *}
-{foreach ezcssfiles( array( 'stackcompare.css', 'download.css', 'release-cards.css' ), 3, true() ) as $rc_css}<link rel="stylesheet" href="{$rc_css}" />{/foreach}
+   copy buttons .sc-code/.sc-copy with javascript/copycode.js. The three stylesheets are in the platform siteaccess's
+   FrontendCSSFileList, because the exp_release_matrix and exp_latest tags use them on other pages too. 2026-12-20. *}
 {def $rc=fetch( 'exppackagestats', 'releases' )}
 {cache-block keys=array( 'platform_download_release_cards_v1', $node.node_id, $node.object.modified, cond( $rc.available, $rc.stamp, 'none' ) ) expiry=3600}
 <article class="dl-page rc-page">
