@@ -36,3 +36,9 @@
 .rc-page .sc-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .rc-updated, .rc-empty { color: var(--sc-muted); font-size: 0.9rem; }
 .rc-more { margin-top: 2rem; }
+
+/* exp_release_matrix (ezxmltags/exp_release_matrix.tpl): the maintained lines as a table */
+.rc-matrix { margin: 0 0 1.5rem; }
+.rc-matrix th[scope="row"] { font-weight: 700; white-space: nowrap; }
+.rc-matrix code { overflow-wrap: anywhere; }
+.rc-matrix-notes { color: var(--sc-muted); font-size: 0.9rem; }
