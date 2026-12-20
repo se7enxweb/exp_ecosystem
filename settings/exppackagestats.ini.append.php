@@ -112,6 +112,10 @@ LineNames[]=se7enxweb/exponential-platform-legacy 6.0;Legacy 6
 LineNotes[]
 LineNotes[]=se7enxweb/exponential-platform-dxp 2.5@v2.5.32.1;Installs on PHP 7.4
 LineNotes[]=se7enxweb/exponential-platform-legacy 2.5@v2.5.0.11;Installs on PHP 7.4
+# owner 2026-12-20: Exponential Find installs with ^ (composer require se7enxweb/exp_find:^3.0.21); its date-style
+# upstream tags (v2017.12.0.1 and older) are left out by DateLines=ignore (the extension's default)
+Constraints[]
+Constraints[]=se7enxweb/exp_find;^
 # the old names the download statistics leave out too, and the reference repository (never installed by users)
 HiddenPackages[]
 HiddenPackages[]=se7enxweb/ezpublish-legacy-installer
