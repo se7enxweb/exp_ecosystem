@@ -239,7 +239,7 @@
 	<p class="footer-made-with">(Tax-Exempt 501(c)(3) Organization)</p>
         <p class="footer-made-with">
           Powered By
-          <a href="/ezinfo/about" target="" class="gradient-text">
+          <a href="https://exponential.earth/about" target="" class="gradient-text">
             Exponential
           </a>
           <br />
