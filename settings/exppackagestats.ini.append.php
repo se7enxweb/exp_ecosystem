@@ -71,21 +71,22 @@ PackageNames[]=se7enxweb/layouts-core;Exponential Platform Layouts
 LineNames[]
 LineNames[]=se7enxweb/exponential-platform-dxp 6.0;6.x (DXP v3.0)
 LineNames[]=se7enxweb/exponential-platform-dxp 1.5;6.x with Legacy Bridge
-LineNames[]=se7enxweb/exponential-platform-dxp 0.0;5.x
+LineNames[]=se7enxweb/exponential-platform-dxp 0.0;DXP v2 (5.x)
 LineNames[]=se7enxweb/exponential-platform-dxp 4.6;4.6
 LineNames[]=se7enxweb/exponential-platform-dxp 1.2;4.6 with Legacy Bridge
 LineNames[]=se7enxweb/exponential-platform-dxp 3.3;3.3
 LineNames[]=se7enxweb/exponential-platform-dxp 2.5;2.5
 LineNames[]=se7enxweb/exponential-platform-dxp-skeleton 3.0;6.x (DXP v3.0)
-LineNames[]=se7enxweb/exponential-platform-dxp-skeleton 2.0;5.x
+LineNames[]=se7enxweb/exponential-platform-dxp-skeleton 2.0;DXP v2 (5.x)
 LineNames[]=se7enxweb/exponential-platform-v4x-dxp-skeleton 1.0;4.6
 LineNames[]=se7enxweb/exponential-platform-nexus 6.0;Nexus 6
 LineNames[]=se7enxweb/exponential-platform-nexus 2.5;Nexus 2.5 (master)
 LineNames[]=se7enxweb/exponential-platform-legacy 6.0;Legacy 6
-# Checked 2026-12-20 with Composer: these lines install on PHP 7.4 today (not on PHP 8.x)
+# Checked 2026-12-20 with Composer: these releases install on PHP 7.4 (not on PHP 8.x); the note ends with the next
+# release of the line
 LineNotes[]
-LineNotes[]=se7enxweb/exponential-platform-dxp 2.5;Installs on PHP 7.4
-LineNotes[]=se7enxweb/exponential-platform-legacy 2.5;Installs on PHP 7.4
+LineNotes[]=se7enxweb/exponential-platform-dxp 2.5@v2.5.32.1;Installs on PHP 7.4
+LineNotes[]=se7enxweb/exponential-platform-legacy 2.5@v2.5.0.11;Installs on PHP 7.4
 # the old names the download statistics leave out too, and the reference repository (never installed by users)
 HiddenPackages[]
 HiddenPackages[]=se7enxweb/ezpublish-legacy-installer
@@ -95,14 +96,14 @@ HiddenPackages[]=se7enxweb/oss
 # the first DXP 4.6 skeleton line (0.0.0.x); 4.6 projects use se7enxweb/exponential-platform-v4x-dxp-skeleton
 HiddenLines[]
 HiddenLines[]=se7enxweb/exponential-platform-dxp-skeleton 0.0
-# 2026-12-20, until their next releases (checked with Composer on PHP 7.4 and 8.5, security blocking on): the
-# 3.3 metapackage v3.3.44.1 does not resolve (a 7x package it requires still asks for Symfony 3.4), Nexus 1.0.0.13
-# and v2.5.0.11 need PHP 7 packages but require PHP 8, and the 5.x skeleton v2.0.0.9 installs development branches.
-# Take a line out of this list when a release of it installs.
-HiddenLines[]=se7enxweb/exponential-platform-dxp 3.3
-HiddenLines[]=se7enxweb/exponential-platform-nexus 1.0
-HiddenLines[]=se7enxweb/exponential-platform-nexus 2.5
-HiddenLines[]=se7enxweb/exponential-platform-dxp-skeleton 2.0
+# 2026-12-20: these releases do not install yet (Composer on PHP 7.4 and 8.5, security blocking on): the 3.3
+# metapackage v3.3.44.1 (a 7x package it requires still asks for Symfony 3.4), Nexus 1.0.0.13 and v2.5.0.11 (PHP 7
+# packages, PHP 8 required), the 5.x skeleton v2.0.0.9 (installs development branches). "@version" keeps each line
+# hidden only while that release is its newest: the fixed release shows by itself.
+HiddenLines[]=se7enxweb/exponential-platform-dxp 3.3@v3.3.44.1
+HiddenLines[]=se7enxweb/exponential-platform-nexus 1.0@1.0.0.13
+HiddenLines[]=se7enxweb/exponential-platform-nexus 2.5@v2.5.0.11
+HiddenLines[]=se7enxweb/exponential-platform-dxp-skeleton 2.0@v2.0.0.9
 
 [WizardSettings]
 # exppackagestats 1.0.2: the installations section shows the one store of every install path, kept by expinstaller
