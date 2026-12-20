@@ -7,6 +7,8 @@
    Styles: stylesheets/release-cards.css (rc-*), the --sc-* and --dl-* tokens of stackcompare.css and download.css,
    copy buttons .sc-code/.sc-copy with javascript/copycode.js. The three stylesheets are in the platform siteaccess's
    FrontendCSSFileList, because the exp_release_matrix and exp_latest tags use them on other pages too. 2026-12-20. *}
+{set-block scope=global variable=cache_ttl}900{/set-block}
+{set-block scope=root variable=cache_ttl}900{/set-block}
 {def $rc=fetch( 'exppackagestats', 'releases' )}
 {cache-block keys=array( 'platform_download_release_cards_v1', $node.node_id, $node.object.modified, cond( $rc.available, $rc.stamp, 'none' ) ) expiry=3600}
 <article class="dl-page rc-page">
@@ -27,53 +29,7 @@
     <p class="rc-empty">The release list is being built. Every release is on
         <a href="https://github.com/se7enxweb">GitHub</a> and <a href="https://packagist.org/packages/se7enxweb/">Packagist</a>.</p>
     {else}
-    {foreach $rc.families as $f}
-    <section class="rc-family" id="{$f.id|wash}" aria-labelledby="rc-{$f.id|wash}-title">
-        <h2 class="dl-h2" id="rc-{$f.id|wash}-title">{$f.name|wash}</h2>
-        <div class="rc-grid">
-        {foreach $f.packages as $p}
-            <article class="rc-card{if $p.abandoned} rc-card-abandoned{/if}" aria-labelledby="rc-{$p.name|explode( '/' )|implode( '-' )|wash}">
-                <header class="rc-card-head">
-                    <h3 class="rc-name" id="rc-{$p.name|explode( '/' )|implode( '-' )|wash}">{$p.display|wash}</h3>
-                    <p class="rc-package"><code>{$p.name|wash}</code></p>
-                    {if $p.abandoned}
-                    <p class="rc-abandoned">Replaced{if is_string( $p.abandoned )} by <code>{$p.abandoned|wash}</code>{/if}</p>
-                    {/if}
-                </header>
-                <ul class="rc-lines">
-                {foreach $p.lines as $l}
-                    {def $rc_cmd_id=concat( 'rc-cmd-', $p.name|explode( '/' )|implode( '-' ), '-', $l.line|explode( '.' )|implode( '-' ) )}
-                    <li class="rc-line">
-                        <p class="rc-line-head">
-                            <span class="rc-line-name">{$l.line_name|wash}</span>
-                            <span class="rc-version">{$l.version|wash}</span>
-                            {if $l.newest_line}<span class="rc-badge">Latest</span>{/if}
-                        </p>
-                        <p class="rc-meta">
-                            <time datetime="{$l.time|datetime( 'custom', '%Y-%m-%d' )}">{$l.time|datetime( 'custom', '%F %j, %Y' )}</time>
-                            {if $l.php}<span>PHP <code>{$l.php|wash}</code></span>{/if}
-                            {if $l.synergy}<span>7x Synergy <code>{$l.synergy|wash}</code></span>{/if}
-                        </p>
-                        {if $l.note}<p class="rc-note">{$l.note|wash}</p>{/if}
-                        {if and( is_set( $l.github ), $l.github.title )}<p class="rc-title">{$l.github.title|wash}</p>{/if}
-                        <div class="sc-code">
-                            <button type="button" class="sc-copy" data-copy="#{$rc_cmd_id|wash}" aria-label="Copy the install command of {$p.display|wash} {$l.version|wash}">Copy</button>
-<pre id="{$rc_cmd_id|wash}"><code>{$l.command|wash}</code></pre>
-                        </div>
-                        <p class="rc-links">
-                            {if $l.release_url}<a href="{if and( is_set( $l.github ), $l.github.url )}{$l.github.url|wash}{else}{$l.release_url|wash}{/if}">Release notes</a>{/if}
-                            {if $p.repo}<a href="https://github.com/{$p.repo|wash}">GitHub</a>{/if}
-                            <a href="{$p.packagist_url|wash}">Packagist</a>
-                        </p>
-                    </li>
-                    {undef $rc_cmd_id}
-                {/foreach}
-                </ul>
-            </article>
-        {/foreach}
-        </div>
-    </section>
-    {/foreach}
+    {include uri='design:parts/release_cards.tpl' rc=$rc}
     <p class="rc-updated">From Packagist and GitHub, updated
         <time datetime="{$rc.fetched_at|datetime( 'custom', '%Y-%m-%dT%H:%i:%sZ' )}">{$rc.fetched_at|l10n( 'shortdatetime' )}</time>.
         Composer installs every command above with its security blocking on.</p>
