@@ -3,19 +3,43 @@
    button, links to the release notes, GitHub and Packagist). Used by full/platform_download.tpl
    (platform.exponential.earth/download) and full/download.tpl (exponential.earth/download).
      rc          fetch( 'exppackagestats', 'releases' ) (required; nothing is shown when it is not available)
-     rc_heading  h2 (default) or h3: the heading level of a family
+     rc_heading  h2 (default) or h3: the heading level of a family (a card's name is one level below)
+     rc_compact  family ids shown as a compact, collapsed table (name, newest release, lines, Packagist) instead of
+                 cards, for families with many packages (forks, libraries)
    Styles: stylesheets/release-cards.css (rc-*), .sc-code/.sc-copy of stackcompare.css with javascript/copycode.js.
    2026-12-20. *}
-{def $rc_h=cond( and( is_set( $rc_heading ), $rc_heading|eq( 'h3' ) ), 'h3', 'h2' )}
+{def $rc_h=cond( and( is_set( $rc_heading ), $rc_heading|eq( 'h3' ) ), 'h3', 'h2' )
+     $rc_hc=cond( $rc_h|eq( 'h3' ), 'h4', 'h3' )
+     $rc_c=cond( and( is_set( $rc_compact ), is_array( $rc_compact ) ), $rc_compact, array() )}
 {if $rc.available}
     {foreach $rc.families as $f}
     <section class="rc-family" id="{$f.id|wash}" aria-labelledby="rc-{$f.id|wash}-title">
         <{$rc_h} class="dl-h2 rc-family-title" id="rc-{$f.id|wash}-title">{$f.name|wash}</{$rc_h}>
+        {if $rc_c|contains( $f.id )}
+        <details class="rc-compact">
+            <summary>{$f.packages|count} packages: newest release, lines and Packagist</summary>
+            <div class="table-responsive">
+            <table class="table table-sm align-middle rc-matrix">
+                <thead><tr><th scope="col">Package</th><th scope="col">Newest release</th><th scope="col">Lines</th><th scope="col">PHP</th></tr></thead>
+                <tbody>
+                {foreach $f.packages as $p}
+                    <tr>
+                        <th scope="row"><a href="{$p.packagist_url|wash}">{$p.name|wash}</a></th>
+                        <td><a href="{$p.lines.0.release_url|wash}">{$p.lines.0.version|wash}</a></td>
+                        <td>{foreach $p.lines as $l}{delimiter}, {/delimiter}{$l.line_name|wash}{/foreach}</td>
+                        <td><code>{$p.lines.0.php|wash}</code></td>
+                    </tr>
+                {/foreach}
+                </tbody>
+            </table>
+            </div>
+        </details>
+        {else}
         <div class="rc-grid">
         {foreach $f.packages as $p}
             <article class="rc-card{if $p.abandoned} rc-card-abandoned{/if}" aria-labelledby="rc-{$p.name|explode( '/' )|implode( '-' )|wash}">
                 <header class="rc-card-head">
-                    <h3 class="rc-name" id="rc-{$p.name|explode( '/' )|implode( '-' )|wash}">{$p.display|wash}</h3>
+                    <{$rc_hc} class="rc-name" id="rc-{$p.name|explode( '/' )|implode( '-' )|wash}">{$p.display|wash}</{$rc_hc}>
                     <p class="rc-package"><code>{$p.name|wash}</code></p>
                     {if $p.abandoned}
                     <p class="rc-abandoned">Replaced{if is_string( $p.abandoned )} by <code>{$p.abandoned|wash}</code>{/if}</p>
@@ -53,7 +77,8 @@
             </article>
         {/foreach}
         </div>
+        {/if}
     </section>
     {/foreach}
 {/if}
-{undef $rc_h}
+{undef $rc_h $rc_hc $rc_c}

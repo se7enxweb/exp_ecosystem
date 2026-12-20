@@ -37,6 +37,22 @@ FamilyOrder[]=components;Exponential Components
 FamilyOrder[]=extensions;Extensions
 FamilyOrder[]=projects;Projects and starters
 FamilyOrder[]=libraries;Libraries and forks
+# platform.exponential.earth/download (full/platform_download.tpl): families shown as cards, then families shown as
+# compact collapsed tables (many packages each)
+CardFamilies[]
+CardFamilies[]=dxp
+CardFamilies[]=legacy
+CardFamilies[]=nexus
+CardFamilies[]=platform
+CardFamilies[]=synergy
+CardFamilies[]=bridge
+CardFamilies[]=layouts
+CardFamilies[]=find
+CardFamilies[]=kernel
+CompactFamilies[]
+CompactFamilies[]=platform-packages
+CompactFamilies[]=components
+CompactFamilies[]=libraries
 FamilyRules[]
 FamilyRules[]=se7enxweb/exponential-platform-dxp;dxp
 FamilyRules[]=se7enxweb/exponential-platform-dxp-skeleton;dxp

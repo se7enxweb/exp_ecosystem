@@ -9,7 +9,10 @@
    FrontendCSSFileList, because the exp_release_matrix and exp_latest tags use them on other pages too. 2026-12-20. *}
 {set-block scope=global variable=cache_ttl}900{/set-block}
 {set-block scope=root variable=cache_ttl}900{/set-block}
-{def $rc=fetch( 'exppackagestats', 'releases' )}
+{* families on this page and which of them are compact tables: exppackagestats.ini [ReleaseSettings] of the site *}
+{def $rc_cards=ezini( 'ReleaseSettings', 'CardFamilies', 'exppackagestats.ini' )
+     $rc_compact=ezini( 'ReleaseSettings', 'CompactFamilies', 'exppackagestats.ini' )
+     $rc=fetch( 'exppackagestats', 'releases', hash( 'families', $rc_cards|merge( $rc_compact ) ) )}
 {cache-block keys=array( 'platform_download_release_cards_v1', $node.node_id, $node.object.modified, cond( $rc.available, $rc.stamp, 'none' ) ) expiry=3600}
 <article class="dl-page rc-page">
     <header class="dl-head">
@@ -29,7 +32,7 @@
     <p class="rc-empty">The release list is being built. Every release is on
         <a href="https://github.com/se7enxweb">GitHub</a> and <a href="https://packagist.org/packages/se7enxweb/">Packagist</a>.</p>
     {else}
-    {include uri='design:parts/release_cards.tpl' rc=$rc}
+    {include uri='design:parts/release_cards.tpl' rc=$rc rc_compact=$rc_compact}
     <p class="rc-updated">From Packagist and GitHub, updated
         <time datetime="{$rc.fetched_at|datetime( 'custom', '%Y-%m-%dT%H:%i:%sZ' )}">{$rc.fetched_at|l10n( 'shortdatetime' )}</time>.
         Composer installs every command above with its security blocking on.</p>
@@ -41,4 +44,4 @@
 </article>
 {/cache-block}
 {foreach ezscriptfiles( array( 'copycode.js' ), 3, true() ) as $rc_js}<script src="{$rc_js}" defer></script>{/foreach}
-{undef $rc}
+{undef $rc $rc_cards $rc_compact}
