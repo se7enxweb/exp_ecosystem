@@ -15,6 +15,83 @@ ExcludePackages[]=se7enxweb/ezpublish-legacy-installer
 ExcludePackages[]=se7enxweb/ezpublish
 ExcludePackages[]=se7enxweb/ezpublishbasic
 
+[ReleaseSettings]
+# platform.exponential.earth/download (and exp_latest tags in any page): the newest release of every line of every
+# se7enxweb package, built every 15 minutes by the timer xsh-site-release-cards (bin/php/releases.php). Packages,
+# lines and "latest" are found by themselves; only overrides are kept here. A repository can name its own family
+# with composer.json extra.exponential.family (and a line with extra.exponential.line); that beats the rules below.
+Enabled=enabled
+GitHubTokenSecret=appstore_github_token
+FamilyOrder[]
+FamilyOrder[]=dxp;Exponential Platform DXP
+FamilyOrder[]=legacy;Exponential Platform Legacy
+FamilyOrder[]=nexus;Exponential Platform Nexus
+FamilyOrder[]=platform;Exponential Platform 3.2
+FamilyOrder[]=synergy;7x Synergy
+FamilyOrder[]=bridge;Legacy Bridge
+FamilyOrder[]=layouts;Exponential Platform Layouts
+FamilyOrder[]=find;Exponential Find
+FamilyOrder[]=kernel;Exponential
+FamilyOrder[]=platform-packages;Platform packages
+FamilyOrder[]=components;Exponential Components
+FamilyOrder[]=extensions;Extensions
+FamilyOrder[]=projects;Projects and starters
+FamilyOrder[]=libraries;Libraries and forks
+FamilyRules[]
+FamilyRules[]=se7enxweb/exponential-platform-dxp;dxp
+FamilyRules[]=se7enxweb/exponential-platform-dxp-skeleton;dxp
+FamilyRules[]=se7enxweb/exponential-platform-v4x-dxp-skeleton;dxp
+FamilyRules[]=se7enxweb/exponential-platform-legacy;legacy
+FamilyRules[]=se7enxweb/exponential-platform-nexus;nexus
+FamilyRules[]=se7enxweb/exponential-platform;platform
+FamilyRules[]=se7enxweb/synergy;synergy
+FamilyRules[]=se7enxweb/symfony-*;synergy
+FamilyRules[]=se7enxweb/legacy-bridge;bridge
+FamilyRules[]=se7enxweb/ibexa-legacy-bridge;bridge
+FamilyRules[]=se7enxweb/site-legacy-bundle;bridge
+FamilyRules[]=se7enxweb/exponential-legacy-installer;bridge
+FamilyRules[]=se7enxweb/layouts-*;layouts
+FamilyRules[]=se7enxweb/content-browser*;layouts
+FamilyRules[]=se7enxweb/exp_find*;find
+FamilyRules[]=se7enxweb/exponential;kernel
+FamilyRules[]=se7enxweb/exponential-platform-dxp-*;platform-packages
+FamilyRules[]=se7enxweb/ezplatform-*;platform-packages
+FamilyRules[]=se7enxweb/expcomponents*;components
+PackageNames[]
+PackageNames[]=se7enxweb/exponential-platform-dxp;Exponential Platform DXP (metapackage)
+PackageNames[]=se7enxweb/exponential-platform-dxp-skeleton;DXP project skeleton
+PackageNames[]=se7enxweb/exponential-platform-v4x-dxp-skeleton;DXP 4.6 project skeleton
+PackageNames[]=se7enxweb/exponential-platform-legacy;Exponential Platform Legacy
+PackageNames[]=se7enxweb/exponential-platform-nexus;Exponential Platform Nexus
+PackageNames[]=se7enxweb/exponential-platform;Exponential Platform 3.2
+PackageNames[]=se7enxweb/synergy;7x Synergy
+PackageNames[]=se7enxweb/legacy-bridge;Legacy Bridge
+PackageNames[]=se7enxweb/exp_find;Exponential Find
+PackageNames[]=se7enxweb/layouts-core;Exponential Platform Layouts
+LineNames[]
+LineNames[]=se7enxweb/exponential-platform-dxp 6.0;6.x (DXP v3.0)
+LineNames[]=se7enxweb/exponential-platform-dxp 1.5;6.x with Legacy Bridge
+LineNames[]=se7enxweb/exponential-platform-dxp 0.0;5.x
+LineNames[]=se7enxweb/exponential-platform-dxp 4.6;4.6
+LineNames[]=se7enxweb/exponential-platform-dxp 1.2;4.6 with Legacy Bridge
+LineNames[]=se7enxweb/exponential-platform-dxp 3.3;3.3
+LineNames[]=se7enxweb/exponential-platform-dxp 2.5;2.5
+LineNames[]=se7enxweb/exponential-platform-dxp-skeleton 3.0;6.x (DXP v3.0)
+LineNames[]=se7enxweb/exponential-platform-dxp-skeleton 2.0;5.x
+LineNames[]=se7enxweb/exponential-platform-v4x-dxp-skeleton 1.0;4.6
+LineNames[]=se7enxweb/exponential-platform-nexus 6.0;Nexus 6
+LineNames[]=se7enxweb/exponential-platform-nexus 2.5;Nexus 2.5 (master)
+LineNames[]=se7enxweb/exponential-platform-legacy 6.0;Legacy 6
+# the old names the download statistics leave out too, and the reference repository (never installed by users)
+HiddenPackages[]
+HiddenPackages[]=se7enxweb/ezpublish-legacy-installer
+HiddenPackages[]=se7enxweb/ezpublish
+HiddenPackages[]=se7enxweb/ezpublishbasic
+HiddenPackages[]=se7enxweb/oss
+# the first DXP 4.6 skeleton line (0.0.0.x); 4.6 projects use se7enxweb/exponential-platform-v4x-dxp-skeleton
+HiddenLines[]
+HiddenLines[]=se7enxweb/exponential-platform-dxp-skeleton 0.0
+
 [WizardSettings]
 # exppackagestats 1.0.2: the installations section shows the one store of every install path, kept by expinstaller
 # behind install.exponential.earth/api/v1/telemetry (2026-12-13); the old /download/statistics/setup-wizard
