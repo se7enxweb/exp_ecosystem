@@ -19,7 +19,7 @@
     {foreach $rm.families as $rm_f}{foreach $rm_f.packages as $rm_p}{if $rm_names|contains( $rm_p.name )}
         {foreach $rm_p.lines as $rm_l}
         <tr>
-            <th scope="row">{$rm_p.display|wash} {$rm_l.line_name|wash}{if $rm_l.newest_line} <span class="rc-badge">Latest</span>{/if}</th>
+            <th scope="row">{$rm_p.display|wash} {$rm_l.line_name|wash}{if $rm_l.newest_line} <span class="rc-badge">Latest</span>{/if}{if $rm_l.note}<span class="rc-note">{$rm_l.note|wash}</span>{/if}</th>
             <td><a href="{$rm_l.release_url|wash}">{$rm_l.version|wash}</a></td>
             <td><time datetime="{$rm_l.time|datetime( 'custom', '%Y-%m-%d' )}">{$rm_l.time|datetime( 'custom', '%Y-%m-%d' )}</time></td>
             <td><code>{$rm_l.php|wash}</code></td>

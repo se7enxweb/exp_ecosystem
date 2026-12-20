@@ -31,6 +31,7 @@
 .rc-badge { padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--dl-latest-bg); color: var(--dl-latest-ink); font-size: 0.75rem; font-weight: 700; }
 .rc-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0 0 0.5rem; color: var(--sc-muted); font-size: 0.85rem; }
 .rc-title { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.rc-note { display: block; margin: 0 0 0.5rem; padding: 0.2rem 0.6rem; border-radius: 8px; background: var(--dl-next-bg); color: var(--dl-next-ink); font-size: 0.8rem; font-weight: 400; white-space: normal; }
 .rc-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.5rem 0 0; font-size: 0.9rem; }
 .rc-links a { color: var(--sc-accent); }
 .rc-page .sc-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }

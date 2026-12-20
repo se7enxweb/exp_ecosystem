@@ -54,6 +54,7 @@
                             {if $l.php}<span>PHP <code>{$l.php|wash}</code></span>{/if}
                             {if $l.synergy}<span>7x Synergy <code>{$l.synergy|wash}</code></span>{/if}
                         </p>
+                        {if $l.note}<p class="rc-note">{$l.note|wash}</p>{/if}
                         {if and( is_set( $l.github ), $l.github.title )}<p class="rc-title">{$l.github.title|wash}</p>{/if}
                         <div class="sc-code">
                             <button type="button" class="sc-copy" data-copy="#{$rc_cmd_id|wash}" aria-label="Copy the install command of {$p.display|wash} {$l.version|wash}">Copy</button>
