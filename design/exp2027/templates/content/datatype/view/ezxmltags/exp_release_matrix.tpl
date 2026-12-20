@@ -22,7 +22,7 @@
             <th scope="row">{$rm_p.display|wash} {$rm_l.line_name|wash}{if $rm_l.newest_line} <span class="rc-badge">Latest</span>{/if}{if $rm_l.note}<span class="rc-note">{$rm_l.note|wash}</span>{/if}</th>
             <td><a href="{$rm_l.release_url|wash}">{$rm_l.version|wash}</a></td>
             <td><time datetime="{$rm_l.time|datetime( 'custom', '%Y-%m-%d' )}">{$rm_l.time|datetime( 'custom', '%Y-%m-%d' )}</time></td>
-            <td><code>{$rm_l.php|wash}</code></td>
+            <td>{if is_set( $rm_l.php_range )}{$rm_l.php_range|wash}{else}<code>{$rm_l.php|wash}</code>{/if}</td>
             <td>{if $rm_l.synergy}<code>{$rm_l.synergy|wash}</code>{else}through DXP{/if}</td>
             <td>{if $rm_l.dxp}DXP <code>{$rm_l.dxp|wash}</code>{else}&mdash;{/if}</td>
             <td>{if $rm_l.bridge}yes, Legacy Bridge <code>{$rm_l.bridge|wash}</code>{else}no{/if}</td>

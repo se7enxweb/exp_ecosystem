@@ -27,7 +27,7 @@
                         <th scope="row"><a href="{$p.packagist_url|wash}">{$p.name|wash}</a></th>
                         <td><a href="{$p.lines.0.release_url|wash}">{$p.lines.0.version|wash}</a></td>
                         <td>{foreach $p.lines as $l}{delimiter}, {/delimiter}{$l.line_name|wash}{/foreach}</td>
-                        <td><code>{$p.lines.0.php|wash}</code></td>
+                        <td>{if is_set( $p.lines.0.php_range )}{$p.lines.0.php_range|wash}{else}<code>{$p.lines.0.php|wash}</code>{/if}</td>
                     </tr>
                 {/foreach}
                 </tbody>
@@ -56,7 +56,7 @@
                         </p>
                         <p class="rc-meta">
                             <time datetime="{$l.time|datetime( 'custom', '%Y-%m-%d' )}">{$l.time|datetime( 'custom', '%F %j, %Y' )}</time>
-                            {if $l.php}<span>PHP <code>{$l.php|wash}</code></span>{/if}
+                            {if $l.php}<span>PHP {if is_set( $l.php_range )}{$l.php_range|wash}{else}<code>{$l.php|wash}</code>{/if}</span>{/if}
                             {if $l.synergy}<span>7x Synergy <code>{$l.synergy|wash}</code></span>{/if}
                         </p>
                         {if $l.note}<p class="rc-note">{$l.note|wash}</p>{/if}

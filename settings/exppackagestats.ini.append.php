@@ -73,6 +73,15 @@ FamilyRules[]=se7enxweb/exponential;kernel
 FamilyRules[]=se7enxweb/exponential-platform-dxp-*;platform-packages
 FamilyRules[]=se7enxweb/ezplatform-*;platform-packages
 FamilyRules[]=se7enxweb/expcomponents*;components
+# inside a family: the metapackage and the projects before their skeletons, Synergy before its single components
+PackageOrder[]
+PackageOrder[]=se7enxweb/exponential-platform-dxp
+PackageOrder[]=se7enxweb/exponential-platform-dxp-skeleton
+PackageOrder[]=se7enxweb/exponential-platform-v4x-dxp-skeleton
+PackageOrder[]=se7enxweb/synergy
+PackageOrder[]=se7enxweb/legacy-bridge
+PackageOrder[]=se7enxweb/layouts-core
+PackageOrder[]=se7enxweb/exp_find
 PackageNames[]
 PackageNames[]=se7enxweb/exponential-platform-dxp;Exponential Platform DXP (metapackage)
 PackageNames[]=se7enxweb/exponential-platform-dxp-skeleton;DXP project skeleton
