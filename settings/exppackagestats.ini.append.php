@@ -82,6 +82,10 @@ LineNames[]=se7enxweb/exponential-platform-v4x-dxp-skeleton 1.0;4.6
 LineNames[]=se7enxweb/exponential-platform-nexus 6.0;Nexus 6
 LineNames[]=se7enxweb/exponential-platform-nexus 2.5;Nexus 2.5 (master)
 LineNames[]=se7enxweb/exponential-platform-legacy 6.0;Legacy 6
+# Checked 2026-12-20 with Composer: these lines install on PHP 7.4 today (not on PHP 8.x)
+LineNotes[]
+LineNotes[]=se7enxweb/exponential-platform-dxp 2.5;Installs on PHP 7.4
+LineNotes[]=se7enxweb/exponential-platform-legacy 2.5;Installs on PHP 7.4
 # the old names the download statistics leave out too, and the reference repository (never installed by users)
 HiddenPackages[]
 HiddenPackages[]=se7enxweb/ezpublish-legacy-installer
