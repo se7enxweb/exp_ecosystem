@@ -7,7 +7,7 @@
      github_stats( repo, 'clones'|'views' )   GitHub traffic API, last 14 days (needs the configured token)
      github_stats( repo, 'releases' )         GitHub releases, first page (30), newest first: the release count, the
                                               attached files and, for a repository without a Packagist package, the
-                                              newest release (the first one that is neither a draft nor a pre-release)
+                                              newest release (the highest version that is neither a draft nor a pre-release)
      packagist_stats( package )               Packagist package JSON: installs, and GitHub stars/watchers/forks
                                               as Packagist last read them
      sourceforge_stats( project )             SourceForge file downloads since the project was registered
@@ -76,7 +76,7 @@
      $group_names=hash( 'exp', 'Exponential 6', 'platforms', 'Platforms', 'starters', 'Starters', 'basic', 'Basic' )
      $rows=array()
      $clones=array() $views=array() $rels=array() $pk=array() $sf=array()
-     $newest=array() $relcount=0 $assets=0 $assetdl=0
+     $newest=array() $newest_key=0 $vparts=array() $vkey=0 $relcount=0 $assets=0 $assetdl=0
      $t_clones=0 $t_clones_n=0 $t_views=0 $t_views_n=0 $t_sf=0 $t_sf_n=0 $sf_wanted=0
      $built=currentdate()}
 
@@ -88,6 +88,7 @@
          $pk=array()
          $sf=array()
          $newest=array()
+         $newest_key=0
          $relcount=0
          $assets=0
          $assetdl=0}
@@ -97,7 +98,16 @@
         {foreach $rels as $rel}
             {if and( is_set( $rel.tag_name ), $rel.draft|not )}
                 {set $relcount=inc( $relcount )}
-                {if and( $newest|not, $rel.prerelease|not )}{set $newest=hash( 'version', $rel.tag_name, 'date', $rel.published_at|extract_left( 10 ), 'url', $rel.html_url )}{/if}
+                {if $rel.prerelease|not}
+                    {* GitHub lists releases by the date of their tag, not by version (1.0.0.9 can come before
+                       1.0.0.10): the newest is the highest version, compared on its first four numbers *}
+                    {set $vparts=$rel.tag_name|explode( 'v' )|implode( '' )|explode( 'V' )|implode( '' )|explode( '.' ) $vkey=0}
+                    {foreach array( 0, 1, 2, 3 ) as $vi}
+                        {set $vkey=$vkey|mul( 1000 )}
+                        {if is_set( $vparts[$vi] )}{set $vkey=$vkey|sum( $vparts[$vi]|int )}{/if}
+                    {/foreach}
+                    {if or( $newest|not, $vkey|gt( $newest_key ) )}{set $newest=hash( 'version', $rel.tag_name, 'date', $rel.published_at|extract_left( 10 ), 'url', $rel.html_url ) $newest_key=$vkey}{/if}
+                {/if}
                 {foreach $rel.assets as $asset}
                     {set $assets=inc( $assets ) $assetdl=sum( $assetdl, $asset.download_count )}
                 {/foreach}
@@ -491,11 +501,11 @@
         {include uri='design:exppackagestats/section.tpl' view=$pks_npm json_url=$pks_json_npm limit=50 tz_label='PT' schedule='every 6 hours'}
     </section>
 
-{undef $repos $groups $group_names $rows $clones $views $rels $pk $sf $newest $relcount $assets $assetdl
+{undef $groups $group_names $rows $clones $views $rels $pk $sf $newest $newest_key $vparts $vkey $relcount $assets $assetdl
        $t_clones $t_clones_n $t_views $t_views_n $t_sf $t_sf_n $sf_wanted $built
        $pks_packagist $pks_npm $pks_combined $pks_url $pks_json_packagist $pks_json_npm $wz}
 {/cache-block}
-{undef $pks_stamp $wz_stamp}
+{undef $pks_stamp $wz_stamp $repos $rel_latest $rel_one $rel_key}
 
     <section class="dl-section dl-docs" id="reading" aria-labelledby="ds-read-title">
         <div class="dl-docs-text">
