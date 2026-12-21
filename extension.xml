@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<software>
+    <metadata>
+        <name>Exponential Ecosystem</name>
+        <version>0.5.3</version>
+        <status>supported</status>
+        <copyright>Copyright (C) 1999 - 2014 Brookins Consulting</copyright>
+        <license>GNU General Public License v2.0</license>
+        <info_url>https://github.com/se7enxweb/exp_ecosystem</info_url>
+    </metadata>
+</software>
