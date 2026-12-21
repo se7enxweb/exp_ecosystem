@@ -35,7 +35,7 @@
 
 {def $pks_stamp=fetch( 'exppackagestats', 'stamp' )
      $wz_stamp=fetch( 'exppackagestats', 'wizard_stamp' )}
-{cache-block keys=array( 'download_stats_dashboard_v5', $node.node_id, $pks_stamp, $wz_stamp ) expiry=7200}
+{cache-block keys=array( 'download_stats_dashboard_v5', $node.node_id, $pks_stamp, $wz_stamp, cond( and( is_set( $view_parameters.figures ), $view_parameters.figures|eq( 'public' ) ), 'public', 'all' ) ) expiry=7200}
 {def $repos=array(
         hash( 'repo', 'exponential', 'name', 'Exponential 6', 'group', 'exp', 'package', 'se7enxweb/exponential', 'sf', 'exponentialcms', 'site', 'exponential.earth' ),
         hash( 'repo', 'exponential-starter', 'name', 'Exponential Starter', 'group', 'exp', 'package', '', 'sf', 'exponential-starter', 'site', 'exponential.earth' ),
@@ -102,7 +102,7 @@
      $pks_url=ezini( 'JsonSettings', 'PublicURL', 'exppackagestats.ini' )
      $pks_json_packagist=$pks_url|explode( '%s' )|implode( 'packagist' )
      $pks_json_npm=$pks_url|explode( '%s' )|implode( 'npm' )
-     $wz=fetch( 'exppackagestats', 'wizard' )}
+     $wz=fetch( 'exppackagestats', 'wizard', hash( 'scope', cond( and( is_set( $view_parameters.figures ), $view_parameters.figures|eq( 'public' ) ), 'public', 'all' ) ) )}
 
         <ul class="dl-stats">
             <li><b>{$repos|count}</b> GitHub repositories</li>
@@ -114,7 +114,7 @@
             {def $ix_pill=installer_stats( 30 )}
             <li>{if $ix_pill.error|eq( '' )}<b>{$ix_pill.installs}</b> installs <span class="ds-pill-src"><a href="#installer">Exponential Installer</a>, 30 days</span>{else}Installer figures not available{/if}</li>
             {undef $ix_pill}
-            <li><b>{$wz.totals.installs_f}</b> installations <span class="ds-pill-src"><a href="#setup-wizard">every install path</a>, {$wz.totals.runs_f} runs</span></li>
+            <li><b>{$wz.totals.installs_f}</b> installations <span class="ds-pill-src"><a href="#setup-wizard">every install path</a>, {$wz.totals.runs_f} runs{if and( is_set( $wz.includes_internal ), $wz.includes_internal )}, including 7x internal test runs{/if}</span></li>
         </ul>
         <nav class="dl-jump" aria-label="On this page">
             <a href="#downloads">All downloads</a>
@@ -442,7 +442,7 @@
             setup wizard in the browser, the wizard with kickstart.ini, the kickstarter on the command line, the Exponential
             Installer, the Basic installer, xne and the CJW multisite installer. New installations and re-installations,
             requirements checks only, each install path and each version, and the upgrades from and to a version.</p>
-        {include uri='design:exppackagestats/wizard.tpl' wizard=$wz json_url='/download/statistics/setup-wizard.json' tz_label='PT'}
+        {include uri='design:exppackagestats/wizard.tpl' wizard=$wz json_url='/download/statistics/setup-wizard.json' tz_label='PT' base_url=$node.url_alias}
         <p class="dl-note">An installation is a run that reached its end; a re-installation is one on a site that was
             installed before. Requirements checks only are runs that never went past the system check. Each run reports twice
             (the wizard from its server and from the browser; the command line and the installers their start and their
