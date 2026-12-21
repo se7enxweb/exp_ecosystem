@@ -7,6 +7,8 @@
    versions from javascript/github-activity.json (hourly snapshot) when the snapshot has a newer release of the same
    line; without JavaScript the values below are shown. Styles: stylesheets/download.css, code blocks and copy
    buttons from stackcompare.css (.sc-code, .sc-copy, javascript/copycode.js). *}
+{set-block scope=global variable=cache_ttl}900{/set-block}
+{set-block scope=root variable=cache_ttl}900{/set-block}
 <article class="dl-page">
     <header class="dl-head">
         <p class="sc-eyebrow">Free and open source software</p>
@@ -23,6 +25,7 @@
         </ul>
         <nav class="dl-jump" aria-label="On this page">
             <a href="#get">Get a product</a>
+            <a href="#release-lines">Every release line</a>
             <a href="#documentation">Documentation</a>
             <a href="#requirements">Requirements</a>
             <a href="#databases">Databases</a>
@@ -297,6 +300,19 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
     </section>
 
     {* Documentation call-out, right below the product switcher. 8,817 = the .md files under doc/eng-us (counted 2026-11-11). *}
+    {* 2026-12-20: every release line of every product, from the release catalog of exppackagestats (timer every 15
+       minutes); parts/release_cards.tpl, the same cards as platform.exponential.earth/download *}
+    {def $dl_rc=fetch( 'exppackagestats', 'releases', hash( 'families', array( 'kernel', 'nexus', 'legacy', 'dxp', 'platform', 'find', 'layouts', 'synergy', 'bridge' ) ) )}
+    {if $dl_rc.available}
+    <section class="dl-section rc-page" id="release-lines" aria-labelledby="dl-lines-title">
+        <h2 class="dl-h2" id="dl-lines-title">Every release line</h2>
+        <p class="dl-sub">The newest release of every maintained line, with the PHP it runs on and the command that
+            installs it, from Packagist and GitHub (updated <time datetime="{$dl_rc.fetched_at|datetime( 'custom', '%Y-%m-%dT%H:%i:%sZ' )}">{$dl_rc.fetched_at|l10n( 'shortdatetime' )}</time>).</p>
+        {include uri='design:parts/release_cards.tpl' rc=$dl_rc rc_heading='h3'}
+    </section>
+    {/if}
+    {undef $dl_rc}
+
     <section class="dl-section dl-docs" id="documentation" aria-labelledby="dl-docs-title">
         <div class="dl-docs-text">
             <p class="sc-eyebrow">Before you ask for help</p>

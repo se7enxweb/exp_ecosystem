@@ -23,8 +23,8 @@
 <!-- favicon: END -->
 
 
-<link rel="Copyright" href={"/ezinfo/copyright"|ezurl} />
-<link rel="Author" href={"/ezinfo/about"|ezurl} />
+<link rel="Copyright" href="https://exponential.earth/about/copyright" />
+<link rel="Author" href="https://exponential.earth/about" />
 
 {if and( is_set($pagedesign), $pagedesign.data_map.rss_feed.has_content )}
 <link rel="Alternate" type="application/rss+xml" title="RSS" href="{$pagedesign.data_map.rss_feed.data_text|ezurl(no)}" />

@@ -1,0 +1,50 @@
+/* Release cards (override/templates/full/platform_download.tpl, platform.exponential.earth/download): one card per
+   package, grouped by product family, with the newest release of each line. Built on the --sc-* tokens of
+   stackcompare.css and the --dl-* tokens of download.css (both with dark values under [data-theme="dark"]); the
+   --rc-* tokens below have their own dark values. No inline styles in the template. */
+
+:root {
+  --rc-card-bg: #ffffff;
+  --rc-card-edge: #e3e6ee;
+  --rc-abandoned-ink: #6b7280;
+}
+
+[data-theme="dark"] {
+  --rc-card-bg: #161922;
+  --rc-card-edge: #2c3140;
+  --rc-abandoned-ink: #9ca3af;
+}
+
+.rc-family { margin: 0 0 3rem; scroll-margin-top: 6rem; }
+.rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+.rc-card { display: flex; flex-direction: column; min-width: 0; padding: 1.25rem; border: 1px solid var(--rc-card-edge); border-radius: 14px; background: var(--rc-card-bg); color: var(--sc-ink); }
+.rc-card-abandoned { color: var(--rc-abandoned-ink); }
+.rc-card-head { margin: 0 0 0.75rem; }
+.rc-name { margin: 0 0 0.25rem; font-size: 1.15rem; font-weight: 700; }
+.rc-package, .rc-abandoned { margin: 0; color: var(--sc-muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.rc-lines { margin: 0; padding: 0; list-style: none; }
+.rc-line { padding: 0.75rem 0 0; border-top: 1px solid var(--sc-line); }
+.rc-line + .rc-line { margin-top: 0.75rem; }
+.rc-line-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; margin: 0 0 0.25rem; }
+.rc-line-name { font-weight: 700; }
+.rc-version { font-family: var(--bs-font-monospace, monospace); }
+.rc-badge { padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--dl-latest-bg); color: var(--dl-latest-ink); font-size: 0.75rem; font-weight: 700; }
+.rc-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0 0 0.5rem; color: var(--sc-muted); font-size: 0.85rem; }
+.rc-title { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.rc-note { display: block; margin: 0 0 0.5rem; padding: 0.2rem 0.6rem; border-radius: 8px; background: var(--dl-next-bg); color: var(--dl-next-ink); font-size: 0.8rem; font-weight: 400; white-space: normal; }
+.rc-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.5rem 0 0; font-size: 0.9rem; }
+.rc-links a { color: var(--sc-accent); }
+.rc-page .sc-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rc-updated, .rc-empty { color: var(--sc-muted); font-size: 0.9rem; }
+.rc-more { margin-top: 2rem; }
+
+/* exp_release_matrix (ezxmltags/exp_release_matrix.tpl): the maintained lines as a table */
+.rc-matrix { margin: 0 0 1.5rem; }
+.rc-matrix th[scope="row"] { font-weight: 700; white-space: nowrap; }
+.rc-matrix code { overflow-wrap: anywhere; }
+.rc-matrix-notes { color: var(--sc-muted); font-size: 0.9rem; }
+
+/* compact families (parts/release_cards.tpl rc_compact): a collapsed table instead of cards */
+.rc-compact { border: 1px solid var(--rc-card-edge); border-radius: 14px; background: var(--rc-card-bg); padding: 0.75rem 1rem; }
+.rc-compact summary { cursor: pointer; color: var(--sc-accent); font-weight: 600; }
+.rc-compact[open] summary { margin-bottom: 0.75rem; }

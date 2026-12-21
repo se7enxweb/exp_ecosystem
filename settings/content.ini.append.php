@@ -17,6 +17,11 @@ AvailableCustomTags[]=children_menu
 AvailableCustomTags[]=video
 # 2026-12-12: one card per public demo on /about/demo (design exp2027, ezxmltags/demo_card.tpl)
 AvailableCustomTags[]=demo_card
+# 2026-12-20: the newest release of a package line inside any text (ezxmltags/exp_latest.tpl, exppackagestats catalog)
+AvailableCustomTags[]=exp_latest
+IsInline[exp_latest]=true
+# 2026-12-20: the maintained lines of packages as a table, from the same catalog (ezxmltags/exp_release_matrix.tpl)
+AvailableCustomTags[]=exp_release_matrix
 
 [folder]
 SummaryInFullView=enabled
@@ -66,5 +71,22 @@ CustomAttributes[]=signin_note
 [ChildrenNodeList]
 ExcludedClasses[]=folder
 ExcludedClasses[]=link
+
+# The newest release of a package line inside text, from the release catalog of exppackagestats (updated every 15
+# minutes), so versions in pages never go stale. package = Packagist name; line = 1.3, 2.5, 0.0 ... (empty: newest
+# line); show = version, date, php, synergy, command, link. The tag's own text is shown when the package is unknown.
+# Template: design/exp2027/templates/content/datatype/view/ezxmltags/exp_latest.tpl
+[exp_latest]
+CustomAttributes[]=package
+CustomAttributes[]=line
+CustomAttributes[]=show
+
+# The maintained release lines of packages as a table, from the release catalog of exppackagestats: line, latest
+# release, date, PHP, 7x Synergy, DXP it is built on, Exponential 6 kernel (Legacy Bridge). packages = comma separated
+# Packagist names; caption optional; the tag's own text is shown under the table.
+# Template: design/exp2027/templates/content/datatype/view/ezxmltags/exp_release_matrix.tpl
+[exp_release_matrix]
+CustomAttributes[]=packages
+CustomAttributes[]=caption
 
 */ ?>
