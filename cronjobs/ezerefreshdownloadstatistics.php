@@ -18,6 +18,10 @@
 
 // Answers older than this are fetched again (seconds); must stay below the operators' CacheTTL of 36000
 $refreshAfter = 21600;
+// The releases of a repository without a Packagist package give the page its newest release (packaged repositories
+// take theirs from the exppackagestats release catalog), so they are renewed on every run of the timer (15 minutes):
+// a new release shows within about 15 minutes. 6 requests a run, well inside the token's hourly limit.
+$releasesRefreshAfter = 840;
 
 // repository => array( Packagist package or '', SourceForge project or '' )
 $repos = array(
@@ -72,6 +76,14 @@ foreach ( $repos as $repo => $info )
     if ( $info[1] !== '' )
         $count( $callOperator( $sourceforge, 'sourceforge_stats', array( 'project' => $info[1], 'start_date' => '', 'end_date' => '' ) ) );
 }
+// The releases of the repositories without a Packagist package, once more with the short refresh age
+eZINI::instance( 'githubstats.ini' )->setVariable( 'GitHubSettings', 'CacheTTL', $releasesRefreshAfter );
+foreach ( $repos as $repo => $info )
+{
+    if ( $info[0] === '' )
+        $count( $callOperator( $github, 'github_stats', array( 'repo' => "se7enxweb/$repo", 'type' => 'releases' ) ) );
+}
+
 // The list of every se7enxweb package (Packagist and npm) is no longer built from these operators: the extension
 // exppackagestats fetches it every 6 hours (its own timer) and the page reads the stored figures (2026-12-12).
 
@@ -87,6 +99,6 @@ if ( $installerStats['error'] !== '' )
     $errors++;
 
 if ( !$isQuiet )
-    $cli->output( "Download statistics: $calls answers checked (renewed when older than " . ( $refreshAfter / 3600 ) . " h), $errors failed" );
+    $cli->output( "Download statistics: $calls answers checked (renewed when older than " . ( $refreshAfter / 3600 ) . " h, releases without a package " . ( $releasesRefreshAfter / 60 ) . " min), $errors failed" );
 
 ?>
