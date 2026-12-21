@@ -5,7 +5,11 @@
    Data: the template operators of extension/githubstats, which keep each answer on disk for CacheTTL (10 hours)
    and ask again on the first render after that (an answer that failed is not kept, so it is asked again):
      github_stats( repo, 'clones'|'views' )   GitHub traffic API, last 14 days (needs the configured token)
-     github_stats( repo, 'releases' )         GitHub releases, first page (30), newest first
+     github_stats( repo, 'releases' )         GitHub releases, first page (30): the release count, the attached files
+                                              and, for a repository without a Packagist package, the newest release
+                                              (the highest version that is neither a draft nor a pre-release; GitHub
+                                              lists them by tag date, so 1.0.0.9 can come before 1.0.0.10). The
+                                              cronjob ezerefreshdownloadstatistics renews those every 15 minutes.
      packagist_stats( package )               Packagist package JSON: installs, and GitHub stars/watchers/forks
                                               as Packagist last read them
      sourceforge_stats( project )             SourceForge file downloads since the project was registered
@@ -14,6 +18,11 @@
      fetch( 'exppackagestats', 'combined' )                                      both sources together, with shares
    whose figures a timer fetches every 6 hours and keeps in ezsite_data: the page never asks npm or Packagist. Its
    chart and full lists read /download/statistics/<source>.json (URL wildcard to exppackagestats/json).
+   The newest release of a repository with a Packagist package comes from the release catalog of exppackagestats
+   (1.0.5, the same one the /download release cards read, refreshed every 15 minutes by a timer):
+     fetch( 'exppackagestats', 'latest', hash( 'package', package ) )   the newest release of the newest line
+   so the tabs show the newest version by version number (not the release GitHub lists first) and move with each
+   release. Every newest version is part of the cache-block key: a new release rebuilds the dashboard by itself.
    A figure an operator did not return is shown as "not available", never as 0. Repositories without a Packagist
    package or a SourceForge project do not call those operators at all.
    Styles: stylesheets/download.css (dl-*), stylesheets/download-statistics.css (ds-*) and the extension's
@@ -35,7 +44,6 @@
 
 {def $pks_stamp=fetch( 'exppackagestats', 'stamp' )
      $wz_stamp=fetch( 'exppackagestats', 'wizard_stamp' )}
-{cache-block keys=array( 'download_stats_dashboard_v5', $node.node_id, $pks_stamp, $wz_stamp ) expiry=7200}
 {def $repos=array(
         hash( 'repo', 'exponential', 'name', 'Exponential 6', 'group', 'exp', 'package', 'se7enxweb/exponential', 'sf', 'exponentialcms', 'site', 'exponential.earth' ),
         hash( 'repo', 'exponential-starter', 'name', 'Exponential Starter', 'group', 'exp', 'package', '', 'sf', 'exponential-starter', 'site', 'exponential.earth' ),
@@ -50,8 +58,47 @@
         hash( 'repo', 'exponential-platform-dxp-starter', 'name', 'Platform DXP Starter', 'group', 'starters', 'package', '', 'sf', 'exponential-dxp-starter', 'site', 'platform.exponential.earth' ),
         hash( 'repo', 'cjw-exponential-platform-nexus-starter', 'name', 'CJW Platform Nexus Starter', 'group', 'starters', 'package', '', 'sf', '', 'site', 'platform.exponential.earth' ),
         hash( 'repo', 'exponentialbasic', 'name', 'Exponential Basic', 'group', 'basic', 'package', 'se7enxweb/exponentialbasic', 'sf', 'exponentialbasic', 'site', 'basic.exponential.earth' )
-     )
-     $groups=array(
+     )}
+{* the newest release of every repository, outside the cache block so that its versions can key it (a new release
+   rebuilds the dashboard by itself): from the release catalog (exppackagestats) for a repository with a Packagist
+   package, else from GitHub, the highest version that is neither a draft nor a pre-release *}
+{def $rel_latest=hash()
+     $rel_one=false()
+     $rel_gh=array()
+     $rel_best=0
+     $vparts=array()
+     $vkey=0
+     $rel_key=array()}
+{foreach $repos as $item}
+    {set $rel_one=false()}
+    {if $item.package|ne( '' )}
+        {set $rel_one=fetch( 'exppackagestats', 'latest', hash( 'package', $item.package ) )}
+        {if $rel_one}
+            {set $rel_one=hash( 'version', $rel_one.version, 'date', $rel_one.time|datetime( 'custom', '%Y-%m-%d' ),
+                                'url', cond( $rel_one.release_url|ne( '' ), $rel_one.release_url, $rel_one.packagist_url ) )}
+        {/if}
+    {/if}
+    {if $rel_one|not}
+        {set $rel_gh=github_stats( concat( 'se7enxweb/', $item.repo ), 'releases' ) $rel_best=0}
+        {if and( is_array( $rel_gh ), is_set( $rel_gh.error )|not )}
+            {foreach $rel_gh as $rel}
+                {if and( is_set( $rel.tag_name ), $rel.draft|not, $rel.prerelease|not )}
+                    {set $vparts=$rel.tag_name|explode( 'v' )|implode( '' )|explode( 'V' )|implode( '' )|explode( '.' ) $vkey=0}
+                    {foreach array( 0, 1, 2, 3 ) as $vi}
+                        {set $vkey=$vkey|mul( 1000 )}
+                        {if is_set( $vparts[$vi] )}{set $vkey=$vkey|sum( $vparts[$vi]|int )}{/if}
+                    {/foreach}
+                    {if or( $rel_one|not, $vkey|gt( $rel_best ) )}
+                        {set $rel_one=hash( 'version', $rel.tag_name, 'date', $rel.published_at|extract_left( 10 ), 'url', $rel.html_url ) $rel_best=$vkey}
+                    {/if}
+                {/if}
+            {/foreach}
+        {/if}
+    {/if}
+    {if $rel_one}{set $rel_latest=$rel_latest|merge( hash( $item.repo, $rel_one ) ) $rel_key=$rel_key|append( $rel_one.version )}{/if}
+{/foreach}
+{cache-block keys=array( 'download_stats_dashboard_v6', $node.node_id, $rel_key|implode( ',' ), $pks_stamp, $wz_stamp, cond( and( is_set( $view_parameters.figures ), $view_parameters.figures|eq( 'public' ) ), 'public', 'all' ) ) expiry=7200}
+{def $groups=array(
         hash( 'key', 'exp', 'label', 'Exponential 6', 'sub', 'the CMS and its starter', 'kicker', 'The CMS' ),
         hash( 'key', 'platforms', 'label', 'Platforms', 'sub', 'Legacy, Nexus, DXP, 3.2', 'kicker', 'Symfony platform' ),
         hash( 'key', 'starters', 'label', 'Starters', 'sub', 'ready to run', 'kicker', 'Ready to run starter' ),
@@ -81,13 +128,13 @@
         {foreach $rels as $rel}
             {if and( is_set( $rel.tag_name ), $rel.draft|not )}
                 {set $relcount=inc( $relcount )}
-                {if $newest|not}{set $newest=$rel}{/if}
                 {foreach $rel.assets as $asset}
                     {set $assets=inc( $assets ) $assetdl=sum( $assetdl, $asset.download_count )}
                 {/foreach}
             {/if}
         {/foreach}
     {/if}
+    {if is_set( $rel_latest[$item.repo] )}{set $newest=$rel_latest[$item.repo]}{/if}
     {if is_set( $clones.count )}{set $t_clones=sum( $t_clones, $clones.count ) $t_clones_n=inc( $t_clones_n )}{/if}
     {if is_set( $views.count )}{set $t_views=sum( $t_views, $views.count ) $t_views_n=inc( $t_views_n )}{/if}
     {if is_set( $sf.total )}{set $t_sf=sum( $t_sf, $sf.total ) $t_sf_n=inc( $t_sf_n )}{/if}
@@ -102,7 +149,7 @@
      $pks_url=ezini( 'JsonSettings', 'PublicURL', 'exppackagestats.ini' )
      $pks_json_packagist=$pks_url|explode( '%s' )|implode( 'packagist' )
      $pks_json_npm=$pks_url|explode( '%s' )|implode( 'npm' )
-     $wz=fetch( 'exppackagestats', 'wizard' )}
+     $wz=fetch( 'exppackagestats', 'wizard', hash( 'scope', cond( and( is_set( $view_parameters.figures ), $view_parameters.figures|eq( 'public' ) ), 'public', 'all' ) ) )}
 
         <ul class="dl-stats">
             <li><b>{$repos|count}</b> GitHub repositories</li>
@@ -114,7 +161,7 @@
             {def $ix_pill=installer_stats( 30 )}
             <li>{if $ix_pill.error|eq( '' )}<b>{$ix_pill.installs}</b> installs <span class="ds-pill-src"><a href="#installer">Exponential Installer</a>, 30 days</span>{else}Installer figures not available{/if}</li>
             {undef $ix_pill}
-            <li><b>{$wz.totals.installs_f}</b> installations <span class="ds-pill-src"><a href="#setup-wizard">every install path</a>, {$wz.totals.runs_f} runs</span></li>
+            <li><b>{$wz.totals.installs_f}</b> installations <span class="ds-pill-src"><a href="#setup-wizard">every install path</a>, {$wz.totals.runs_f} runs{if and( is_set( $wz.includes_internal ), $wz.includes_internal )}, including 7x internal test runs{/if}</span></li>
         </ul>
         <nav class="dl-jump" aria-label="On this page">
             <a href="#downloads">All downloads</a>
@@ -173,9 +220,9 @@
                             <p class="ds-card-repo">se7enxweb/{$row.item.repo}</p>
                             <div class="dl-badges">
                                 {if $row.newest}
-                                <a class="dl-badge dl-badge-latest" href="{$row.newest.html_url|wash}">Newest release <b>{$row.newest.tag_name|wash}</b></a>
-                                <span class="dl-badge">Released <time datetime="{$row.newest.published_at|extract_left( 10 )|wash}">{$row.newest.published_at|extract_left( 10 )|wash}</time></span>
-                                <span class="dl-badge">{if $row.relcount|ge( 30 )}30 or more{else}{$row.relcount}{/if} releases</span>
+                                <a class="dl-badge dl-badge-latest" href="{$row.newest.url|wash}">Newest release <b>{$row.newest.version|wash}</b></a>
+                                <span class="dl-badge">Released <time datetime="{$row.newest.date|wash}">{$row.newest.date|wash}</time></span>
+                                {if $row.relcount|gt( 0 )}<span class="dl-badge">{if $row.relcount|ge( 30 )}30 or more{else}{$row.relcount}{/if} releases</span>{/if}
                                 {else}
                                 <span class="dl-badge">Releases not available</span>
                                 {/if}
@@ -268,7 +315,7 @@
                                 <tr>
                                     <th scope="row"><a href="#repo-{$row.item.repo}">{$row.item.name|wash}</a></th>
                                     <td>{$group_names[$row.item.group]|wash}</td>
-                                    <td data-ds-value="{if $row.newest}{$row.newest.published_at|wash}{/if}">{if $row.newest}<a href="{$row.newest.html_url|wash}">{$row.newest.tag_name|wash}</a> <span class="ds-date">{$row.newest.published_at|extract_left( 10 )|wash}</span>{else}<span class="ds-na">n/a</span>{/if}</td>
+                                    <td data-ds-value="{if $row.newest}{$row.newest.date|wash}{/if}">{if $row.newest}<a href="{$row.newest.url|wash}">{$row.newest.version|wash}</a> <span class="ds-date">{$row.newest.date|wash}</span>{else}<span class="ds-na">n/a</span>{/if}</td>
                                     {if is_set( $row.clones.count )}<td class="ds-num" data-ds-value="{$row.clones.count}">{$row.clones.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td><td class="ds-num" data-ds-value="{$row.clones.uniques}">{$row.clones.uniques}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td><td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
                                     {if is_set( $row.views.count )}<td class="ds-num" data-ds-value="{$row.views.count}">{$row.views.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
                                     {if is_set( $row.pk.package.github_stars )}<td class="ds-num" data-ds-value="{$row.pk.package.github_stars}">{$row.pk.package.github_stars}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
@@ -442,7 +489,7 @@
             setup wizard in the browser, the wizard with kickstart.ini, the kickstarter on the command line, the Exponential
             Installer, the Basic installer, xne and the CJW multisite installer. New installations and re-installations,
             requirements checks only, each install path and each version, and the upgrades from and to a version.</p>
-        {include uri='design:exppackagestats/wizard.tpl' wizard=$wz json_url='/download/statistics/setup-wizard.json' tz_label='PT'}
+        {include uri='design:exppackagestats/wizard.tpl' wizard=$wz json_url='/download/statistics/setup-wizard.json' tz_label='PT' base_url=$node.url_alias}
         <p class="dl-note">An installation is a run that reached its end; a re-installation is one on a site that was
             installed before. Requirements checks only are runs that never went past the system check. Each run reports twice
             (the wizard from its server and from the browser; the command line and the installers their start and their
@@ -470,11 +517,11 @@
         {include uri='design:exppackagestats/section.tpl' view=$pks_npm json_url=$pks_json_npm limit=50 tz_label='PT' schedule='every 6 hours'}
     </section>
 
-{undef $repos $groups $group_names $rows $clones $views $rels $pk $sf $newest $relcount $assets $assetdl
+{undef $groups $group_names $rows $clones $views $rels $pk $sf $newest $relcount $assets $assetdl
        $t_clones $t_clones_n $t_views $t_views_n $t_sf $t_sf_n $sf_wanted $built
        $pks_packagist $pks_npm $pks_combined $pks_url $pks_json_packagist $pks_json_npm $wz}
 {/cache-block}
-{undef $pks_stamp $wz_stamp}
+{undef $pks_stamp $wz_stamp $repos $rel_latest $rel_one $rel_gh $rel_best $vparts $vkey $rel_key}
 
     <section class="dl-section dl-docs" id="reading" aria-labelledby="ds-read-title">
         <div class="dl-docs-text">
