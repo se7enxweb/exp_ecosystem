@@ -5,7 +5,9 @@
    Data: the template operators of extension/githubstats, which keep each answer on disk for CacheTTL (10 hours)
    and ask again on the first render after that (an answer that failed is not kept, so it is asked again):
      github_stats( repo, 'clones'|'views' )   GitHub traffic API, last 14 days (needs the configured token)
-     github_stats( repo, 'releases' )         GitHub releases, first page (30), newest first
+     github_stats( repo, 'releases' )         GitHub releases, first page (30), newest first: the release count, the
+                                              attached files and, for a repository without a Packagist package, the
+                                              newest release (the first one that is neither a draft nor a pre-release)
      packagist_stats( package )               Packagist package JSON: installs, and GitHub stars/watchers/forks
                                               as Packagist last read them
      sourceforge_stats( project )             SourceForge file downloads since the project was registered
@@ -14,6 +16,11 @@
      fetch( 'exppackagestats', 'combined' )                                      both sources together, with shares
    whose figures a timer fetches every 6 hours and keeps in ezsite_data: the page never asks npm or Packagist. Its
    chart and full lists read /download/statistics/<source>.json (URL wildcard to exppackagestats/json).
+   The newest release of a repository with a Packagist package comes from the release catalog of exppackagestats
+   (1.0.5, the same one the /download release cards read, refreshed every 15 minutes by a timer):
+     fetch( 'exppackagestats', 'latest', hash( 'package', package ) )   the newest release of the newest line
+   so the tabs show the newest version by version number (not the release GitHub lists first) and move with each
+   release. The versions are part of the cache-block key: a new release rebuilds the dashboard, nothing else does.
    A figure an operator did not return is shown as "not available", never as 0. Repositories without a Packagist
    package or a SourceForge project do not call those operators at all.
    Styles: stylesheets/download.css (dl-*), stylesheets/download-statistics.css (ds-*) and the extension's
@@ -35,7 +42,6 @@
 
 {def $pks_stamp=fetch( 'exppackagestats', 'stamp' )
      $wz_stamp=fetch( 'exppackagestats', 'wizard_stamp' )}
-{cache-block keys=array( 'download_stats_dashboard_v5', $node.node_id, $pks_stamp, $wz_stamp, cond( and( is_set( $view_parameters.figures ), $view_parameters.figures|eq( 'public' ) ), 'public', 'all' ) ) expiry=7200}
 {def $repos=array(
         hash( 'repo', 'exponential', 'name', 'Exponential 6', 'group', 'exp', 'package', 'se7enxweb/exponential', 'sf', 'exponentialcms', 'site', 'exponential.earth' ),
         hash( 'repo', 'exponential-starter', 'name', 'Exponential Starter', 'group', 'exp', 'package', '', 'sf', 'exponential-starter', 'site', 'exponential.earth' ),
@@ -50,8 +56,18 @@
         hash( 'repo', 'exponential-platform-dxp-starter', 'name', 'Platform DXP Starter', 'group', 'starters', 'package', '', 'sf', 'exponential-dxp-starter', 'site', 'platform.exponential.earth' ),
         hash( 'repo', 'cjw-exponential-platform-nexus-starter', 'name', 'CJW Platform Nexus Starter', 'group', 'starters', 'package', '', 'sf', '', 'site', 'platform.exponential.earth' ),
         hash( 'repo', 'exponentialbasic', 'name', 'Exponential Basic', 'group', 'basic', 'package', 'se7enxweb/exponentialbasic', 'sf', 'exponentialbasic', 'site', 'basic.exponential.earth' )
-     )
-     $groups=array(
+     )}
+{* the newest release of every packaged repository, from the release catalog (exppackagestats); the versions are
+   part of the cache-block key, so a new release rebuilds the dashboard by itself *}
+{def $rel_latest=hash()
+     $rel_one=false()
+     $rel_key=array()}
+{foreach $repos as $item}{if $item.package|ne( '' )}
+    {set $rel_one=fetch( 'exppackagestats', 'latest', hash( 'package', $item.package ) )}
+    {if $rel_one}{set $rel_latest=$rel_latest|merge( hash( $item.package, $rel_one ) ) $rel_key=$rel_key|append( $rel_one.version )}{/if}
+{/if}{/foreach}
+{cache-block keys=array( 'download_stats_dashboard_v6', $node.node_id, $rel_key|implode( ',' ), $pks_stamp, $wz_stamp, cond( and( is_set( $view_parameters.figures ), $view_parameters.figures|eq( 'public' ) ), 'public', 'all' ) ) expiry=7200}
+{def $groups=array(
         hash( 'key', 'exp', 'label', 'Exponential 6', 'sub', 'the CMS and its starter', 'kicker', 'The CMS' ),
         hash( 'key', 'platforms', 'label', 'Platforms', 'sub', 'Legacy, Nexus, DXP, 3.2', 'kicker', 'Symfony platform' ),
         hash( 'key', 'starters', 'label', 'Starters', 'sub', 'ready to run', 'kicker', 'Ready to run starter' ),
@@ -81,12 +97,17 @@
         {foreach $rels as $rel}
             {if and( is_set( $rel.tag_name ), $rel.draft|not )}
                 {set $relcount=inc( $relcount )}
-                {if $newest|not}{set $newest=$rel}{/if}
+                {if and( $newest|not, $rel.prerelease|not )}{set $newest=hash( 'version', $rel.tag_name, 'date', $rel.published_at|extract_left( 10 ), 'url', $rel.html_url )}{/if}
                 {foreach $rel.assets as $asset}
                     {set $assets=inc( $assets ) $assetdl=sum( $assetdl, $asset.download_count )}
                 {/foreach}
             {/if}
         {/foreach}
+    {/if}
+    {if is_set( $rel_latest[$item.package] )}
+        {set $newest=hash( 'version', $rel_latest[$item.package].version,
+                           'date', $rel_latest[$item.package].time|datetime( 'custom', '%Y-%m-%d' ),
+                           'url', cond( $rel_latest[$item.package].release_url|ne( '' ), $rel_latest[$item.package].release_url, $rel_latest[$item.package].packagist_url ) )}
     {/if}
     {if is_set( $clones.count )}{set $t_clones=sum( $t_clones, $clones.count ) $t_clones_n=inc( $t_clones_n )}{/if}
     {if is_set( $views.count )}{set $t_views=sum( $t_views, $views.count ) $t_views_n=inc( $t_views_n )}{/if}
@@ -173,9 +194,9 @@
                             <p class="ds-card-repo">se7enxweb/{$row.item.repo}</p>
                             <div class="dl-badges">
                                 {if $row.newest}
-                                <a class="dl-badge dl-badge-latest" href="{$row.newest.html_url|wash}">Newest release <b>{$row.newest.tag_name|wash}</b></a>
-                                <span class="dl-badge">Released <time datetime="{$row.newest.published_at|extract_left( 10 )|wash}">{$row.newest.published_at|extract_left( 10 )|wash}</time></span>
-                                <span class="dl-badge">{if $row.relcount|ge( 30 )}30 or more{else}{$row.relcount}{/if} releases</span>
+                                <a class="dl-badge dl-badge-latest" href="{$row.newest.url|wash}">Newest release <b>{$row.newest.version|wash}</b></a>
+                                <span class="dl-badge">Released <time datetime="{$row.newest.date|wash}">{$row.newest.date|wash}</time></span>
+                                {if $row.relcount|gt( 0 )}<span class="dl-badge">{if $row.relcount|ge( 30 )}30 or more{else}{$row.relcount}{/if} releases</span>{/if}
                                 {else}
                                 <span class="dl-badge">Releases not available</span>
                                 {/if}
@@ -268,7 +289,7 @@
                                 <tr>
                                     <th scope="row"><a href="#repo-{$row.item.repo}">{$row.item.name|wash}</a></th>
                                     <td>{$group_names[$row.item.group]|wash}</td>
-                                    <td data-ds-value="{if $row.newest}{$row.newest.published_at|wash}{/if}">{if $row.newest}<a href="{$row.newest.html_url|wash}">{$row.newest.tag_name|wash}</a> <span class="ds-date">{$row.newest.published_at|extract_left( 10 )|wash}</span>{else}<span class="ds-na">n/a</span>{/if}</td>
+                                    <td data-ds-value="{if $row.newest}{$row.newest.date|wash}{/if}">{if $row.newest}<a href="{$row.newest.url|wash}">{$row.newest.version|wash}</a> <span class="ds-date">{$row.newest.date|wash}</span>{else}<span class="ds-na">n/a</span>{/if}</td>
                                     {if is_set( $row.clones.count )}<td class="ds-num" data-ds-value="{$row.clones.count}">{$row.clones.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td><td class="ds-num" data-ds-value="{$row.clones.uniques}">{$row.clones.uniques}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td><td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
                                     {if is_set( $row.views.count )}<td class="ds-num" data-ds-value="{$row.views.count}">{$row.views.count|l10n( 'number' )|explode( '.' )|extract( 0, 1 )|implode( '' )}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
                                     {if is_set( $row.pk.package.github_stars )}<td class="ds-num" data-ds-value="{$row.pk.package.github_stars}">{$row.pk.package.github_stars}</td>{else}<td class="ds-num" data-ds-value="-1"><span class="ds-na">n/a</span></td>{/if}
