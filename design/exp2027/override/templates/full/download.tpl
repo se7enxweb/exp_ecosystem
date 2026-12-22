@@ -1,7 +1,7 @@
 {* Full view of the Download page (folder node 974, override.ini of the exp siteaccess, [full_download_page]).
    A browser-window product switcher (radio inputs, no JavaScript needed), one panel per product with its latest
    release, requirements, downloads and install command, then a requirements matrix, past releases and the child pages.
-   Sources of the facts (checked 2026-11-11): the latest GitHub release of each repository, Packagist, the installation
+   Sources of the facts (checked 2026-11-11; release numbers checked 2026-12-22): the latest GitHub release of each repository, Packagist, the installation
    book (doc/eng-us/install/02-requirements.md, 03-getting-the-code.md, 07-console-install.md) and the platforms'
    own READMEs and install guides. javascript/download.js refreshes the release tags, dates, archive links and pinned
    versions from javascript/github-activity.json (hourly snapshot) when the snapshot has a newer release of the same
@@ -43,7 +43,7 @@
             <div class="dl-chrome">
                 <span class="sc-dots" aria-hidden="true"><span></span><span></span><span></span></span>
                 <span class="dl-address"><span class="dl-lock" aria-hidden="true"></span>github.com/se7enxweb</span>
-                <span class="dl-live" id="dl-live">Checked 2026-11-11</span>
+                <span class="dl-live" id="dl-live">Checked 2026-12-22</span>
             </div>
 
             <input type="radio" name="dl-tab" id="dl-tab-exp" class="dl-radio" checked>
@@ -54,10 +54,10 @@
 
             <div class="dl-tabs">
                 <label for="dl-tab-exp" class="dl-tab dl-tab-exp"><span class="dl-tab-star-name"><svg class="dl-star-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>Exponential 6</span><small>Recommended &middot; v6.0.14 / 6.0.15</small></label>
-                <label for="dl-tab-nexus" class="dl-tab dl-tab-nexus">Platform Nexus<small>1.3.0.11 &middot; DXP 5</small></label>
-                <label for="dl-tab-legacy" class="dl-tab dl-tab-legacy">Platform Legacy<small data-dl-repo="exponential-platform-legacy" data-dl-part="tag">v5.0.3.8</small></label>
-                <label for="dl-tab-dxp" class="dl-tab dl-tab-dxp">Platform DXP<small>v2.0.0.5</small></label>
-                <label for="dl-tab-basic" class="dl-tab dl-tab-basic">Exponential Basic<small data-dl-repo="exponentialbasic" data-dl-part="tag">v2.4.0.5</small></label>
+                <label for="dl-tab-nexus" class="dl-tab dl-tab-nexus">Platform Nexus<small>1.3.0.16 &middot; DXP 5</small></label>
+                <label for="dl-tab-legacy" class="dl-tab dl-tab-legacy">Platform Legacy<small data-dl-repo="exponential-platform-legacy" data-dl-part="tag">v5.0.3.12</small></label>
+                <label for="dl-tab-dxp" class="dl-tab dl-tab-dxp">Platform DXP<small>v2.0.0.10</small></label>
+                <label for="dl-tab-basic" class="dl-tab dl-tab-basic">Exponential Basic<small data-dl-repo="exponentialbasic" data-dl-part="tag">v2.4.0.11</small></label>
             </div>
 
             <div class="dl-panels">
@@ -126,28 +126,30 @@ php bin/php/console exp:webserver start --reconfigure --engine=php --port=8087</
                         <p class="dl-kicker">The media site on the DXP, with Exponential Platform Layouts and SQLite</p>
                         <h3 class="dl-name" id="dl-nexus-title">Exponential Platform Nexus</h3>
                         <div class="dl-badges">
-                            <a class="dl-badge dl-badge-latest" href="https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/1.3.0.11">Latest release <b>1.3.0.11</b></a>
-                            <span class="dl-badge">Released <time datetime="2026-10-25">2026-10-25</time></span>
-                            <span class="dl-badge dl-badge-next">Also v1.2.0.5, v1.1.0.14</span>
+                            <a class="dl-badge dl-badge-latest" href="https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/1.3.0.16">Latest release <b>1.3.0.16</b></a>
+                            <span class="dl-badge">Released <time datetime="2026-12-20">2026-12-20</time></span>
+                            <span class="dl-badge dl-badge-next">Also v6.0.0.1, v2.5.0.14, v1.2.0.11, v1.1.0.17, 1.0.0.18</span>
                         </div>
                         <p class="dl-text">Nexus v5: the media site, tags and the Exponential Platform Layouts 2 page builder on Exponential
                             Platform DXP 5 (Symfony 7.4 LTS, PHP 8.4 and 8.5), with SQLite as the zero-configuration default
-                            database and the 7x fixes for current PHP. Nexus is versioned by 7x in four lines; the newest,
-                            <strong>1.3.0.x</strong>, is the one to start with.</p>
+                            database and the 7x fixes for current PHP. Nexus is versioned by 7x in several lines; this tab installs
+                            <strong>1.3.0.x</strong>, and Nexus 6 (6.0.0.x) is the newest.</p>
                         <ul class="dl-lines">
-                            <li><b>1.3.0.x</b> <span>1.3.0.11</span> Nexus v5 on DXP 5 OSS: Symfony 7.4 LTS, PHP 8.4+, Layouts 2, SQLite by default. The current line.</li>
-                            <li><b>1.2.0.x</b> <span>v1.2.0.5</span> Nexus on Platform v4 (DXP 4.6 OSS): Symfony 5.4 LTS, PHP 8.2+.</li>
-                            <li><b>1.1.0.x</b> <span>v1.1.0.14</span> Nexus on Platform v3 (3.3 OSS) with the legacy kernel: Symfony 5.4 LTS, PHP 8.0+.</li>
-                            <li><b>1.0.0.x</b> <span>1.0.0.11</span> The first Nexus: Platform Legacy, Symfony 3.4 and Layouts 1.</li>
+                            <li><b>6.0.0.x</b> <span>v6.0.0.1</span> Nexus 6 on Exponential Platform DXP v3.0: Symfony 8 through 7x Synergy 8, PHP 8.4+, both kernels on one database. The newest line.</li>
+                            <li><b>1.3.0.x</b> <span>1.3.0.16</span> Nexus v5 on DXP 5 OSS: Symfony 7.4 LTS, PHP 8.4+, Layouts 2, SQLite by default.</li>
+                            <li><b>1.2.0.x</b> <span>v1.2.0.11</span> Nexus on Platform v4 (DXP 4.6 OSS): Symfony 5.4 LTS, PHP 8.2+.</li>
+                            <li><b>1.1.0.x</b> <span>v1.1.0.17</span> Nexus on Platform v3 (3.3 OSS) with the legacy kernel: Symfony 5.4 LTS, PHP 8.0+.</li>
+                            <li><b>2.5.0.x</b> <span>v2.5.0.14</span> The Platform 2.5 generation on the master branch: Symfony 3.4, PHP 8.0+.</li>
+                            <li><b>1.0.0.x</b> <span>1.0.0.18</span> The first Nexus: Platform Legacy, Symfony 3.4 and Layouts 1.</li>
                         </ul>
                         <dl class="dl-facts">
-                            <div><dt>PHP</dt><dd>1.3.0.x: 8.4 or later (8.5 tested); 1.2.0.x: 8.2+; 1.1.0.x: 8.0+</dd></div>
+                            <div><dt>PHP</dt><dd>6.0.0.x and 1.3.0.x: 8.4 or later (8.5 tested); 1.2.0.x: 8.2+; 1.1.0.x, 2.5.0.x and 1.0.0.x: 8.0+</dd></div>
                             <div><dt>Databases</dt><dd>SQLite 3.35+ (default), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+</dd></div>
                             <div><dt>Also needs</dt><dd>Composer 2, Node.js for the theme build</dd></div>
                         </dl>
                         <div class="dl-buttons">
-                            <a class="dl-btn dl-btn-primary" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/1.3.0.11.zip">Download 1.3.0.11 zip</a>
-                            <a class="dl-btn" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/1.3.0.11.tar.gz">tar.gz</a>
+                            <a class="dl-btn dl-btn-primary" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/1.3.0.16.zip">Download 1.3.0.16 zip</a>
+                            <a class="dl-btn" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/1.3.0.16.tar.gz">tar.gz</a>
                             <a class="dl-btn" href="https://sourceforge.net/projects/exponential-platform-nexus/files/latest/download">SourceForge</a>
                             <a class="dl-btn" href="https://packagist.org/packages/se7enxweb/exponential-platform-nexus">Packagist</a>
                         </div>
@@ -156,15 +158,15 @@ php bin/php/console exp:webserver start --reconfigure --engine=php --port=8087</
                         <p class="dl-cmd-title">Install the 1.3.0.x line (DXP 5, PHP 8.4+)</p>
                         <div class="sc-code">
                             <button type="button" class="sc-copy" data-copy="#dl-cmd-nexus" aria-label="Copy the Nexus 1.3.0.x install command">Copy</button>
-<pre id="dl-cmd-nexus"><code>composer create-project se7enxweb/exponential-platform-nexus:1.3.0.11 nexus</code></pre>
+<pre id="dl-cmd-nexus"><code>composer create-project se7enxweb/exponential-platform-nexus:1.3.0.16 nexus</code></pre>
                         </div>
                         <p class="dl-cmd-title">Or an earlier line</p>
                         <div class="sc-code">
                             <button type="button" class="sc-copy" data-copy="#dl-cmd-nexus-older" aria-label="Copy the Nexus 1.2.0.x and 1.1.0.x install commands">Copy</button>
 <pre id="dl-cmd-nexus-older"><code># 1.2.0.x: Platform v4, PHP 8.2+
-composer create-project se7enxweb/exponential-platform-nexus:v1.2.0.5 nexus
+composer create-project se7enxweb/exponential-platform-nexus:v1.2.0.11 nexus
 # 1.1.0.x: Platform v3 with the legacy kernel, PHP 8.0+
-composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</code></pre>
+composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.17 nexus</code></pre>
                         </div>
                         <p class="dl-note">Always name a version: without one, Composer installs the upstream Media Site 3.1.6 that Packagist lists under the same name.</p>
                         <ul class="dl-links">
@@ -183,21 +185,21 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                         <p class="dl-kicker">Symfony 7.4 platform with the full legacy kernel</p>
                         <h3 class="dl-name" id="dl-legacy-title">Exponential Platform Legacy</h3>
                         <div class="dl-badges">
-                            <a class="dl-badge dl-badge-latest" data-dl-repo="exponential-platform-legacy" data-dl-part="release" href="https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v5.0.3.8">Latest release <b data-dl-repo="exponential-platform-legacy" data-dl-part="tag">v5.0.3.8</b></a>
-                            <span class="dl-badge">Released <time data-dl-repo="exponential-platform-legacy" data-dl-part="date" datetime="2026-11-04">2026-11-04</time></span>
-                            <span class="dl-badge dl-badge-next">Also 4.6.23.10, 3.3.44.15, 2.5.0.10</span>
+                            <a class="dl-badge dl-badge-latest" data-dl-repo="exponential-platform-legacy" data-dl-part="release" href="https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v5.0.3.12">Latest release <b data-dl-repo="exponential-platform-legacy" data-dl-part="tag">v5.0.3.12</b></a>
+                            <span class="dl-badge">Released <time data-dl-repo="exponential-platform-legacy" data-dl-part="date" datetime="2026-12-20">2026-12-20</time></span>
+                            <span class="dl-badge dl-badge-next">Also 6.0.0.0, 4.6.23.16, 3.3.44.22, 2.5.0.15</span>
                         </div>
                         <p class="dl-text">Platform v5 on Symfony 7.4 LTS with the Legacy Bridge switched on: the legacy kernel, its
-                            administration and siteaccesses run inside one Symfony application. The older lines (4.6, 3.3, 2.5)
-                            stay available for existing sites.</p>
+                            administration and siteaccesses run inside one Symfony application. Legacy 6 (6.0.0.x, PHP 8.4+, on Exponential Platform DXP v3.0)
+                            is the newest line; the older lines (4.6, 3.3, 2.5) stay available for existing sites.</p>
                         <dl class="dl-facts">
                             <div><dt>PHP</dt><dd>8.3 or later (8.3 or 8.5 recommended); Exponential Platform Layouts 2 needs 8.4</dd></div>
                             <div><dt>Databases</dt><dd>MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+ (development and testing)</dd></div>
                             <div><dt>Also needs</dt><dd>Composer 2, Apache 2.4 or nginx 1.18+, Node.js and Yarn</dd></div>
                         </dl>
                         <div class="dl-buttons">
-                            <a class="dl-btn dl-btn-primary" data-dl-repo="exponential-platform-legacy" data-dl-part="zip" href="https://github.com/se7enxweb/exponential-platform-legacy/archive/refs/tags/v5.0.3.8.zip">Download zip</a>
-                            <a class="dl-btn" data-dl-repo="exponential-platform-legacy" data-dl-part="tgz" href="https://github.com/se7enxweb/exponential-platform-legacy/archive/refs/tags/v5.0.3.8.tar.gz">tar.gz</a>
+                            <a class="dl-btn dl-btn-primary" data-dl-repo="exponential-platform-legacy" data-dl-part="zip" href="https://github.com/se7enxweb/exponential-platform-legacy/archive/refs/tags/v5.0.3.12.zip">Download zip</a>
+                            <a class="dl-btn" data-dl-repo="exponential-platform-legacy" data-dl-part="tgz" href="https://github.com/se7enxweb/exponential-platform-legacy/archive/refs/tags/v5.0.3.12.tar.gz">tar.gz</a>
                             <a class="dl-btn" href="https://packagist.org/packages/se7enxweb/exponential-platform-legacy">Packagist</a>
                         </div>
                     </div>
@@ -205,9 +207,9 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                         <p class="dl-cmd-title">Install with Composer</p>
                         <div class="sc-code">
                             <button type="button" class="sc-copy" data-copy="#dl-cmd-legacy" aria-label="Copy the Platform Legacy install command">Copy</button>
-<pre id="dl-cmd-legacy"><code>composer create-project se7enxweb/exponential-platform-legacy:~<span data-dl-repo="exponential-platform-legacy" data-dl-part="ver">5.0.3.8</span> exponential_website</code></pre>
+<pre id="dl-cmd-legacy"><code>composer create-project se7enxweb/exponential-platform-legacy:~<span data-dl-repo="exponential-platform-legacy" data-dl-part="ver">5.0.3.12</span> exponential_website</code></pre>
                         </div>
-                        <p class="dl-note">Always give the version constraint: the package holds four release lines.</p>
+                        <p class="dl-note">Always give the version constraint: the package holds several release lines.</p>
                         <ul class="dl-links">
                             <li><a href="https://github.com/se7enxweb/exponential-platform-legacy/blob/5.x/INSTALL.md">Installation guide</a></li>
                             <li><a href="https://github.com/se7enxweb/exponential-platform-legacy/releases">All releases</a></li>
@@ -223,9 +225,9 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                         <p class="dl-kicker">The new-stack digital experience platform</p>
                         <h3 class="dl-name" id="dl-dxp-title">Exponential Platform DXP</h3>
                         <div class="dl-badges">
-                            <a class="dl-badge dl-badge-latest" href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/releases/tag/v2.0.0.5">Latest release <b>v2.0.0.5</b></a>
-                            <span class="dl-badge">Released <time datetime="2026-11-04">2026-11-04</time></span>
-                            <span class="dl-badge dl-badge-next">Project skeleton</span>
+                            <a class="dl-badge dl-badge-latest" href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/releases/tag/v2.0.0.10">Latest release <b>v2.0.0.10</b></a>
+                            <span class="dl-badge">Released <time datetime="2026-12-20">2026-12-20</time></span>
+                            <span class="dl-badge dl-badge-next">Project skeleton &middot; also v3.0.0.1 (DXP v3.0)</span>
                         </div>
                         <p class="dl-text">The ready-to-deploy project template for Exponential Platform DXP v5: a single-kernel
                             Symfony 7.4 LTS application on PHP 8.3 and later.</p>
@@ -235,8 +237,8 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                             <div><dt>Also needs</dt><dd>Composer 2, Apache 2.4 or nginx 1.18+, Node.js 20 LTS and Yarn</dd></div>
                         </dl>
                         <div class="dl-buttons">
-                            <a class="dl-btn dl-btn-primary" href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/archive/refs/tags/v2.0.0.5.zip">Download zip</a>
-                            <a class="dl-btn" href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/archive/refs/tags/v2.0.0.5.tar.gz">tar.gz</a>
+                            <a class="dl-btn dl-btn-primary" href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/archive/refs/tags/v2.0.0.10.zip">Download zip</a>
+                            <a class="dl-btn" href="https://github.com/se7enxweb/exponential-platform-dxp-skeleton/archive/refs/tags/v2.0.0.10.tar.gz">tar.gz</a>
                             <a class="dl-btn" href="https://packagist.org/packages/se7enxweb/exponential-platform-dxp-skeleton">Packagist</a>
                         </div>
                     </div>
@@ -244,7 +246,7 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                         <p class="dl-cmd-title">Install with Composer</p>
                         <div class="sc-code">
                             <button type="button" class="sc-copy" data-copy="#dl-cmd-dxp" aria-label="Copy the Platform DXP install command">Copy</button>
-<pre id="dl-cmd-dxp"><code>composer create-project se7enxweb/exponential-platform-dxp-skeleton exponential_website</code></pre>
+<pre id="dl-cmd-dxp"><code>composer create-project se7enxweb/exponential-platform-dxp-skeleton:~2.0.0.10 exponential_website</code></pre>
                         </div>
                         <p class="dl-note">Then configure <code>.env.local</code> and import the database as the installation guide describes.</p>
                         <ul class="dl-links">
@@ -262,8 +264,8 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                         <p class="dl-kicker">The classic 2.x CMS, modernized for PHP 8</p>
                         <h3 class="dl-name" id="dl-basic-title">Exponential Basic</h3>
                         <div class="dl-badges">
-                            <a class="dl-badge dl-badge-latest" data-dl-repo="exponentialbasic" data-dl-part="release" href="https://github.com/se7enxweb/exponentialbasic/releases/tag/v2.4.0.5">Latest release <b data-dl-repo="exponentialbasic" data-dl-part="tag">v2.4.0.5</b></a>
-                            <span class="dl-badge">Released <time data-dl-repo="exponentialbasic" data-dl-part="date" datetime="2026-10-24">2026-10-24</time></span>
+                            <a class="dl-badge dl-badge-latest" data-dl-repo="exponentialbasic" data-dl-part="release" href="https://github.com/se7enxweb/exponentialbasic/releases/tag/v2.4.0.11">Latest release <b data-dl-repo="exponentialbasic" data-dl-part="tag">v2.4.0.11</b></a>
+                            <span class="dl-badge">Released <time data-dl-repo="exponentialbasic" data-dl-part="date" datetime="2026-12-16">2026-12-16</time></span>
                         </div>
                         <p class="dl-text">A small, simple content management system that keeps the design of the classic 2.x line,
                             brought up to date with PHP 8: a personal home page or a small site, standalone.</p>
@@ -273,8 +275,8 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                             <div><dt>License</dt><dd>GNU GPL v2</dd></div>
                         </dl>
                         <div class="dl-buttons">
-                            <a class="dl-btn dl-btn-primary" data-dl-repo="exponentialbasic" data-dl-part="zip" href="https://github.com/se7enxweb/exponentialbasic/archive/refs/tags/v2.4.0.5.zip">Download zip</a>
-                            <a class="dl-btn" data-dl-repo="exponentialbasic" data-dl-part="tgz" href="https://github.com/se7enxweb/exponentialbasic/archive/refs/tags/v2.4.0.5.tar.gz">tar.gz</a>
+                            <a class="dl-btn dl-btn-primary" data-dl-repo="exponentialbasic" data-dl-part="zip" href="https://github.com/se7enxweb/exponentialbasic/archive/refs/tags/v2.4.0.11.zip">Download zip</a>
+                            <a class="dl-btn" data-dl-repo="exponentialbasic" data-dl-part="tgz" href="https://github.com/se7enxweb/exponentialbasic/archive/refs/tags/v2.4.0.11.tar.gz">tar.gz</a>
                             <a class="dl-btn" href="https://sourceforge.net/projects/exponentialbasic/files/latest/download">SourceForge</a>
                             <a class="dl-btn" href="https://packagist.org/packages/se7enxweb/exponentialbasic">Packagist</a>
                         </div>
@@ -350,12 +352,12 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.14 nexus</co
                 <tbody>
                     <tr><th scope="row">Exponential 6</th><td>6.0.15 (main)</td><td>8.0 to 8.6 (8.6 out of the box); 7.4 usable without support</td><td>Exponential kernel</td><td>SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL</td></tr>
                     <tr><th scope="row">Exponential 6</th><td>v6.0.14</td><td>8.1 or later</td><td>Exponential kernel</td><td>as above</td></tr>
-                    <tr><th scope="row">Platform Nexus</th><td>1.3.0.11 (1.3.0.x)</td><td>8.4 or later</td><td>DXP 5 OSS, Symfony 7.4 LTS, Exponential Platform Layouts 2</td><td>SQLite 3.35+ (default), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+</td></tr>
-                    <tr><th scope="row">Platform Nexus</th><td>v1.2.0.5 (1.2.0.x)</td><td>8.2 or later</td><td>Platform v4 (DXP 4.6 OSS), Symfony 5.4 LTS</td><td>as above</td></tr>
-                    <tr><th scope="row">Platform Nexus</th><td>v1.1.0.14 (1.1.0.x)</td><td>8.0 or later</td><td>Platform v3 with the legacy kernel, Symfony 5.4 LTS</td><td>as above</td></tr>
-                    <tr><th scope="row">Platform Legacy</th><td>v5.0.3.8</td><td>8.3 or later</td><td>Symfony 7.4 LTS with the Legacy Bridge</td><td>MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+</td></tr>
-                    <tr><th scope="row">Platform DXP</th><td>v2.0.0.5</td><td>8.3 or later</td><td>Symfony 7.4 LTS</td><td>MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+</td></tr>
-                    <tr><th scope="row">Exponential Basic</th><td>v2.4.0.5</td><td>8.2 or later</td><td>Exponential Basic kernel</td><td>MySQL, SQLite</td></tr>
+                    <tr><th scope="row">Platform Nexus</th><td>1.3.0.16 (1.3.0.x)</td><td>8.4 or later</td><td>DXP 5 OSS, Symfony 7.4 LTS, Exponential Platform Layouts 2</td><td>SQLite 3.35+ (default), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+</td></tr>
+                    <tr><th scope="row">Platform Nexus</th><td>v1.2.0.11 (1.2.0.x)</td><td>8.2 or later</td><td>Platform v4 (DXP 4.6 OSS), Symfony 5.4 LTS</td><td>as above</td></tr>
+                    <tr><th scope="row">Platform Nexus</th><td>v1.1.0.17 (1.1.0.x)</td><td>8.0 or later</td><td>Platform v3 with the legacy kernel, Symfony 5.4 LTS</td><td>as above</td></tr>
+                    <tr><th scope="row">Platform Legacy</th><td>v5.0.3.12</td><td>8.3 or later</td><td>Symfony 7.4 LTS with the Legacy Bridge</td><td>MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+</td></tr>
+                    <tr><th scope="row">Platform DXP</th><td>v2.0.0.10</td><td>8.3 or later</td><td>Symfony 7.4 LTS</td><td>MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+</td></tr>
+                    <tr><th scope="row">Exponential Basic</th><td>v2.4.0.11</td><td>8.2 or later</td><td>Exponential Basic kernel</td><td>MySQL, SQLite</td></tr>
                 </tbody>
             </table>
         </div>
