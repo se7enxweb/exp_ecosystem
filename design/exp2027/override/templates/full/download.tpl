@@ -49,6 +49,33 @@
 {def $dl_bas=first_set( $dl_r_bas.version, 'v2.4.0.11' )}
 {def $dl_bas_date=first_set( $dl_r_bas.time, 1797417919 )|datetime( 'custom', '%Y-%m-%d' )}
 {undef $dl_r_bas}
+{* The Nexus 1.x.0.x lines are not in the release catalog (Packagist files them under the upstream Media Site 1.x
+   versions). They come from the GitHub releases of the repository (github_stats, first page, renewed by the cronjob
+   part ezerefreshdownloadstatistics): the highest version of each three-part line that is neither a draft nor a
+   pre-release. The values typed here are the floor, kept when the line is not on that page. *}
+{def $dl_nx1=hash( 'n130', hash( 'version', '1.3.0.16', 'date', '2026-12-20', 'key', 1003000016 ),
+                   'n120', hash( 'version', 'v1.2.0.11', 'date', '2026-12-20', 'key', 1002000011 ),
+                   'n110', hash( 'version', 'v1.1.0.17', 'date', '2026-12-21', 'key', 1001000017 ),
+                   'n100', hash( 'version', '1.0.0.18', 'date', '2026-12-21', 'key', 1000000018 ) )
+     $dl_gh=github_stats( 'se7enxweb/exponential-platform-nexus', 'releases' )
+     $dl_vp=array()
+     $dl_vk=0
+     $dl_lk=''}
+{if and( is_array( $dl_gh ), is_set( $dl_gh.error )|not )}
+    {foreach $dl_gh as $dl_gr}
+        {if and( is_set( $dl_gr.tag_name ), $dl_gr.draft|not, $dl_gr.prerelease|not )}
+            {set $dl_vp=$dl_gr.tag_name|explode( 'v' )|implode( '' )|explode( '.' )}
+            {if $dl_vp|count|eq( 4 )}
+                {set $dl_lk=concat( 'n', $dl_vp[0], $dl_vp[1], $dl_vp[2] )
+                     $dl_vk=$dl_vp[0]|int|mul( 1000 )|sum( $dl_vp[1]|int )|mul( 1000 )|sum( $dl_vp[2]|int )|mul( 1000 )|sum( $dl_vp[3]|int )}
+                {if and( is_set( $dl_nx1[$dl_lk] ), $dl_vk|gt( $dl_nx1[$dl_lk].key ) )}
+                    {set $dl_nx1=$dl_nx1|merge( hash( $dl_lk, hash( 'version', $dl_gr.tag_name, 'date', $dl_gr.published_at|extract_left( 10 ), 'key', $dl_vk ) ) )}
+                {/if}
+            {/if}
+        {/if}
+    {/foreach}
+{/if}
+{undef $dl_gh $dl_vp $dl_vk $dl_lk}
 <article class="dl-page">
     <header class="dl-head">
         <p class="sc-eyebrow">Free and open source software</p>
@@ -94,7 +121,7 @@
 
             <div class="dl-tabs">
                 <label for="dl-tab-exp" class="dl-tab dl-tab-exp"><span class="dl-tab-star-name"><svg class="dl-star-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>Exponential 6</span><small>Recommended &middot; {$dl_exp|wash} / 6.0.15</small></label>
-                <label for="dl-tab-nexus" class="dl-tab dl-tab-nexus">Platform Nexus<small>1.3.0.16 &middot; DXP 5</small></label>
+                <label for="dl-tab-nexus" class="dl-tab dl-tab-nexus">Platform Nexus<small>{$dl_nx1.n130.version|wash} &middot; DXP 5</small></label>
                 <label for="dl-tab-legacy" class="dl-tab dl-tab-legacy">Platform Legacy<small data-dl-repo="exponential-platform-legacy" data-dl-part="tag">{$dl_lg5|wash}</small></label>
                 <label for="dl-tab-dxp" class="dl-tab dl-tab-dxp">Platform DXP<small>{$dl_sk2|wash}</small></label>
                 <label for="dl-tab-basic" class="dl-tab dl-tab-basic">Exponential Basic<small data-dl-repo="exponentialbasic" data-dl-part="tag">{$dl_bas|wash}</small></label>
@@ -166,9 +193,9 @@ php bin/php/console exp:webserver start --reconfigure --engine=php --port=8087</
                         <p class="dl-kicker">The media site on the DXP, with Exponential Platform Layouts and SQLite</p>
                         <h3 class="dl-name" id="dl-nexus-title">Exponential Platform Nexus</h3>
                         <div class="dl-badges">
-                            <a class="dl-badge dl-badge-latest" href="https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/1.3.0.16">Latest release <b>1.3.0.16</b></a>
-                            <span class="dl-badge">Released <time datetime="2026-12-20">2026-12-20</time></span>
-                            <span class="dl-badge dl-badge-next">Also {$dl_nx6|wash}, {$dl_nx25|wash}, v1.2.0.11, v1.1.0.17, 1.0.0.18</span>
+                            <a class="dl-badge dl-badge-latest" href="https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/{$dl_nx1.n130.version|wash}">Latest release <b>{$dl_nx1.n130.version|wash}</b></a>
+                            <span class="dl-badge">Released <time datetime="{$dl_nx1.n130.date|wash}">{$dl_nx1.n130.date|wash}</time></span>
+                            <span class="dl-badge dl-badge-next">Also {$dl_nx6|wash}, {$dl_nx25|wash}, {$dl_nx1.n120.version|wash}, {$dl_nx1.n110.version|wash}, {$dl_nx1.n100.version|wash}</span>
                         </div>
                         <p class="dl-text">Nexus v5: the media site, tags and the Exponential Platform Layouts 2 page builder on Exponential
                             Platform DXP 5 (Symfony 7.4 LTS, PHP 8.4 and 8.5), with SQLite as the zero-configuration default
@@ -176,11 +203,11 @@ php bin/php/console exp:webserver start --reconfigure --engine=php --port=8087</
                             <strong>1.3.0.x</strong>, and Nexus 6 (6.0.0.x) is the newest.</p>
                         <ul class="dl-lines">
                             <li><b>6.0.0.x</b> <span>{$dl_nx6|wash}</span> Nexus 6 on Exponential Platform DXP v3.0: Symfony 8 through 7x Synergy 8, PHP 8.4+, both kernels on one database. The newest line.</li>
-                            <li><b>1.3.0.x</b> <span>1.3.0.16</span> Nexus v5 on DXP 5 OSS: Symfony 7.4 LTS, PHP 8.4+, Layouts 2, SQLite by default.</li>
-                            <li><b>1.2.0.x</b> <span>v1.2.0.11</span> Nexus on Platform v4 (DXP 4.6 OSS): Symfony 5.4 LTS, PHP 8.2+.</li>
-                            <li><b>1.1.0.x</b> <span>v1.1.0.17</span> Nexus on Platform v3 (3.3 OSS) with the legacy kernel: Symfony 5.4 LTS, PHP 8.0+.</li>
+                            <li><b>1.3.0.x</b> <span>{$dl_nx1.n130.version|wash}</span> Nexus v5 on DXP 5 OSS: Symfony 7.4 LTS, PHP 8.4+, Layouts 2, SQLite by default.</li>
+                            <li><b>1.2.0.x</b> <span>{$dl_nx1.n120.version|wash}</span> Nexus on Platform v4 (DXP 4.6 OSS): Symfony 5.4 LTS, PHP 8.2+.</li>
+                            <li><b>1.1.0.x</b> <span>{$dl_nx1.n110.version|wash}</span> Nexus on Platform v3 (3.3 OSS) with the legacy kernel: Symfony 5.4 LTS, PHP 8.0+.</li>
                             <li><b>2.5.0.x</b> <span>{$dl_nx25|wash}</span> The Platform 2.5 generation on the master branch: Symfony 3.4, PHP 8.0+.</li>
-                            <li><b>1.0.0.x</b> <span>1.0.0.18</span> The first Nexus: Platform Legacy, Symfony 3.4 and Layouts 1.</li>
+                            <li><b>1.0.0.x</b> <span>{$dl_nx1.n100.version|wash}</span> The first Nexus: Platform Legacy, Symfony 3.4 and Layouts 1.</li>
                         </ul>
                         <dl class="dl-facts">
                             <div><dt>PHP</dt><dd>6.0.0.x and 1.3.0.x: 8.4 or later (8.5 tested); 1.2.0.x: 8.2+; 1.1.0.x, 2.5.0.x and 1.0.0.x: 8.0+</dd></div>
@@ -188,8 +215,8 @@ php bin/php/console exp:webserver start --reconfigure --engine=php --port=8087</
                             <div><dt>Also needs</dt><dd>Composer 2, Node.js for the theme build</dd></div>
                         </dl>
                         <div class="dl-buttons">
-                            <a class="dl-btn dl-btn-primary" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/1.3.0.16.zip">Download 1.3.0.16 zip</a>
-                            <a class="dl-btn" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/1.3.0.16.tar.gz">tar.gz</a>
+                            <a class="dl-btn dl-btn-primary" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/{$dl_nx1.n130.version|wash}.zip">Download {$dl_nx1.n130.version|wash} zip</a>
+                            <a class="dl-btn" href="https://github.com/se7enxweb/exponential-platform-nexus/archive/refs/tags/{$dl_nx1.n130.version|wash}.tar.gz">tar.gz</a>
                             <a class="dl-btn" href="https://sourceforge.net/projects/exponential-platform-nexus/files/latest/download">SourceForge</a>
                             <a class="dl-btn" href="https://packagist.org/packages/se7enxweb/exponential-platform-nexus">Packagist</a>
                         </div>
@@ -198,15 +225,15 @@ php bin/php/console exp:webserver start --reconfigure --engine=php --port=8087</
                         <p class="dl-cmd-title">Install the 1.3.0.x line (DXP 5, PHP 8.4+)</p>
                         <div class="sc-code">
                             <button type="button" class="sc-copy" data-copy="#dl-cmd-nexus" aria-label="Copy the Nexus 1.3.0.x install command">Copy</button>
-<pre id="dl-cmd-nexus"><code>composer create-project se7enxweb/exponential-platform-nexus:1.3.0.16 nexus</code></pre>
+<pre id="dl-cmd-nexus"><code>composer create-project se7enxweb/exponential-platform-nexus:{$dl_nx1.n130.version|wash} nexus</code></pre>
                         </div>
                         <p class="dl-cmd-title">Or an earlier line</p>
                         <div class="sc-code">
                             <button type="button" class="sc-copy" data-copy="#dl-cmd-nexus-older" aria-label="Copy the Nexus 1.2.0.x and 1.1.0.x install commands">Copy</button>
 <pre id="dl-cmd-nexus-older"><code># 1.2.0.x: Platform v4, PHP 8.2+
-composer create-project se7enxweb/exponential-platform-nexus:v1.2.0.11 nexus
+composer create-project se7enxweb/exponential-platform-nexus:{$dl_nx1.n120.version|wash} nexus
 # 1.1.0.x: Platform v3 with the legacy kernel, PHP 8.0+
-composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.17 nexus</code></pre>
+composer create-project se7enxweb/exponential-platform-nexus:{$dl_nx1.n110.version|wash} nexus</code></pre>
                         </div>
                         <p class="dl-note">Always name a version: without one, Composer installs the upstream Media Site 3.1.6 that Packagist lists under the same name.</p>
                         <ul class="dl-links">
@@ -351,6 +378,96 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.17 nexus</co
         <p class="dl-sub">The newest release of every maintained line, with the PHP it runs on and the command that
             installs it, from Packagist and GitHub (updated <time datetime="{$dl_rc.fetched_at|datetime( 'custom', '%Y-%m-%dT%H:%i:%sZ' )}">{$dl_rc.fetched_at|l10n( 'shortdatetime' )}</time>).</p>
         {include uri='design:parts/release_cards.tpl' rc=$dl_rc rc_heading='h3'}
+        {* Starters: ready-to-run distributions without a Packagist package, so not in the release catalog. Each card
+           comes from the GitHub releases of its repository (github_stats, renewed every 15 minutes by the cronjob
+           part ezerefreshdownloadstatistics): the highest version of each line (first two numbers) that is neither
+           a draft nor a pre-release, in the card markup of parts/release_cards.tpl. *}
+        {def $dl_st_repos=array( hash( 'repo', 'exponential-starter', 'name', 'Exponential 6 starter' ),
+                                 hash( 'repo', 'exponential-platform-nexus-starter', 'name', 'Exponential Platform Nexus starter' ),
+                                 hash( 'repo', 'exponential-platform-legacy-starter', 'name', 'Exponential Platform Legacy starter' ),
+                                 hash( 'repo', 'exponential-platform-dxp-starter', 'name', 'Exponential Platform DXP starter' ),
+                                 hash( 'repo', 'cjw-exponential-platform-nexus-starter', 'name', 'CJW Exponential Platform Nexus Starter' ) )
+             $dl_st_lines=hash()
+             $dl_st_order=array()
+             $dl_st_done=hash()
+             $dl_st_pick=''
+             $dl_st_max=0
+             $dl_st_gh=array()
+             $dl_st_p=array()
+             $dl_st_d=array()
+             $dl_st_k=0
+             $dl_st_l=''
+             $dl_st_cmd=''}
+        <section class="rc-family" id="starters" aria-labelledby="rc-starters-title">
+            <h3 class="dl-h2 rc-family-title" id="rc-starters-title">Starters</h3>
+            <div class="rc-grid">
+            {foreach $dl_st_repos as $dl_st}
+                {set $dl_st_lines=hash() $dl_st_order=array() $dl_st_done=hash() $dl_st_gh=github_stats( concat( 'se7enxweb/', $dl_st.repo ), 'releases' )}
+                {if and( is_array( $dl_st_gh ), is_set( $dl_st_gh.error )|not )}
+                    {foreach $dl_st_gh as $dl_sr}
+                        {if and( is_set( $dl_sr.tag_name ), $dl_sr.draft|not, $dl_sr.prerelease|not )}
+                            {set $dl_st_p=$dl_sr.tag_name|explode( 'v' )|implode( '' )|explode( '.' ) $dl_st_k=0}
+                            {foreach array( 0, 1, 2, 3 ) as $dl_vi}
+                                {set $dl_st_k=$dl_st_k|mul( 1000 )}
+                                {if is_set( $dl_st_p[$dl_vi] )}{set $dl_st_k=$dl_st_k|sum( $dl_st_p[$dl_vi]|int )}{/if}
+                            {/foreach}
+                            {set $dl_st_l=concat( 'l', $dl_st_p[0]|int, '_', first_set( $dl_st_p[1], 0 )|int )}
+                            {if or( is_set( $dl_st_lines[$dl_st_l] )|not, $dl_st_k|gt( first_set( $dl_st_lines[$dl_st_l].key, 0 ) ) )}
+                                {set $dl_st_d=$dl_sr.published_at|extract_left( 10 )|explode( '-' )}
+                                {set $dl_st_lines=$dl_st_lines|merge( hash( $dl_st_l, hash( 'line', concat( $dl_st_p[0]|int, '.', first_set( $dl_st_p[1], 0 )|int ),
+                                                                                             'version', $dl_sr.tag_name,
+                                                                                             'time', maketime( 12, 0, 0, $dl_st_d[1]|int, $dl_st_d[2]|int, $dl_st_d[0]|int ),
+                                                                                             'url', $dl_sr.html_url,
+                                                                                             'title', first_set( $dl_sr.name, '' ),
+                                                                                             'key', $dl_st_k ) ) )}
+                            {/if}
+                        {/if}
+                    {/foreach}
+                {/if}
+                {* the newest line first *}
+                {foreach $dl_st_lines as $dl_st_x}
+                    {set $dl_st_pick='' $dl_st_max=-1}
+                    {foreach $dl_st_lines as $dl_st_lk => $dl_st_ln}
+                        {if and( is_set( $dl_st_done[$dl_st_lk] )|not, $dl_st_ln.key|gt( $dl_st_max ) )}{set $dl_st_pick=$dl_st_lk $dl_st_max=$dl_st_ln.key}{/if}
+                    {/foreach}
+                    {set $dl_st_done=$dl_st_done|merge( hash( $dl_st_pick, 1 ) ) $dl_st_order=$dl_st_order|append( $dl_st_lines[$dl_st_pick] )}
+                {/foreach}
+                {if $dl_st_order|count}
+                <article class="rc-card" aria-labelledby="rc-se7enxweb-{$dl_st.repo|wash}">
+                    <header class="rc-card-head">
+                        <h4 class="rc-name" id="rc-se7enxweb-{$dl_st.repo|wash}">{$dl_st.name|wash}</h4>
+                        <p class="rc-package"><code>se7enxweb/{$dl_st.repo|wash}</code></p>
+                    </header>
+                    <ul class="rc-lines">
+                    {foreach $dl_st_order as $dl_st_i => $l}
+                        {set $dl_st_cmd=concat( 'rc-cmd-se7enxweb-', $dl_st.repo, '-', $l.line|explode( '.' )|implode( '-' ) )}
+                        <li class="rc-line">
+                            <p class="rc-line-head">
+                                <span class="rc-line-name">{$l.line|wash}</span>
+                                <span class="rc-version">{$l.version|wash}</span>
+                                {if $dl_st_i|eq( 0 )}<span class="rc-badge">Latest</span>{/if}
+                            </p>
+                            <p class="rc-meta">
+                                <time datetime="{$l.time|datetime( 'custom', '%Y-%m-%d' )}">{$l.time|datetime( 'custom', '%F %j, %Y' )}</time>
+                            </p>
+                            {if and( $l.title|ne( '' ), $l.title|ne( $l.version ) )}<p class="rc-title">{$l.title|wash}</p>{/if}
+                            <div class="sc-code">
+                                <button type="button" class="sc-copy" data-copy="#{$dl_st_cmd|wash}" aria-label="Copy the install command of {$dl_st.name|wash} {$l.version|wash}">Copy</button>
+<pre id="{$dl_st_cmd|wash}"><code>git clone --depth 1 --branch {$l.version|wash} https://github.com/se7enxweb/{$dl_st.repo|wash}.git {$dl_st.repo|wash}</code></pre>
+                            </div>
+                            <p class="rc-links">
+                                <a href="{$l.url|wash}">Release notes</a>
+                                <a href="https://github.com/se7enxweb/{$dl_st.repo|wash}">GitHub</a>
+                            </p>
+                        </li>
+                    {/foreach}
+                    </ul>
+                </article>
+                {/if}
+            {/foreach}
+            </div>
+        </section>
+        {undef $dl_st_repos $dl_st_lines $dl_st_order $dl_st_done $dl_st_pick $dl_st_max $dl_st_gh $dl_st_p $dl_st_d $dl_st_k $dl_st_l $dl_st_cmd}
     </section>
     {/if}
     {undef $dl_rc}
@@ -392,9 +509,9 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.17 nexus</co
                 <tbody>
                     <tr><th scope="row">Exponential 6</th><td>6.0.15 (main)</td><td>8.0 to 8.6 (8.6 out of the box); 7.4 usable without support</td><td>Exponential kernel</td><td>SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle, MySQL</td></tr>
                     <tr><th scope="row">Exponential 6</th><td>{$dl_exp|wash}</td><td>8.1 or later</td><td>Exponential kernel</td><td>as above</td></tr>
-                    <tr><th scope="row">Platform Nexus</th><td>1.3.0.16 (1.3.0.x)</td><td>8.4 or later</td><td>DXP 5 OSS, Symfony 7.4 LTS, Exponential Platform Layouts 2</td><td>SQLite 3.35+ (default), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+</td></tr>
-                    <tr><th scope="row">Platform Nexus</th><td>v1.2.0.11 (1.2.0.x)</td><td>8.2 or later</td><td>Platform v4 (DXP 4.6 OSS), Symfony 5.4 LTS</td><td>as above</td></tr>
-                    <tr><th scope="row">Platform Nexus</th><td>v1.1.0.17 (1.1.0.x)</td><td>8.0 or later</td><td>Platform v3 with the legacy kernel, Symfony 5.4 LTS</td><td>as above</td></tr>
+                    <tr><th scope="row">Platform Nexus</th><td>{$dl_nx1.n130.version|wash} (1.3.0.x)</td><td>8.4 or later</td><td>DXP 5 OSS, Symfony 7.4 LTS, Exponential Platform Layouts 2</td><td>SQLite 3.35+ (default), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+</td></tr>
+                    <tr><th scope="row">Platform Nexus</th><td>{$dl_nx1.n120.version|wash} (1.2.0.x)</td><td>8.2 or later</td><td>Platform v4 (DXP 4.6 OSS), Symfony 5.4 LTS</td><td>as above</td></tr>
+                    <tr><th scope="row">Platform Nexus</th><td>{$dl_nx1.n110.version|wash} (1.1.0.x)</td><td>8.0 or later</td><td>Platform v3 with the legacy kernel, Symfony 5.4 LTS</td><td>as above</td></tr>
                     <tr><th scope="row">Platform Legacy</th><td>{$dl_lg5|wash}</td><td>8.3 or later</td><td>Symfony 7.4 LTS with the Legacy Bridge</td><td>MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+</td></tr>
                     <tr><th scope="row">Platform DXP</th><td>{$dl_sk2|wash}</td><td>8.3 or later</td><td>Symfony 7.4 LTS</td><td>MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+</td></tr>
                     <tr><th scope="row">Exponential Basic</th><td>{$dl_bas|wash}</td><td>8.2 or later</td><td>Exponential Basic kernel</td><td>MySQL, SQLite</td></tr>
@@ -471,5 +588,5 @@ composer create-project se7enxweb/exponential-platform-nexus:v1.1.0.17 nexus</co
         <div class="decorative-header">Page Views: {$node.view_count}</div>
     </div>
     {/if}
-{undef $dl_exp $dl_exp_date $dl_nx6 $dl_nx25 $dl_lg6 $dl_lg5 $dl_lg5_date $dl_lg46 $dl_lg33 $dl_lg25 $dl_sk2 $dl_sk2_date $dl_sk3 $dl_bas $dl_bas_date}
+{undef $dl_nx1 $dl_exp $dl_exp_date $dl_nx6 $dl_nx25 $dl_lg6 $dl_lg5 $dl_lg5_date $dl_lg46 $dl_lg33 $dl_lg25 $dl_sk2 $dl_sk2_date $dl_sk3 $dl_bas $dl_bas_date}
 </article>
