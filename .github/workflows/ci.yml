@@ -44,4 +44,6 @@ jobs:
       - name: Header menu cache blocks
         run: python3 tests/header_menu_cache_blocks.py
       - name: extension.xml is well formed
-        run: python3 -c "import xml.dom.minidom,sys; xml.dom.minidom.parse('extension.xml'); print('PASS: extension.xml')"
+        run: |
+          python3 -c "import xml.dom.minidom; xml.dom.minidom.parse('extension.xml')"
+          echo "PASS: extension.xml"
