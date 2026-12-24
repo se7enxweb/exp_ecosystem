@@ -156,13 +156,21 @@
                    for anything that still asks for it.
                    The menu has a cache block of its own, the same for every page: about 1200 queries when it is
                    built, so inside the page's cache block (keyed by the page's address) every first visit of a page
-                   paid for it again (8 to 15 s per page and host). It is kept per host (its links are absolute), per
-                   siteaccess, per set of roles (what a visitor may see) and per context; a publish clears it like
-                   every cache block, and it is built again after a day at the latest. It is built without a current
-                   page; the script after it marks the current page and its sections, as the server did. *}
-                {cache-block keys=array( 'ezpl-header-menu', ezsys( 'hostname' ), $access_type.name, $user_hash, $ui_context, $pagedata.is_edit ) expiry=86400}
+                   paid for it again (8 to 15 s per page and host). Its links are relative, so one copy serves every
+                   host name of a siteaccess: it is kept per siteaccess, per set of roles (what a visitor may see) and
+                   per context, not per host (keyed by host, each of the site's two hundred names built its own copy,
+                   and crawlers walking those names kept the workers busy building it). A publish clears it like every
+                   cache block, and it is built again after a day at the latest. It is built without a current page;
+                   the script after it marks the current page and its sections, as the server did.
+                   $header_menu_top_count is part of the key: when the database cannot answer, the menu comes out
+                   empty, and that empty copy must never stand in for the real one for a day. With no top items the
+                   key is a different one, so the next request that can read the database builds the real menu. *}
+                {def $header_menu_top_count = fetch( 'content', 'list_count', hash( 'parent_node_id', 314,
+                                                     'class_filter_type', 'include', 'class_filter_array', array( 'menu', 'link', 'folder' ) ) )}
+                {cache-block keys=array( 'ezpl-header-menu', $access_type.name, $user_hash, $ui_context, $pagedata.is_edit, $header_menu_top_count|gt( 0 ) ) expiry=cond( $header_menu_top_count|gt( 0 ), 86400, 60 )}
                 {include uri='design:menu/dropdown.tpl' navmenu_full=true() current_node_id=ezini( 'NodeSettings', 'RootNode', 'content.ini' )}
                 {/cache-block}
+                {undef $header_menu_top_count}
                 {* Marks the menu for the current page, before the menu is painted: "active" on the links of the page
                    and of its sections, "current" on the page's own link (main.js GB.navMenu's rules); in the top row
                    only the deepest section is "active", as the server-side menu did. View parameters such as
