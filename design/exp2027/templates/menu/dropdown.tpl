@@ -116,7 +116,7 @@
           {*set $item_class=array()*}
           <li class="nav-item">
             <a
-              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item.data_map.location.content.main_node.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item.data_map.location.content.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item.data_map.location.content.main_node.node_id)|ezurl(no, 'relative')}{else}{$item.data_map.location.content.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
               {if $item_class}class="{$item_class|implode(" ")}"{/if}
               {if $pagedata.is_edit}
                 onclick="return false;"
@@ -134,7 +134,7 @@
           <li class="nav-item multi-dropdown" data-navmenu-id="{$item.node_id}">
             <a
               class="{$item_class|implode(" ")}"
-              href="{if $item.data_map.location.content.main_node.class_identifier|eq('link')}{$item.data_map.location.content.main_node.data_map.location.content|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item.data_map.location.content.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+              href="{if $item.data_map.location.content.main_node.class_identifier|eq('link')}{$item.data_map.location.content.main_node.data_map.location.content|ezurl(no, 'relative')}{else}{$item.data_map.location.content.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
             >
                 {if $item.data_map.location.content.main_node.data_map.short_name.content|ne('')}
                   {$item.data_map.location.content.main_node.data_map.short_name.content|wash()}
@@ -196,7 +196,7 @@
                     {if or( $item_2.children_count|eq(0), $level_3_items|count()|eq(0) )}
                       <li class="nav-item">
                         <a
-                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_2.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_2.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_2.node_id)|ezurl(no, 'relative')}{else}{$item_2.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                           {if $item_class}
                             class="{$item_class|implode(" ")}"
                           {/if}
@@ -210,7 +210,7 @@
                       <li class="nav-item multi-dropdown">
                         <a
                           {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_2.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_2.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_2.node_id)|ezurl(no, 'relative')}{else}{$item_2.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                         >
                           {if $item_2.object.data_map.short_name.content|ne('')}{$item_2.object.data_map.short_name.content|wash()}{else}{$item_2.name|wash()}{/if}
                         </a>
@@ -266,7 +266,7 @@
                                 {if or( $item_3.children_count|eq(0), $level_4_items|count()|eq(0) )}
                                   <li class="nav-item">
                                     <a
-                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_3.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_3.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_3.node_id)|ezurl(no, 'relative')}{else}{$item_3.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                       {if $item_class}
                                         class="{$item_class|implode(" ")}"
                                       {/if}
@@ -280,7 +280,7 @@
                                   <li class="nav-item multi-dropdown">
                                     <a
                                       {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_3.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_3.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_3.node_id)|ezurl(no, 'relative')}{else}{$item_3.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                     >
                                       {if $item_3.object.data_map.short_name.content|ne('')}{$item_3.object.data_map.short_name.content|wash()}{else}{$item_3.name|wash()}{/if}
                                     </a>
@@ -336,7 +336,7 @@
                                             {if or( $item_4.children_count|eq(0), $level_5_items|count()|eq(0) )}
                                               <li class="nav-item">
                                                 <a
-                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_4.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_4.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_4.node_id)|ezurl(no, 'relative')}{else}{$item_4.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                   {if $item_class}
                                                     class="{$item_class|implode(" ")}"
                                                   {/if}
@@ -350,7 +350,7 @@
                                               <li class="nav-item multi-dropdown">
                                                 <a
                                                   {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_4.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_4.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_4.node_id)|ezurl(no, 'relative')}{else}{$item_4.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                 >
                                                   {if $item_4.object.data_map.short_name.content|ne('')}{$item_4.object.data_map.short_name.content|wash()}{else}{$item_4.name|wash()}{/if}
                                                 </a>
@@ -406,7 +406,7 @@
                                                         {if or( $item_5.children_count|eq(0), $level_6_items|count()|eq(0) )}
                                                           <li class="nav-item">
                                                             <a
-                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_5.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_5.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_5.node_id)|ezurl(no, 'relative')}{else}{$item_5.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                               {if $item_class}
                                                                 class="{$item_class|implode(" ")}"
                                                               {/if}
@@ -420,7 +420,7 @@
                                                           <li class="nav-item multi-dropdown">
                                                             <a
                                                               {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_5.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_5.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_5.node_id)|ezurl(no, 'relative')}{else}{$item_5.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                             >
                                                               {if $item_5.object.data_map.short_name.content|ne('')}{$item_5.object.data_map.short_name.content|wash()}{else}{$item_5.name|wash()}{/if}
                                                             </a>
@@ -476,7 +476,7 @@
                                                                     {if or( $item_6.children_count|eq(0), $level_7_items|count()|eq(0) )}
                                                                       <li class="nav-item">
                                                                         <a
-                                                                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_6.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_6.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_6.node_id)|ezurl(no, 'relative')}{else}{$item_6.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                           {if $item_class}
                                                                             class="{$item_class|implode(" ")}"
                                                                           {/if}
@@ -490,7 +490,7 @@
                                                                       <li class="nav-item multi-dropdown">
                                                                         <a
                                                                           {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                                                                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_6.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_6.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                          href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_6.node_id)|ezurl(no, 'relative')}{else}{$item_6.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                         >
                                                                           {if $item_6.object.data_map.short_name.content|ne('')}{$item_6.object.data_map.short_name.content|wash()}{else}{$item_6.name|wash()}{/if}
                                                                         </a>
@@ -546,7 +546,7 @@
                                                                                 {if or( $item_7.children_count|eq(0), $level_8_items|count()|eq(0) )}
                                                                                   <li class="nav-item">
                                                                                     <a
-                                                                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_7.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_7.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_7.node_id)|ezurl(no, 'relative')}{else}{$item_7.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                                       {if $item_class}
                                                                                         class="{$item_class|implode(" ")}"
                                                                                       {/if}
@@ -560,7 +560,7 @@
                                                                                   <li class="nav-item multi-dropdown">
                                                                                     <a
                                                                                       {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                                                                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_7.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_7.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                                      href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_7.node_id)|ezurl(no, 'relative')}{else}{$item_7.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                                     >
                                                                                       {if $item_7.object.data_map.short_name.content|ne('')}{$item_7.object.data_map.short_name.content|wash()}{else}{$item_7.name|wash()}{/if}
                                                                                     </a>
@@ -616,7 +616,7 @@
                                                                                             {if or( $item_8.children_count|eq(0), $level_9_items|count()|eq(0) )}
                                                                                               <li class="nav-item">
                                                                                                 <a
-                                                                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_8.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_8.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_8.node_id)|ezurl(no, 'relative')}{else}{$item_8.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                                                   {if $item_class}
                                                                                                     class="{$item_class|implode(" ")}"
                                                                                                   {/if}
@@ -630,7 +630,7 @@
                                                                                               <li class="nav-item multi-dropdown">
                                                                                                 <a
                                                                                                   {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                                                                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_8.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_8.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                                                  href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_8.node_id)|ezurl(no, 'relative')}{else}{$item_8.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                                                 >
                                                                                                   {if $item_8.object.data_map.short_name.content|ne('')}{$item_8.object.data_map.short_name.content|wash()}{else}{$item_8.name|wash()}{/if}
                                                                                                 </a>
@@ -682,7 +682,7 @@
                                                                                                         {if or( $item_9.children_count|eq(0), $level_10_items|count()|eq(0) )}
                                                                                                           <li class="nav-item">
                                                                                                             <a
-                                                                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_9.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_9.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_9.node_id)|ezurl(no, 'relative')}{else}{$item_9.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                                                               {if $item_class}
                                                                                                                 class="{$item_class|implode(" ")}"
                                                                                                               {/if}
@@ -696,7 +696,7 @@
                                                                                                           <li class="nav-item multi-dropdown">
                                                                                                             <a
                                                                                                               {if $item_class}class="{$item_class|implode(" ")}"{/if}
-                                                                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_9.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_9.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                                                              href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_9.node_id)|ezurl(no, 'relative')}{else}{$item_9.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                                                             >
                                                                                                               {if $item_9.object.data_map.short_name.content|ne('')}{$item_9.object.data_map.short_name.content|wash()}{else}{$item_9.name|wash()}{/if}
                                                                                                             </a>
@@ -746,7 +746,7 @@
                                                                                                                   {else}
                                                                                                                     <li class="nav-item">
                                                                                                                       <a
-                                                                                                                        href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_10.node_id)|ezurl(no, 'relative', hash('absolute', true()))}{else}{$item_10.object.main_node.url_alias|ezurl(no, 'relative', hash('absolute', true()))|explode('/ez-publish/')|implode('/')}{/if}"
+                                                                                                                        href="{if eq( $ui_context, 'browse' )}{concat("content/browse/", $item_10.node_id)|ezurl(no, 'relative')}{else}{$item_10.object.main_node.url_alias|ezurl(no, 'relative')|explode('/ez-publish/')|implode('/')}{/if}"
                                                                                                                         {if $item_class}
                                                                                                                           class="{$item_class|implode(" ")}"
                                                                                                                         {/if}

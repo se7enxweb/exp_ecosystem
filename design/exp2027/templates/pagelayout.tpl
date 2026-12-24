@@ -39,7 +39,13 @@
   {* The menus carry absolute links built from the request host, so every host name gets its own cache blocks *}
   {set $extra_cache_key = concat( $extra_cache_key, '|', ezsys( 'hostname' ) )}
 
-  {cache-block keys=array( $module_result.uri, $basket_is_empty, $current_user.contentobject_id, $extra_cache_key )}
+  {* The page's cache block holds the header menu as it was rendered (page_header.tpl): when the database could not
+     answer, that menu came out empty, and every page visited then kept an empty menu for two hours. The count of top
+     menu items is part of the key, as in page_header.tpl: a page rendered without a menu is kept for a minute only,
+     under its own key, so the next request that can read the database builds the page with the real menu. *}
+  {def $page_menu_top_count = fetch( 'content', 'list_count', hash( 'parent_node_id', 314,
+                                     'class_filter_type', 'include', 'class_filter_array', array( 'menu', 'link', 'folder' ) ) )}
+  {cache-block keys=array( $module_result.uri, $basket_is_empty, $current_user.contentobject_id, $extra_cache_key, $page_menu_top_count|gt( 0 ) ) expiry=cond( $page_menu_top_count|gt( 0 ), 7200, 60 )}
   {def $pagedata         = ezpagedata()
           $pagestyle        = $pagedata.css_classes
           $locales          = fetch( 'content', 'translation_list' )
