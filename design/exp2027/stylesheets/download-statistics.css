@@ -132,6 +132,8 @@ th[aria-sort="descending"] .ds-sort::after { content: " \2193"; opacity: 1; }
 .ds-ix-tables .ds-panel-title { font-size: 1rem; margin-bottom: 0.5rem; }
 .ds-ix-table { width: 100%; min-width: 0; }
 .ds-ix-table tbody th { font-weight: 700; overflow-wrap: anywhere; }
+.ds-ix-versions { grid-column: 1 / -1; }
+.ds-ix-versions tbody th, .ds-ix-versions time { white-space: nowrap; overflow-wrap: normal; }
 .ds-ix-links { margin-top: 0.5rem; }
 
 @media (max-width: 860px) {
@@ -142,5 +144,8 @@ th[aria-sort="descending"] .ds-sort::after { content: " \2193"; opacity: 1; }
 @media (max-width: 560px) {
   .ds-panel { padding: 1rem; }
   .ds-ix-body { padding: 1rem; }
+  .ds-ix-versions .ds-ix-table th, .ds-ix-versions .ds-ix-table td { padding: 0.6rem 0.4rem; }
+  .ds-ix-versions .ds-ix-table thead th { font-size: 0.68rem; letter-spacing: 0; }
+  .ds-ix-versions .dl-badge { display: table; margin-top: 0.2rem; padding: 0.1rem 0.45rem; font-size: 0.7rem; }
   .ds-metrics .ds-value b { font-size: 1.15rem; }
 }
