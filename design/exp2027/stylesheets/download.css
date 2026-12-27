@@ -235,20 +235,7 @@
 .dl-matrix tbody tr:last-child th, .dl-matrix tbody tr:last-child td { border-bottom: 0; }
 .dl-matrix td { color: var(--sc-muted); }
 
-/* ---------- databases ---------- */
-.dl-db { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; counter-reset: dl-db; }
-.dl-db li { position: relative; padding: 0.9rem 1rem 0.9rem 3.1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); counter-increment: dl-db; }
-.dl-db li::before { content: counter(dl-db); position: absolute; left: 0.9rem; top: 0.9rem; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 800; font-size: 0.85rem; }
-.dl-db b { display: block; color: var(--sc-ink); }
-.dl-db span { display: block; margin-top: 0.15rem; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.45; }
-
-/* ---------- past releases ---------- */
-.dl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
-.dl-page .dl-cards a { display: block; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--sc-line); border-radius: 12px; background: var(--sc-surface); text-decoration: none; }
-.dl-page .dl-cards a:hover, .dl-page .dl-cards a:focus-visible { border-color: var(--sc-accent); }
-.dl-cards b { display: block; color: var(--sc-accent); }
-.dl-cards span { display: block; margin-top: 0.25rem; color: var(--sc-muted); font-size: 0.88rem; line-height: 1.45; }
-
+/* the child pages on the statistics page */
 .dl-children { padding-top: 1.5rem; border-top: 1px solid var(--sc-line); }
 .dl-children .dl-h2 { margin-bottom: 1.25rem; }
 
@@ -264,9 +251,44 @@
   .dl-panel { padding: 1rem; }
 }
 
-/* Platform Nexus: the four 7x release lines, newest first */
-.dl-lines { margin: 0 0 1.1rem; padding: 0; list-style: none; border-top: 1px solid var(--sc-line); }
-.dl-lines li { padding: 0.5rem 0; border-bottom: 1px solid var(--sc-line); color: var(--sc-muted); font-size: 0.9rem; line-height: 1.45; }
-.dl-lines b { color: var(--sc-ink); }
-.dl-lines span { display: inline-block; margin: 0 0.35rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--dl-badge-bg); color: var(--sc-ink); font-size: 0.8rem; font-weight: 600; }
-.dl-lines li:first-child span { background: var(--dl-latest-bg); color: var(--dl-latest-ink); }
+/* ---------- version tables: a Platform tab, starters, 7x Synergy; package list ---------- */
+.dl-panel.dl-panel-wide { grid-template-columns: minmax(0, 1fr); }
+.dl-panel-wide .dl-table-wrap { margin-bottom: 0.75rem; }
+.dl-panel-wide .dl-facts { margin-top: 1rem; }
+.dl-page .dl-vt td, .dl-page .dl-vt th { vertical-align: middle; }
+.dl-page .dl-vt td, .dl-page .dl-vt time { white-space: nowrap; }
+.dl-vt-gen { font-size: 1.1rem; font-weight: 800; }
+.dl-vt-line { color: var(--sc-muted); font-weight: 600; }
+.dl-vt-what { display: block; margin-top: 0.15rem; color: var(--sc-muted); font-size: 0.82rem; font-weight: 400; }
+.dl-page .dl-vt-files .dl-btn { padding: 0.3rem 0.7rem; font-size: 0.82rem; }
+.dl-page .dl-vt .dl-vt-cmd { width: 50%; max-width: 0; }
+.dl-page .dl-vt-cmd .sc-code { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding-right: 0.4rem; border-radius: 10px; background: #11141b; }
+.dl-page .dl-vt-cmd .sc-code pre { flex: 1 1 auto; order: 0; min-width: 0; padding: 0.55rem 0.8rem; overflow-x: auto; font-size: 0.78rem; white-space: pre; overflow-wrap: normal; }
+.dl-page .dl-vt-cmd .sc-copy { position: static; flex: none; order: 1; padding: 0.2rem 0.65rem; }
+.dl-page .dl-more { margin-top: 0; }
+.dl-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1rem; }
+.dl-filter[hidden], .dl-page .dl-btn[hidden] { display: none; }
+.dl-filter label { font-weight: 700; }
+.dl-filter input { flex: 0 1 20rem; min-width: 0; padding: 0.5rem 0.8rem; border: 1px solid var(--sc-muted); border-radius: 10px; background: var(--sc-surface); color: var(--sc-ink); }
+.dl-filter span { color: var(--sc-muted); font-size: 0.9rem; }
+.dl-page .dl-pkg-all { margin-top: 1rem; }
+
+/* below 1200 pixels the command gets its own line; on phones every table row becomes a block */
+@media (max-width: 1200px) {
+  .dl-page .dl-vt, .dl-page .dl-vt tbody { display: block; min-width: 0; }
+  .dl-page .dl-vt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dl-page .dl-vt tr { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto; align-items: center; gap: 0.5rem 0.9rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--sc-line); }
+  .dl-page .dl-vt tbody tr:last-child { border-bottom: 0; }
+  .dl-page .dl-vt th, .dl-page .dl-vt td { min-width: 0; padding: 0; border: 0; }
+  .dl-page .dl-vt .dl-vt-cmd { grid-column: 1 / -1; width: auto; max-width: none; }
+}
+@media (max-width: 700px) {
+  .dl-page .dl-vt tr { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .dl-page .dl-vt-files, .dl-page .dl-vt-cmd { margin-top: 0.3rem; }
+  .dl-page .dl-req, .dl-page .dl-req tbody, .dl-page .dl-pkg, .dl-page .dl-pkg tbody { display: block; min-width: 0; }
+  .dl-page .dl-req thead, .dl-page .dl-pkg thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dl-page .dl-req tr, .dl-page .dl-pkg tr { display: block; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--sc-line); }
+  .dl-page .dl-req th, .dl-page .dl-req td, .dl-page .dl-pkg th, .dl-page .dl-pkg td { display: block; padding: 0.1rem 0; border: 0; overflow-wrap: anywhere; }
+  .dl-vt td[data-label]:not(.dl-vt-files)::before, .dl-req td[data-label]::before, .dl-pkg td[data-label]::before { content: attr(data-label) ": "; color: var(--sc-ink); font-weight: 600; }
+}
+.dl-page .dl-pkg tr[hidden] { display: none; }
