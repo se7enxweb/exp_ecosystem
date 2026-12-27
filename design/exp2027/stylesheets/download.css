@@ -235,6 +235,10 @@
 .dl-matrix tbody tr:last-child th, .dl-matrix tbody tr:last-child td { border-bottom: 0; }
 .dl-matrix td { color: var(--sc-muted); }
 
+/* the child pages on the statistics page */
+.dl-children { padding-top: 1.5rem; border-top: 1px solid var(--sc-line); }
+.dl-children .dl-h2 { margin-bottom: 1.25rem; }
+
 /* ---------- narrow screens ---------- */
 @media (max-width: 900px) {
   .dl-panel, .dl-docs { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
