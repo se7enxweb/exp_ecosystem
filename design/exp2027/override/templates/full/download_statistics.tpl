@@ -343,7 +343,7 @@
        2026-12-17: an "Updated" line under the window says when the figures were read from the API (fetched_at), like
        the npm and Packagist sections; when the API stops answering (failing_since) a status line says since when and
        that the figures shown are the last good answer. Styles: download-statistics.css (ds-ix-*), pks-updated. *}
-    {cache-block keys=array( 'download_stats_installer_v5', $node.node_id ) expiry=900}
+    {cache-block keys=array( 'download_stats_installer_v6', $node.node_id ) expiry=900}
     {def $ix=installer_stats( 30 )
          $ix_built=currentdate()}
     <section class="dl-section ds-ix" id="installer" aria-labelledby="ds-ix-title">
@@ -417,13 +417,13 @@
                 </figure>
 
                 <div class="ds-ix-tables">
-                    <div>
+                    <div class="ds-ix-versions">
                         <h3 class="ds-panel-title">Installer versions</h3>
                         <div class="dl-table-wrap"><table class="dl-matrix ds-ix-table">
                             <thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col" class="ds-num">Downloads</th><th scope="col" class="ds-num">Requests</th></tr></thead>
                             <tbody>
                             {foreach $ix.versions as $v}
-                                <tr><th scope="row">{$v.key|wash}{if $v.latest} <span class="dl-badge">newest</span>{/if}</th><td>{if $v.released|gt( 0 )}<time datetime="{$v.released|datetime( 'custom', '%Y-%m-%d' )}">{$v.released|datetime( 'custom', '%M %j' )}</time>{/if}</td><td class="ds-num">{$v.downloads}</td><td class="ds-num">{$v.runs}</td></tr>
+                                <tr><th scope="row">{$v.key|wash}{if $v.latest} <span class="dl-badge dl-badge-latest">newest</span>{/if}</th><td>{if $v.released|gt( 0 )}<time datetime="{$v.released|datetime( 'custom', '%Y-%m-%d' )}">{$v.released|datetime( 'custom', '%M %j' )}</time>{/if}</td><td class="ds-num">{$v.downloads}</td><td class="ds-num">{$v.runs}</td></tr>
                             {/foreach}
                             {if $ix.other_versions|gt( 0 )}
                                 <tr><th scope="row">Test builds</th><td></td><td class="ds-num"></td><td class="ds-num">{$ix.other_versions}</td></tr>
