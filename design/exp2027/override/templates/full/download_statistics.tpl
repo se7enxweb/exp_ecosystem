@@ -343,7 +343,7 @@
        2026-12-17: an "Updated" line under the window says when the figures were read from the API (fetched_at), like
        the npm and Packagist sections; when the API stops answering (failing_since) a status line says since when and
        that the figures shown are the last good answer. Styles: download-statistics.css (ds-ix-*), pks-updated. *}
-    {cache-block keys=array( 'download_stats_installer_v4', $node.node_id ) expiry=900}
+    {cache-block keys=array( 'download_stats_installer_v5', $node.node_id ) expiry=900}
     {def $ix=installer_stats( 30 )
          $ix_built=currentdate()}
     <section class="dl-section ds-ix" id="installer" aria-labelledby="ds-ix-title">
@@ -420,13 +420,13 @@
                     <div>
                         <h3 class="ds-panel-title">Installer versions</h3>
                         <div class="dl-table-wrap"><table class="dl-matrix ds-ix-table">
-                            <thead><tr><th scope="col">Version</th><th scope="col" class="ds-num">Requests</th><th scope="col" class="ds-num">Share</th></tr></thead>
+                            <thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col" class="ds-num">Downloads</th><th scope="col" class="ds-num">Requests</th></tr></thead>
                             <tbody>
                             {foreach $ix.versions as $v}
-                                <tr><th scope="row">{$v.key|wash}</th><td class="ds-num">{$v.hits}</td><td class="ds-num">{$v.pct}%</td></tr>
+                                <tr><th scope="row">{$v.key|wash}{if $v.latest} <span class="dl-badge">newest</span>{/if}</th><td>{if $v.released|gt( 0 )}<time datetime="{$v.released|datetime( 'custom', '%Y-%m-%d' )}">{$v.released|datetime( 'custom', '%M %j' )}</time>{/if}</td><td class="ds-num">{$v.downloads}</td><td class="ds-num">{$v.runs}</td></tr>
                             {/foreach}
                             {if $ix.other_versions|gt( 0 )}
-                                <tr><th scope="row">Test and pre-release builds</th><td class="ds-num">{$ix.other_versions}</td><td class="ds-num">{if $ix.versions_total|gt( 0 )}{$ix.other_versions|mul( 100 )|div( $ix.versions_total )|round}{else}0{/if}%</td></tr>
+                                <tr><th scope="row">Test builds</th><td></td><td class="ds-num"></td><td class="ds-num">{$ix.other_versions}</td></tr>
                             {/if}
                             </tbody>
                         </table></div>
@@ -464,8 +464,10 @@
         {/if}
         <p class="dl-note">Installs are the installer's downloads of its launcher, each the start of an install. The success
             rate and the quickstart time come only from the reports people choose to send at the end of an install.
-            Versions and systems count the installer's requests that said which they were; recipes count the recipes it
-            fetched. The installer keeps no addresses: <a href="https://install.exponential.earth/#privacy">what it counts
+            Every released version is listed, also one nobody has used in these 30 days: downloads are the launchers handed
+            out from here, requests come from the installer while it runs. Copies from other places, such as GitHub, are not
+            in them. Systems count the requests that named one; recipes count the recipes it fetched.
+            The installer keeps no addresses: <a href="https://install.exponential.earth/#privacy">what it counts
             and what it never keeps</a>.</p>
         <ul class="dl-links ds-ix-links">
             <li><a href="https://install.exponential.earth/">install.exponential.earth</a></li>
